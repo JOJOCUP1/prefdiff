@@ -1,5 +1,9 @@
 Title: Show HN: Prefdiff, a local CLI for inspecting preference label reversals
 
+22 of 43 audited datasets still carry at least one superseded version of a known fix.
+
+A bounded exact-match audit with explicit zeros and exclusions, not a prevalence estimate or quality judgment. The second preference comparison has 247 exact reversals between two pinned H4 UltraFeedback revisions. Doctor checks typed published changes; propose writes a reviewable copy. Full audit: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_AUDIT.md
+
 URL: https://github.com/JOJOCUP1/prefdiff
 
 I built prefdiff to inspect changes to preference datasets: rows containing a prompt, a chosen answer and a rejected answer. It finds cases where the same two answers exchanged labels, even if IDs or row order changed.

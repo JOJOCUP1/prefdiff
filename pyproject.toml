@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "prefdiff"
-version = "0.2.0"
+version = "0.3.0"
 description = "Find exact preference reversals between dataset revisions."
 readme = "README.md"
 license = "MIT"
@@ -56,10 +56,10 @@ packages = ["src/prefdiff"]
 [tool.hatch.build.targets.sdist]
 include = [
   "/src", "/tests", "/baseline", "/eval", "/experiments", "/examples",
-  "/registry", "/scripts", "/outreach", "/docs", "/launch", "/.github",
+  "/registry", "/scripts", "/outreach", "/docs", "/launch", "/.github", "/bot",
   "/action.yml", "/README.md", "/DECISIONS.md", "/CHANGELOG.md",
   "/RELEASE.md", "/CITATION.cff", "/LICENSE", "/pyproject.toml",
-  "/requirements.lock", "/.gitignore",
+  "/requirements.lock", "/.gitignore", "/.gitattributes",
 ]
 exclude = ["**/__pycache__/**", "**/*.pyc", "/eval/runs/**"]
 

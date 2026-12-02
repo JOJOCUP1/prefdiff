@@ -1,14 +1,17 @@
-1/7 I built prefdiff, a local Python CLI that finds chosen/rejected answer swaps across preference dataset revisions and checks downstream copies. It writes JSON, CSV and self-contained HTML with source coordinates. https://github.com/JOJOCUP1/prefdiff
+1/9 I built prefdiff: a local CLI for exact dataset-version checks, readable reports and reviewable copy updates. No model calls. https://github.com/JOJOCUP1/prefdiff
 
-2/7 Exact matching uses the normalized prompt and unordered answer pair, so IDs and row order do not matter. Only Unicode NFC and whitespace are normalized. Duplicate identities stay ambiguous. The scanner makes no model calls.
+2/9 22 of 43 audited datasets still carry at least one superseded version of a known fix. Bounded sample, not Hub-wide prevalence. Full table: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_AUDIT.md
 
-3/7 On pinned Intel and Argilla Orca revisions: 1,966/1,966 recorded swaps recovered, 100% precision and recall. This measures agreement with Argilla's LLM-based re-rating, not independent answer quality.
+3/9 Orca: 1,966/1,966 recorded swaps recovered, 100% precision/recall against revision markers. H4 Orca retains 1,890 in train + 76 in test. These are stored labels, not evidence of model exposure or independent answer quality.
 
-4/7 SQL detects the same exact swaps faster. The added value is a readable audit: Mlabonne retains 1,966 old-orientation pairs; Bagel retains 1,832 in train and 94 in test. These are stored labels, not evidence that a model trained on them.
+4/9 UltraFeedback: 247 exact reversals between two pinned H4 revisions. Another 1,734 chosen-answer changes and 793 TruthfulQA-linked removals are separate types; they are not all pair flips.
 
-5/7 Synthetic exact recall is 71.43% across all intended swaps, 100% on exact-eligible swaps, with no false positives. Optional fuzzy matching can confuse replacements with edits: its challenge precision was 50%, not a real-world precision estimate.
+5/9 The catalog also records 47,399 Alpaca output edits, 10 GSM8K corrections + 110 removals, and 85 explicit MMLU label replacements. A source-specific removal is not a universal recommendation to delete a question.
 
-6/7 The paired DPO recipe has not run: this machine has no usable CUDA GPU. Training effects remain unmeasured. The hash registry ships in the repo; hosted Hugging Face publication is pending.
+6/9 SQL finds the same exact swaps faster in the recorded benchmark. Prefdiff adds extraction, coordinates, reports and downstream review. Duplicates abstain; unsupported rows are listed. Negative KTO completions do not count as positive answers.
 
-7/7 v0.2.0 wheel/source: https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.2.0
-Use the wheel or clone + python -m pip install .; PyPI publication is pending. What report detail would make this useful in a dataset review?
+7/9 Doctor checks registered versions. Propose writes a copy and PR description without uploading it. GenRM and Zangs proposals each update 1,966 rows. Public submissions and hosted publication remain pending credentials.
+
+8/9 The three-seed training recipe has not run on a GPU here. No effect size or training benefit is claimed. Colab: https://colab.research.google.com/github/JOJOCUP1/prefdiff/blob/main/experiments/dpo_effect/colab.ipynb
+
+9/9 The audit reports zeros and limits alongside positives. Test fixtures can intentionally retain older data. What would you need before using an exact-version check in your training-data review?

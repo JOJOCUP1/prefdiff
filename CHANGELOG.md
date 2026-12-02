@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 - 2026-12-02
+
+Prepared for release; PyPI/GitHub release publication is pending credentials.
+
+- Bundle five typed, hash-only registries with pinned source files and evidence.
+- Add `doctor` JSON/CSV/HTML reports and `propose` copies with verified replacements.
+- Audit a bounded Hub cohort with every query, exclusion, checksum and zero recorded.
+- Respect negative KTO labels; keep source-specific deletions opt-in and ambiguous rewrites unchanged.
+- Add advisory Python/TRL integration, a guarded update watcher, and a resumable three-seed Colab notebook.
+
+22 of 43 audited datasets still carry at least one superseded version of a known fix. See [the full audit](eval/HUB_AUDIT.md) for scope and change types. The original Orca result remains 1,966/1,966 with 100% precision/recall against recorded changes. SQL remains equally accurate and faster for that exact detection task. Training effects are unmeasured.
+
 ## 0.2.0 - 2026-12-02
 
 prefdiff now supports reusable registry audits, additional preference formats and disk-backed exact comparison, with a public Python API and a GitHub Action.

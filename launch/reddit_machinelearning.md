@@ -1,5 +1,9 @@
 Title: [P] prefdiff: exact preference-reversal audits with reports and downstream checks
 
+22 of 43 audited datasets still carry at least one superseded version of a known fix.
+
+A bounded exact-match audit with explicit zeros and exclusions, not a prevalence estimate or quality judgment. The second preference comparison has 247 exact reversals between two pinned H4 UltraFeedback revisions. Doctor checks typed published changes; propose writes a reviewable copy. Full audit: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_AUDIT.md
+
 I built `prefdiff`, a local Python CLI and API for comparing preference dataset revisions. Given prompt/chosen/rejected rows, it detects when the same normalized prompt and unordered answer pair survive but the preferred answer changes. IDs and row order are ignored. Default normalization is Unicode NFC plus whitespace collapse; duplicate identities and equal answers remain ambiguous.
 
 The outputs are a JSON summary, a CSV of findings, and self-contained HTML with source coordinates and old/new answers side by side. A downstream check looks for those reversed identities in another dataset. A hash-only registry in the repo supports checks without downloading both reference datasets. The scanner makes no model calls.

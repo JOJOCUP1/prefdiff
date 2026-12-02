@@ -1,9 +1,30 @@
 # prefdiff
 
+**22 of 43 audited datasets still carry at least one superseded version of a known fix.**
+
+A bounded snapshot of 127 search candidates, not a Hub-wide prevalence estimate. Reference sources are excluded from the headline; one positive dataset has only source-specific removal overlaps. Test fixtures and evaluation copies may intentionally retain an older version. These are exact source-relative matches, not independent quality judgments. Duplicate matches abstain and unsupported rows are reported. The short table excludes Sharath because most of its rows cannot be parsed. [Full table, zeros, exclusions and pins](eval/HUB_AUDIT.md).
+
+| Dataset | Old-version rows | Fixed-version rows | Old change types |
+| --- | ---: | ---: | --- |
+| [jan-hq/bagel_dpo_binarized](https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/tree/ff445c9e75e127d5867a54258cadfcfbd87a9da2) | 3,679 | 3 | chosen_changed: 1,534, edited: 9, reversed: 2,136 |
+| [GenRM/orca_dpo_pairs-Intel](https://huggingface.co/datasets/GenRM/orca_dpo_pairs-Intel/tree/9d93ece2a32381ab77221df98c24f3d474a03b75) | 1,966 | 0 | reversed: 1,966 |
+| [HuggingFaceH4/orca_dpo_pairs](https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/tree/31c9da6c8e51cf13a141ca1baa5f9f34470f0057) | 1,966 | 0 | reversed: 1,966 |
+| [Zangs3011/intel_orca_dpo_pairs_ChatML_format](https://huggingface.co/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format/tree/74d9b8be1f8bd6211518a8c96b033e27d35577d5) | 1,966 | 0 | reversed: 1,966 |
+| [mlabonne/chatml_dpo_pairs](https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/tree/83b4615b4141d3f1b3e68de21f62994d9cfd7e12) | 1,966 | 0 | reversed: 1,966 |
+| [bunkalab/topic_based_chatml_dpo_pairs](https://huggingface.co/datasets/bunkalab/topic_based_chatml_dpo_pairs/tree/32ba79ccef5ffbd4eac5c7302077a62f5e030638) | 139 | 0 | reversed: 139 |
+| [meta-math/GSM8K_zh](https://huggingface.co/datasets/meta-math/GSM8K_zh/tree/4a5009abc37cbb2d3fd1a745f80e5ea1405ba9aa) | 120 | 0 | corrected: 10, removed: 110 |
+| [swulling/gsm8k_chinese](https://huggingface.co/datasets/swulling/gsm8k_chinese/tree/961c39528fe28d424672b44e768d72d5bf089ca2) | 120 | 0 | corrected: 10, removed: 110 |
+| [HuggingFaceH4/testing_alpaca_small](https://huggingface.co/datasets/HuggingFaceH4/testing_alpaca_small/tree/71a80d4ba17d70406a891b03e89f609ef0024b38) | 105 | 0 | edited: 105 |
+| [argilla/ultrafeedback-binarized-preferences-cleaned-kto](https://huggingface.co/datasets/argilla/ultrafeedback-binarized-preferences-cleaned-kto/tree/809993879c4c389f965bb9e2b37968c3aceffe4f) | 105 | 1,423 | chosen_changed: 70, edited: 35 |
+
+The GSM8K_zh and gsm8k_chinese matches use retained English question/answer fields, not their Chinese translations. KTO counts describe positive completions, not full pair reversals.
+
 Find preference labels that flipped between dataset revisions and check which downstream datasets retain them.
 
+PyPI publication is pending (the package endpoint returned 404 on 2026-12-02). From a checkout:
+
 ```sh
-pip install prefdiff
+python -m pip install .
 ```
 
 After cloning this repository for the example files:
@@ -335,3 +356,37 @@ docs/          action usage and longer write-up
 launch/        unposted launch drafts
 outputs/       ignored full reports and detailed audit outputs
 ```
+
+## Known changes, doctor and proposals
+
+The bundled hash-only catalog has five source families: Orca (1,966 reversals),
+UltraFeedback (247 reversals, 1,734 chosen-answer changes and 793 TruthfulQA-linked
+removals), Alpaca (47,399 output edits), GSM8K (10 corrections and 110 removals),
+and MMLU (85 explicit single-choice corrections). No whole requested registry
+was skipped; unreliable subsets and source-license discrepancies are recorded
+in [KNOWN_FIXES.md](eval/KNOWN_FIXES.md). Edits and removals are not all preference
+flips, and a source-specific deletion is not a universal recommendation.
+
+```sh
+prefdiff doctor data.parquet --json outputs/doctor.json --csv outputs/doctor.csv --html outputs/doctor.html
+prefdiff propose data.parquet --output-dir outputs/proposal
+```
+
+[Formats, coordinates and abstentions](docs/doctor.md) include plain and zipped
+CSV, chat messages and multiple-choice rows. Negative KTO labels never count as
+positive answers. [The KTO extraction check](eval/KTO_CHECK.md) records the
+counterexamples caught during this audit and the corrected totals. Proposals
+never upload data, require a new output directory, and need `--include-removals`
+for source-specific deletions. The prepared GenRM and Zangs copies each update
+1,966 rows and leave zero unambiguous old-version matches; their PRs are not posted.
+
+`prefdiff.warn_if_superseded(train_dataset)` provides an advisory warning and
+returns the doctor result. See the [TRL example](examples/trl_check.py).
+The optional [Space watcher](bot/README.md) is prepared but not deployed; free
+CPU Spaces sleep and account eligibility must be checked. It does not provide
+guaranteed continuous monitoring. No core CLI operation requires that service.
+
+[Open the three-seed Colab notebook](https://colab.research.google.com/github/JOJOCUP1/prefdiff/blob/main/experiments/dpo_effect/colab.ipynb)
+for the pinned T4 recipe. It supports retaining completed arms after interruption.
+It has not been run on a GPU here; training effects and completion time remain
+unmeasured. Publication status and exact remaining commands are in [RELEASE.md](RELEASE.md).

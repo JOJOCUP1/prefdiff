@@ -1,5 +1,9 @@
 Title: I built prefdiff to inspect DPO label swaps and check downstream mixes
 
+22 of 43 audited datasets still carry at least one superseded version of a known fix.
+
+A bounded exact-match audit with explicit zeros and exclusions, not a prevalence estimate or quality judgment. The second preference comparison has 247 exact reversals between two pinned H4 UltraFeedback revisions. Doctor checks typed published changes; propose writes a reviewable copy. Full audit: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_AUDIT.md
+
 I built a small Python CLI for a specific dataset maintenance question: when a preference pair changes from choosing answer A to choosing answer B, which downstream copies still store the original choice?
 
 `prefdiff` compares JSONL, Parquet or pinned Hugging Face files. Its default identity is the normalized prompt plus an unordered pair of answer hashes, so row order and IDs do not matter. Normalization is limited to Unicode NFC and whitespace. Duplicate identities are reported as ambiguous, and malformed rows retain their source coordinates.
