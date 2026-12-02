@@ -61,7 +61,7 @@ include = [
   "/RELEASE.md", "/CITATION.cff", "/LICENSE", "/pyproject.toml",
   "/requirements.lock", "/.gitignore", "/.gitattributes",
 ]
-exclude = ["**/__pycache__/**", "**/*.pyc", "/eval/runs/**"]
+exclude = ["**/__pycache__/**", "**/*.pyc", "/eval/runs/**", "/eval/package_checks.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
