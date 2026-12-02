@@ -38,3 +38,29 @@ jobs:
         run: python -m pip install -e ".[dev,eval]"
       - name: Test
         run: python -m pytest -q --strict-markers
+
+  action-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.network
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PREFDIFF_NETWORK_TESTS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        id: audit
+        with:
+          dataset: Intel/orca_dpo_pairs
+          old-revision: 624952e3f420ae18d88b31977ee2ea436c833abb
+          new-revision: 624952e3f420ae18d88b31977ee2ea436c833abb
+          old-mapping: '{"prompt":"question","chosen":"chosen","rejected":"rejected"}'
+          new-mapping: '{"prompt":"question","chosen":"chosen","rejected":"rejected"}'
+          old-files: orca_rlhf.jsonl
+          new-files: orca_rlhf.jsonl
+          comment: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: action-smoke-report
+          path: |
+            ${{ steps.audit.outputs.summary }}
+            ${{ steps.audit.outputs.html }}

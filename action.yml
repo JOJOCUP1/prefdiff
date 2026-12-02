@@ -1,0 +1,60 @@
+name: prefdiff
+description: Compare two pinned preference dataset revisions and post a summary.
+inputs:
+  dataset:
+    description: Hugging Face owner/dataset ID
+    required: true
+  old-revision:
+    description: Full old commit hash
+    required: true
+  new-revision:
+    description: Full new commit hash
+    required: true
+  old-mapping:
+    description: Old column mapping as JSON
+    default: '{"prompt":"prompt","chosen":"chosen","rejected":"rejected"}'
+  new-mapping:
+    description: New column mapping as JSON
+    default: '{"prompt":"prompt","chosen":"chosen","rejected":"rejected"}'
+  old-files:
+    description: Newline-separated old repository files; omit only for a single data file
+    default: ''
+  new-files:
+    description: Newline-separated new repository files
+    default: ''
+  comment:
+    description: Also post a PR comment when a pull request event is present
+    default: 'true'
+  github-token:
+    description: Token with pull-requests write permission when comments are enabled
+    default: ${{ github.token }}
+outputs:
+  summary:
+    description: Path to the JSON summary
+    value: ${{ steps.compare.outputs.summary }}
+  html:
+    description: Path to the first-50-pair HTML report
+    value: ${{ steps.compare.outputs.html }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Install prefdiff
+      shell: bash
+      run: python -m pip install "$GITHUB_ACTION_PATH"
+    - name: Compare and summarize
+      id: compare
+      shell: bash
+      env:
+        PREFDIFF_DATASET: ${{ inputs.dataset }}
+        PREFDIFF_OLD_REVISION: ${{ inputs.old-revision }}
+        PREFDIFF_NEW_REVISION: ${{ inputs.new-revision }}
+        PREFDIFF_OLD_MAPPING: ${{ inputs.old-mapping }}
+        PREFDIFF_NEW_MAPPING: ${{ inputs.new-mapping }}
+        PREFDIFF_OLD_FILES: ${{ inputs.old-files }}
+        PREFDIFF_NEW_FILES: ${{ inputs.new-files }}
+        PREFDIFF_COMMENT: ${{ inputs.comment }}
+        PREFDIFF_GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: python "$GITHUB_ACTION_PATH/scripts/run_action.py"
