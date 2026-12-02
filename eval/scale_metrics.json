@@ -1,0 +1,61 @@
+{
+  "measured_at": "2026-12-02T01:48:13.351327+00:00",
+  "trials": 1,
+  "input": {
+    "rows_per_revision": 2000000,
+    "expected_reversed": 20619,
+    "permutation_multiplier": 104729,
+    "permutation_offset": 17,
+    "files": {
+      "old": {
+        "path": "outputs/scale/old.parquet",
+        "rows": 2000000,
+        "bytes": 18230802
+      },
+      "new": {
+        "path": "outputs/scale/new.parquet",
+        "rows": 2000000,
+        "bytes": 33053886
+      }
+    }
+  },
+  "measurement": {
+    "seconds": 406.3716641999781,
+    "peak_rss_bytes": 716050432,
+    "retained_working_disk_bytes": 1314194921,
+    "memory_limit": "512MB",
+    "summary": {
+      "old_rows": 2000000,
+      "new_rows": 2000000,
+      "pair_keys": 2000000,
+      "counts": {
+        "same_orientation": 1979381,
+        "reversed": 20619,
+        "only_in_old": 0,
+        "only_in_new": 0,
+        "ambiguous": 0
+      },
+      "ambiguous_old_rows": 0,
+      "ambiguous_new_rows": 0,
+      "unparseable_rows": {
+        "old": 0,
+        "new": 0
+      }
+    },
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "duckdb": "1.5.6",
+    "pyarrow": "23.0.1"
+  },
+  "worker_returncode": 0,
+  "unsuccessful_attempts": [
+    {
+      "memory_limit": "128MB",
+      "rows_per_revision": 2000000,
+      "returncode": 1,
+      "status": "failed_no_metrics",
+      "worker_stderr": null,
+      "note": "Initial wrapper did not retain captured worker stderr; failure cause unknown. No completed comparison measurement."
+    }
+  ]
+}

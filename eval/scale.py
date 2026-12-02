@@ -98,9 +98,17 @@ def write_results(output: Path, result: dict) -> None:
     rows = result["input"]["rows_per_revision"]
     total_input = sum(entry["bytes"] for entry in result["input"]["files"].values())
     mib = 1024 ** 2
+    unsuccessful = ""
+    if result.get("unsuccessful_attempts"):
+        unsuccessful = "\nEarlier unsuccessful attempts (no usable completed measurement):\n\n"
+        for attempt in result["unsuccessful_attempts"]:
+            note = attempt.get("note", "Worker diagnostics are retained in the ignored work directory.")
+            unsuccessful += f"- {attempt['memory_limit']}, exit code {attempt['returncode']}: {note}\n"
+        unsuccessful += "\nThis report does not establish successful completion at those unsuccessful limits.\n"
     report = f"""# Streaming scale check
 
 Measured {result['measured_at']} in one fresh worker process, with **{rows:,} rows per revision** ({rows * 2:,} input rows). This is a generated exact-identity workload, not a throughput estimate for long real conversations.
+{unsuccessful}
 
 | Measurement | Result |
 | --- | ---: |
@@ -116,7 +124,7 @@ Measured {result['measured_at']} in one fresh worker process, with **{rows:,} ro
 
 The generator writes Arrow batches of 4,096 rows. Every prompt and answer pair is unique; the new revision applies the bijection `(position * {result['input']['permutation_multiplier']} + 17) % rows`, changes every ID, and reverses canonical indices divisible by 97. The expected {result['input']['expected_reversed']:,} reversals and all other class counts are checked before these results are written. Parquet metadata verifies both physical row counts. Input generation runs outside the measured worker.
 
-Timing covers source reads, normalization, hashing, Arrow ingestion, SQL classification, summary and temporary database cleanup. It excludes input generation and CSV/HTML export. Input generation can warm the filesystem cache; a fresh process does not imply cold-cache disk reads. Peak memory is the OS process peak (Windows PeakWorkingSetSize or Unix ru_maxrss), including Python, Arrow and DuckDB; DuckDB's limit is not a process-wide RSS cap. Disk size is the retained working set immediately before cleanup, not sampled peak disk usage. One trial was run; this is a capacity check, not a stable latency comparison with the in-memory implementation or SQL baseline.
+Timing covers source reads, normalization, hashing, Arrow ingestion, SQL classification, summary and temporary database cleanup. It excludes input generation and CSV/HTML export. Input generation can warm the filesystem cache; a fresh process does not imply cold-cache disk reads. Peak memory is the OS process peak (Windows PeakWorkingSetSize or Unix ru_maxrss), including Python, Arrow and DuckDB; DuckDB's limit is not a process-wide RSS cap. Disk size is the retained working set immediately before cleanup, not sampled peak disk usage. One completed trial is reported; this is a capacity check, not a stable latency comparison with the in-memory implementation or SQL baseline.
 
 Streaming stores parse failures on disk by default. CSV visits every finding lazily, JSON streams parse-failure coordinates, and HTML defaults to 50 reversed pairs while retaining full summary counts and exception sections. Memory can still grow with the text in one Arrow batch and the largest duplicate-identity group, because all coordinates for that finding must be returned together. Explicit caller-supplied issue collectors also retain their copied failures in memory.
 
@@ -150,6 +158,12 @@ def main(argv=None):
     print("Measuring comparison in a fresh worker", flush=True)
     completed = subprocess.run([sys.executable, "-m", "eval.scale", "--worker", "--work-dir", str(args.work_dir.resolve()),
                                 "--memory-limit", args.memory_limit], text=True, capture_output=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    for label, content in (("stdout", completed.stdout), ("stderr", completed.stderr)):
+        (args.work_dir / f"worker-{stamp}.{label}").write_text(content, encoding="utf-8")
+    with (args.work_dir / "attempts.jsonl").open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps({"memory_limit": args.memory_limit, "rows_per_revision": args.rows,
+                                 "returncode": completed.returncode, "diagnostic_stem": f"worker-{stamp}"}) + "\n")
     if completed.returncode:
         sys.stderr.write(completed.stderr)
         completed.check_returncode()
@@ -161,8 +175,10 @@ def main(argv=None):
         raise RuntimeError(f"Unexpected comparison counts: {summary}")
     if any(summary["unparseable_rows"].values()):
         raise RuntimeError(f"Unexpected parse failures: {summary}")
-    result = {"measured_at": datetime.now(timezone.utc).isoformat(), "trials": 1,
+    result = {"measured_at": datetime.now(timezone.utc).isoformat(), "trials": 1, "worker_returncode": completed.returncode,
               "input": inputs, "measurement": measurement}
+    attempts = [json.loads(line) for line in (args.work_dir / "attempts.jsonl").read_text(encoding="utf-8").splitlines()]
+    result["unsuccessful_attempts"] = [attempt for attempt in attempts if attempt["returncode"] and attempt["rows_per_revision"] == args.rows]
     write_results(args.output, result)
     print(json.dumps(measurement, indent=2))
 
