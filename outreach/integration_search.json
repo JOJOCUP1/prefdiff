@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-02",
+  "queries": [
+    {
+      "query": "repo:huggingface/trl prefdiff",
+      "results": [],
+      "review": "No matching known-version check proposal found in these returned results; search is not exhaustive and must be repeated before posting."
+    },
+    {
+      "query": "repo:huggingface/trl superseded",
+      "results": [
+        {
+          "url": "https://github.com/huggingface/trl/issues/7876",
+          "title": "The `use_reentrant=True` override for PEFT + ZeRO-3"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/7169",
+          "title": "Where the GPU runner hours go in the Tests workflow"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/7211",
+          "title": "Label the pull requests merged since v1.13"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/7116",
+          "title": "Agree on an explicit criterion for raising a dependency version floor"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/6561",
+          "title": "Add support for vLLM 0.26.0"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/5713",
+          "title": " Path to 30B MoE long-context SFT training"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/6449",
+          "title": "Refactor `DistillationTrainer` and promote it to the stable API"
+        }
+      ],
+      "review": "No matching known-version check proposal found in these returned results; search is not exhaustive and must be repeated before posting."
+    },
+    {
+      "query": "repo:huggingface/trl \"dataset validation\"",
+      "results": [
+        {
+          "url": "https://github.com/huggingface/trl/issues/7509",
+          "title": "AsyncGRPOTrainer: support eval_dataset for validation reward"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/7693",
+          "title": "keep_start truncation can make chosen and rejected DPO branches identical"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/8646",
+          "title": "GRPOTrainer: allow evaluation-only sampling settings (e.g. greedy, 1 completion per prompt)"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/8375",
+          "title": "DPOTrainer: DiscoPOP overflows to NaN on finite negative reward margins"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/2355",
+          "title": "Dpo Train Issue: max step from 1000 to 996349"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/2718",
+          "title": "AttributeError: 'AutoModelForCausalLMWithValueHead' object has no attribute 'base_model_prefix'"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/4416",
+          "title": "SFTTrainer creates empty adapter.safetensors file while saving when training with LoRA and Deepspeed Zero3"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/2596",
+          "title": "Potential bug in PPO Trainer"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/4786",
+          "title": "KTO refactoring to be promoted to stable"
+        },
+        {
+          "url": "https://github.com/huggingface/trl/issues/3453",
+          "title": "PPO training fails when used with accelerate  and Deepspeed "
+        }
+      ],
+      "review": "No matching known-version check proposal found in these returned results; search is not exhaustive and must be repeated before posting."
+    },
+    {
+      "query": "repo:axolotl-ai-cloud/axolotl prefdiff",
+      "results": [],
+      "review": "No matching known-version check proposal found in these returned results; search is not exhaustive and must be repeated before posting."
+    },
+    {
+      "query": "repo:axolotl-ai-cloud/axolotl superseded",
+      "results": [
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/1191",
+          "title": "FSDP Full-finetuned Model params and weights are NAN"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/889",
+          "title": "Some NCCL operations have failed or timed out"
+        }
+      ],
+      "review": "No matching known-version check proposal found in these returned results; search is not exhaustive and must be repeated before posting."
+    },
+    {
+      "query": "repo:axolotl-ai-cloud/axolotl \"dataset validation\"",
+      "results": [
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/2271",
+          "title": "Refactor Dataset Configuration for Modular Typing, Discriminated Unions, and Backward Compatibility"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/2758",
+          "title": "Improve streaming dataset support / handling"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/2895",
+          "title": "Breaks training after checkpointing"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/3270",
+          "title": "Bug Report: KD Trainer Evaluation Completely Broken"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/1226",
+          "title": "Eval dataset is not configured when using RL/DPO and val_set_size"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/3610",
+          "title": "VRAM leak in Gemma-4 hybrid attention path under activation checkpointing"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/2781",
+          "title": "No validation loss is calculated when using test_datasets"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/836",
+          "title": "Mistral qlora example fails"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/2847",
+          "title": "[Bug] Assertion error when running cut cross entropy with DORA"
+        },
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/1614",
+          "title": "Preprocess failure for llama3 instruct prompt"
+        }
+      ],
+      "review": "No matching known-version check proposal found in these returned results; search is not exhaustive and must be repeated before posting."
+    }
+  ]
+}

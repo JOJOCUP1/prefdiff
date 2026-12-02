@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-02",
+  "queries": [
+    {
+      "query": "repo:huggingface/trl \"dataset audit\"",
+      "results": [
+        {
+          "url": "https://github.com/huggingface/trl/issues/8076",
+          "title": "SFT: `padding_free=True` is refused with any `max_length`, although truncation now runs in dataset preparation"
+        }
+      ],
+      "review": "No duplicate of the optional external known-version check found in returned results; recheck before posting."
+    },
+    {
+      "query": "repo:huggingface/trl \"label correction\"",
+      "results": [],
+      "review": "No duplicate of the optional external known-version check found in returned results; recheck before posting."
+    },
+    {
+      "query": "repo:axolotl-ai-cloud/axolotl \"dataset audit\"",
+      "results": [
+        {
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/438",
+          "title": "Tokenizer issue with Cerebras' BTLM 3B"
+        }
+      ],
+      "review": "No duplicate of the optional external known-version check found in returned results; recheck before posting."
+    },
+    {
+      "query": "repo:axolotl-ai-cloud/axolotl \"label correction\"",
+      "results": [],
+      "review": "No duplicate of the optional external known-version check found in returned results; recheck before posting."
+    }
+  ]
+}
