@@ -318,13 +318,19 @@ Training is separate from the CLI; ordinary comparisons never load a model.
 
 Decisions are recorded in [DECISIONS.md](DECISIONS.md). These are label-agreement and exact-identity checks, not independent judgments of answer quality.
 
+The [longer write-up](docs/blog_post.md) covers the method, audit results and limits. [Launch drafts](https://github.com/JOJOCUP1/prefdiff/tree/main/launch) are saved for manual posting; no launch posts have been submitted.
+
 ## Layout
 
 ```text
-src/prefdiff/   loader, identity, compare, downstream, report, CLI
+src/prefdiff/   loading, comparison, registry/downstream checks, reports, API and CLI
 eval/          answer-key audit, downstream evaluation, timings and coordinates
 baseline/      independent DuckDB SQL and runner
 tests/         small fixtures and parity checks
 examples/      sample rows, column mappings, pinned manifest and 50-pair report
+registry/      hash-only known reversals and dataset card
+experiments/   paired DPO recipe and unrun experiment status
+docs/          action usage and longer write-up
+launch/        unposted launch drafts
 outputs/       ignored full reports and detailed audit outputs
 ```
