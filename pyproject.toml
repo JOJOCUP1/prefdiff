@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "prefdiff"
-version = "0.1.0"
+version = "0.2.0"
 description = "Find exact preference reversals between dataset revisions."
 readme = "README.md"
 license = "MIT"
@@ -44,6 +44,16 @@ Documentation = "https://github.com/JOJOCUP1/prefdiff#readme"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/prefdiff"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src", "/tests", "/baseline", "/eval", "/experiments", "/examples",
+  "/registry", "/scripts", "/outreach", "/docs", "/launch", "/.github",
+  "/action.yml", "/README.md", "/DECISIONS.md", "/CHANGELOG.md",
+  "/RELEASE.md", "/CITATION.cff", "/LICENSE", "/pyproject.toml",
+  "/requirements.lock", "/.gitignore",
+]
+exclude = ["**/__pycache__/**", "**/*.pyc", "/eval/runs/**"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

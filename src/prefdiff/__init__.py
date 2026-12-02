@@ -1,6 +1,6 @@
 """Exact preference comparison for local and pinned datasets."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .api import check_downstream, check_registry, compare
 
