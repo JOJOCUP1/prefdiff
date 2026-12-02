@@ -30,8 +30,11 @@ checksums and registered fixed fingerprints. Unchanged columns and row order
 are preserved, though serialization and compression can differ. The output
 directory must be empty. It skips duplicates, both-version matches, overlapping
 changes, scored preference rewrites, different chat histories and chosen-only
-changes that cannot determine a rejected answer. Removal entries drop rows;
-review their source-specific rationale before accepting a proposal.
+changes that cannot determine a rejected answer. Alpaca rows with a separate
+rendered `text` column abstain to avoid leaving a stale training representation.
+Removal entries drop rows only with `--include-removals`; review their
+source-specific rationale first. A question removed from one training set can
+still be appropriate in another dataset's evaluation split.
 
 The canonical registry has `schema_version: 1`, registry IDs, JSONL paths,
 SHA-256 checksums, source pins/files/checksums, evidence links and source license

@@ -50,3 +50,9 @@ def test_fix_rejects_plaintext_and_inconsistent_removal():
     entry["old"]["question"] = "q"
     with pytest.raises(ValueError, match="hashes"):
         validate_fix(entry)
+def test_explicit_option_columns_match_choice_arrays():
+    from prefdiff.formats import adapt
+    columns = {"question": "q", "option_a": "a", "option_b": "b", "option_c": "c", "option_d": "d", "answer": "B"}
+    array = {"question": "q", "choices": ["a", "b", "c", "d"], "answer": 1}
+    assert adapt(columns).primary == adapt(array).primary
+

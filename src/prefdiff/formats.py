@@ -76,6 +76,9 @@ class Adapted:
 def adapt(row, *, mapping=None, format=None):
     if not isinstance(row, dict):
         raise ValueError("Expected an object row")
+    choice_columns = all(name in row for name in ("question", "option_a", "option_b", "option_c", "option_d", "answer"))
+    if choice_columns and "choices" not in row and "options" not in row:
+        row = {**row, "choices": [row["option_" + letter] for letter in "abcd"]}
     if mapping is not None or {"chosen", "rejected"} <= row.keys():
         if mapping is None:
             if isinstance(row["chosen"], list) and isinstance(row["rejected"], list):
@@ -123,7 +126,7 @@ def adapt(row, *, mapping=None, format=None):
         index = answer_index(value, choices)
         fp = {"kind": "multiple_choice", "prompt_hash": text_hash(row["question"]),
               "choices_hash": fingerprint_key(sorted(hashes)), "answer_hash": hashes[index]}
-        return Adapted(fp, row["question"], choices[index], "multiple_choice")
+        return Adapted(fp, row["question"], choices[index], "multiple_choice_columns" if choice_columns else "multiple_choice")
     if "messages" in row:
         prompt, answer = _chat_turn(row["messages"], "messages", "last_turn")
         return Adapted(response_fingerprint(prompt, answer), prompt, answer, "messages")
@@ -174,7 +177,7 @@ def read_rows(path, *, filename=None):
         raise ValueError(f"Unsupported format: {suffix}")
 
 
-def resolve_inputs(dataset, *, revision=None, files=None, cache_dir=None):
+def resolve_inputs(dataset, *, revision=None, files=None, cache_dir=None, local_files_only=False):
     local = Path(dataset)
     if local.is_file():
         if revision is not None or files:
@@ -186,11 +189,21 @@ def resolve_inputs(dataset, *, revision=None, files=None, cache_dir=None):
         raise ValueError("Hub input requires a full lowercase revision hash")
     from huggingface_hub import HfApi, hf_hub_download
     if files is None:
+        if local_files_only:
+            raise ValueError("Offline Hub reads require explicit files")
         files = [p for p in HfApi(token=False).list_repo_files(dataset, repo_type="dataset", revision=revision)
                  if Path(p).suffix.lower() in EXTENSIONS and not p.endswith(("dataset_info.json", "state.json"))]
         if len(files) != 1:
             raise ValueError("Select explicit --file entries when the revision has multiple data files")
     if not files or len(files) != len(set(files)):
         raise ValueError("Select distinct nonempty files")
-    return [(Path(hf_hub_download(dataset, name, repo_type="dataset", revision=revision, cache_dir=cache_dir, token=False)),
+    def download(name):
+        from huggingface_hub.errors import LocalEntryNotFoundError
+        try:
+            return hf_hub_download(dataset, name, repo_type="dataset", revision=revision, cache_dir=cache_dir, token=False, local_files_only=True)
+        except LocalEntryNotFoundError:
+            if local_files_only:
+                raise
+            return hf_hub_download(dataset, name, repo_type="dataset", revision=revision, cache_dir=cache_dir, token=False)
+    return [(Path(download(name)),
              f"hf://datasets/{dataset}@{revision}/{name}", name) for name in files]

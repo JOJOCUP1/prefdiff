@@ -51,7 +51,7 @@ class DoctorResult:
                 "scope": "Exact registered versions; superseded is relative to the cited revision, not an independent quality judgment. Duplicate matches abstain."}
 
 
-def doctor(dataset, *, registry_index=None, revision=None, files=None, cache_dir=None, mapping=None):
+def doctor(dataset, *, registry_index=None, revision=None, files=None, cache_dir=None, mapping=None, local_files_only=False):
     index_path = Path(registry_index or default_registry_index()).resolve()
     registries = load_index(index_path)
     if mapping is not None and not isinstance(mapping, ColumnMapping):
@@ -61,7 +61,7 @@ def doctor(dataset, *, registry_index=None, revision=None, files=None, cache_dir
         mapping_path = None
     paths = []
     if isinstance(dataset, (str, Path)):
-        inputs = resolve_inputs(dataset, revision=revision, files=files, cache_dir=cache_dir)
+        inputs = resolve_inputs(dataset, revision=revision, files=files, cache_dir=cache_dir, local_files_only=local_files_only)
         paths = [path for path, _, _ in inputs]
         stream = ((row, source, index) for path, source, name in inputs for index, row in read_rows(path, filename=name))
     else:

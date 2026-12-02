@@ -55,13 +55,17 @@ def repair_row(row, entry, replacement=None, mapping=None):
     else:
         target = adapt(replacement)
         if current.format == "alpaca":
+            if "text" in row:
+                raise ValueError("Rendered text column needs a format-specific rewrite alongside output")
             value["output"] = target.answer
         elif current.format.startswith("response:"):
             value[current.format.split(":")[2]] = target.answer
         elif current.format == "messages":
             value["messages"][-1]["content"] = target.answer
-        elif current.format == "multiple_choice" and "error_type" not in row:
+        elif current.format.startswith("multiple_choice") and "error_type" not in row:
             choices = row.get("choices", row.get("options"))
+            if choices is None and current.format == "multiple_choice_columns":
+                choices = [row["option_" + letter] for letter in "abcd"]
             labels = choices.get("label") if isinstance(choices, dict) else None
             texts = choices["text"] if isinstance(choices, dict) else choices
             indices = [i for i, text in enumerate(texts) if text_hash(text) == text_hash(target.answer)]
@@ -97,8 +101,8 @@ def write_copy(source, destination, replacements, filename):
                 elif replacements[index] is not None:
                     out.write(json.dumps(replacements[index], ensure_ascii=False) + "\n")
         return
-    rows = [replacements.get(i, row) for i, row in read_rows(source, filename=filename)]
-    rows = [row for row in rows if row is not None]
+    rows = [replacements.get(i, row) for i, row in read_rows(source, filename=filename)
+            if i not in replacements or replacements[i] is not None]
     if suffix == ".json":
         destination.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     elif suffix == ".csv":
@@ -131,7 +135,7 @@ def write_copy(source, destination, replacements, filename):
                 writer.write_table(table)
 
 
-def propose(dataset, *, output_dir, registry_index=None, revision=None, files=None, cache_dir=None, mapping=None, replacements_loader=replacement_rows):
+def propose(dataset, *, output_dir, registry_index=None, revision=None, files=None, cache_dir=None, mapping=None, include_removals=False, replacements_loader=replacement_rows):
     from .loader import load_mapping
     output_dir = Path(output_dir).resolve()
     if output_dir.exists() and any(output_dir.iterdir()):
@@ -143,6 +147,9 @@ def propose(dataset, *, output_dir, registry_index=None, revision=None, files=No
     candidates, skipped = defaultdict(list), []
     for finding in result.findings:
         if finding["status"] == "old":
+            if finding["change_type"] == "removed" and not include_removals:
+                skipped.append({"fix_id": finding["fix_id"], "reason": "Source-specific removal needs --include-removals after reviewing applicability"})
+                continue
             coord = finding["old_coordinates"][0]
             candidates[(coord["source"], coord["row_index"])].append(catalog[finding["fix_id"]])
         elif finding["status"] in {"ambiguous", "both"}:

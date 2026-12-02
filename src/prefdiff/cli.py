@@ -204,12 +204,13 @@ def propose_command(
     files: Annotated[list[str] | None, typer.Option("--file")] = None,
     cache_dir: Annotated[Path | None, typer.Option()] = None,
     mapping: Annotated[Path | None, typer.Option()] = None,
+    include_removals: Annotated[bool, typer.Option(help="Apply source-specific removals after reviewing their relevance.")] = False,
 ) -> None:
     """Write a corrected copy and a review description; never submit it automatically."""
     from .propose import propose
     try:
         result = propose(dataset, output_dir=output_dir, registry_index=registry_index,
-                         revision=revision, files=files, cache_dir=cache_dir, mapping=mapping)
+                         revision=revision, files=files, cache_dir=cache_dir, mapping=mapping, include_removals=include_removals)
     except (ValueError, OSError) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(1) from error

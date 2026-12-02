@@ -40,6 +40,13 @@ def test_chosen_only_change_does_not_invent_rejected_answer():
         repair_row(old, entry, {"question": "q", "answer": "c"})
 
 
+def test_alpaca_rendered_text_is_not_left_stale():
+    old = {"instruction": "q", "input": "", "output": "a", "text": "q: a"}
+    new = {"instruction": "q", "input": "", "output": "b"}
+    with pytest.raises(ValueError, match="Rendered text"):
+        repair_row(old, fix(old, new, "edited"), new)
+
+
 @pytest.mark.parametrize("suffix", [".json", ".jsonl", ".csv", ".parquet", ".arrow"])
 def test_copy_roundtrip_replacement_removal_and_unmodified_columns(tmp_path, suffix):
     rows = [{"question": "q", "answer": "a", "extra": "keep"}, {"question": "r", "answer": "b", "extra": "remove"}, {"question": "s", "answer": "c", "extra": "same"}]
@@ -69,3 +76,33 @@ def test_jsonl_keeps_unparseable_lines_and_blank_line_coordinates(tmp_path):
     write_copy(source, dest, {2: {"question": "q", "answer": "b"}}, source.name)
     assert dest.read_text().startswith("\ninvalid\n")
     assert list(read_rows(dest))[1][0] == 2
+
+
+def test_json_copy_preserves_unparseable_null_rows(tmp_path):
+    source, dest = tmp_path / "in.json", tmp_path / "out.json"
+    source.write_text('[null,{"question":"q","answer":"a"}]')
+    write_copy(source, dest, {1: {"question": "q", "answer": "b"}}, source.name)
+    assert json.loads(dest.read_text()) == [None, {"question": "q", "answer": "b"}]
+
+
+def test_proposal_removals_require_explicit_scope_choice(tmp_path):
+    import hashlib
+    from prefdiff.propose import propose
+    old = {"question": "q", "answer": "a"}
+    entry = fix(old, kind="removed")
+    catalog = tmp_path / "fixes.jsonl"
+    catalog.write_text(json.dumps(entry) + "\n")
+    source = {"repo_id": "owner/data", "revision": "a" * 40, "files": ["data.jsonl"], "sha256": {"data.jsonl": "b" * 64}}
+    index = tmp_path / "index.json"
+    index.write_text(json.dumps({"schema_version": 1, "registries": [{"id": "example", "path": catalog.name,
+        "sha256": hashlib.sha256(catalog.read_bytes()).hexdigest(), "entries": 1, "sources": {"old": source, "fixed": source}}]}))
+    data = tmp_path / "data.jsonl"
+    data.write_text(json.dumps(old) + "\n")
+    original = data.read_bytes()
+    retained = propose(data, registry_index=index, output_dir=tmp_path / "retained")
+    removed = propose(data, registry_index=index, output_dir=tmp_path / "removed", include_removals=True)
+    assert retained["changed_rows"] == 0 and len(retained["skipped"]) == 1
+    assert removed["changed_rows"] == 1 and (tmp_path / "removed/data.jsonl").read_text() == ""
+    assert data.read_bytes() == original
+    with pytest.raises(ValueError, match="new or empty"):
+        propose(data, registry_index=index, output_dir=tmp_path)
