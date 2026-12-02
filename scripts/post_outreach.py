@@ -21,7 +21,7 @@ def write_status(directory: Path, state: dict) -> None:
     temporary.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     temporary.replace(directory / "status.json")
     lines = ["# Outreach status", "",
-             "Saved drafts concern agreement with Argilla's LLM-based re-rating, not objective answer errors.", "",
+             "Saved drafts report exact old-version matches against published Orca and UltraFeedback changes, not objective answer errors or actual model training.", "",
              "No selected dataset qualifies for the byte-identical, explicitly declared Intel mirror exemption. "
              "GenRM's file is byte-identical, but its card names OpenOrca without declaring an Intel mirror.", "",
              "| Dataset | Status | Discussion | Note |", "| --- | --- | --- | --- |"]
@@ -76,7 +76,8 @@ def post_outreach(root: Path, *, api_factory=HfApi, gate_factory=PublicationGate
     api = api_factory(token=token, endpoint="https://huggingface.co") if token else None
     gate = gate_factory(root)
     if api is not None:
-        verify(root, ["eval/audit.json", "examples/manifest.json", "outreach/posts.json"])
+        verify(root, ["eval/audit.json", "eval/hub_tiers.json", "examples/manifest.json", "outreach/posts.json",
+                      *["outreach/" + post["draft"] for post in posts]])
     for post in posts:
         repo_id = post["repo_id"]
         previous = state["datasets"].get(repo_id, {})

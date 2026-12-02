@@ -38,6 +38,12 @@ def test_saved_drafts_match_audited_pins_and_every_split_count():
     assert "11,859" in by_repo["Sharathhebbar24/orca_dpo_pairs"]
     assert "not a full-dataset claim" in by_repo["Sharathhebbar24/orca_dpo_pairs"]
     assert "34 ambiguous keys span 76 duplicate rows" in by_repo["bunkalab/topic_based_chatml_dpo_pairs"]
+    tiers = json.loads((ROOT / "eval/hub_tiers.json").read_text())
+    bagel = next(item for item in tiers["datasets"] if item["repo_id"] == "jan-hq/bagel_dpo_binarized")
+    body = by_repo[bagel["repo_id"]]
+    assert f"**{bagel['qualifying_old_rows']:,} distinct old-version rows**" in body
+    assert f"{bagel['old_by_change_type']['reversed']:,} reversals" in body
+    assert f"{bagel['old_by_change_type']['chosen_changed']:,} chosen-answer changes" in body
 
 
 @pytest.fixture

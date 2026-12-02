@@ -15,8 +15,8 @@
       "repo_id": "jan-hq/bagel_dpo_binarized",
       "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
       "draft": "jan-hq-bagel-dpo-binarized.md",
-      "title": "Exact preference-label overlap with the original Intel Orca revision",
-      "word_count": 172,
+      "title": "3,670 exact old-version preference rows at the pinned revision",
+      "word_count": 211,
       "mirror_exempt": false,
       "selected_this_round": true
     },

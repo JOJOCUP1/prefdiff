@@ -2,8 +2,6 @@
 
 ## 0.3.0 - 2026-12-02
 
-Prepared for release; PyPI/GitHub release publication is pending credentials.
-
 - Bundle five typed, hash-only registries with pinned source files and evidence.
 - Add `doctor` JSON/CSV/HTML reports and `propose` copies with verified replacements.
 - Audit a bounded Hub cohort with every query, exclusion, checksum and zero recorded.
