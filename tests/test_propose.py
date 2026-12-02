@@ -54,6 +54,15 @@ def test_kto_rewrite_cannot_conflict_with_other_labeled_completions():
         repair_row(old, fix(old, new), new)
 
 
+@pytest.mark.parametrize("column", ["answer_only", "answer_zh", "answer_zh-cn", "text"])
+def test_response_rewrite_does_not_leave_companion_answers_stale(column):
+    old = {"question": "q", "answer": "a", column: "companion answer"}
+    new = {"question": "q", "answer": "b"}
+    with pytest.raises(ValueError, match="Companion answer"):
+        repair_row(old, fix(old, new), new)
+    assert old["answer"] == "a"
+
+
 @pytest.mark.parametrize("suffix", [".json", ".jsonl", ".csv", ".parquet", ".arrow", ".zip"])
 def test_copy_roundtrip_replacement_removal_and_unmodified_columns(tmp_path, suffix):
     rows = [{"question": "q", "answer": "a", "extra": "keep"}, {"question": "r", "answer": "b", "extra": "remove"}, {"question": "s", "answer": "c", "extra": "same"}]

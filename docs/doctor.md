@@ -37,6 +37,8 @@ directory must be empty. It skips duplicates, both-version matches, overlapping
 changes, scored preference rewrites, different chat histories and chosen-only
 changes that cannot determine a rejected answer. Alpaca rows with a separate
 rendered `text` column abstain to avoid leaving a stale training representation.
+Response rows with known companion `answer_only`, translated answer, or `text`
+columns also abstain; replacing the main answer alone would leave them stale.
 Removal entries drop rows only with `--include-removals`; review their
 source-specific rationale first. A question removed from one training set can
 still be appropriate in another dataset's evaluation split.

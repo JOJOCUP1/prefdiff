@@ -63,6 +63,8 @@ def repair_row(row, entry, replacement=None, mapping=None):
                 raise ValueError("Rendered text column needs a format-specific rewrite alongside output")
             value["output"] = target.answer
         elif current.format.startswith("response:"):
+            if any(name in row for name in ("answer_only", "answer_zh", "answer_zh-cn", "text")):
+                raise ValueError("Companion answer or rendered text columns need a reviewed rewrite")
             value[current.format.split(":")[2]] = target.answer
         elif current.format == "messages":
             value["messages"][-1]["content"] = target.answer
