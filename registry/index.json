@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "normalization": "NFC and Python whitespace collapse",
+  "registries": [
+    {
+      "id": "orca",
+      "path": "orca.jsonl",
+      "sha256": "c2c0f1c638d7310e3273b276f5dff494f753c3c2f39baca519e5cec672a9d287",
+      "entries": 1966,
+      "change_types": {
+        "reversed": 1966
+      },
+      "sources": {
+        "old": {
+          "repo_id": "Intel/orca_dpo_pairs",
+          "revision": "624952e3f420ae18d88b31977ee2ea436c833abb",
+          "files": [
+            "orca_rlhf.jsonl"
+          ],
+          "sha256": {
+            "orca_rlhf.jsonl": "ccfb85f1dc86bb7a016db1f3e96ccc74d3f28dc9bd4bd65a1f861c2773e0848f"
+          }
+        },
+        "fixed": {
+          "repo_id": "argilla/distilabel-intel-orca-dpo-pairs",
+          "revision": "0b10ec0df32c919f95126b203c8f5962b6875896",
+          "files": [
+            "data/train-00000-of-00001.parquet"
+          ],
+          "sha256": {
+            "data/train-00000-of-00001.parquet": "a6d5aacb9bffba634a6b3605a6ff5f53aca93dc96c9d6dc2d27a88e11b41faaf"
+          }
+        }
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/argilla/distilabel-intel-orca-dpo-pairs/blob/0b10ec0df32c919f95126b203c8f5962b6875896/README.md"
+      ],
+      "description": "Published preference revision changes; re-rating is not independent answer-quality truth.",
+      "source_licenses": [
+        "apache-2.0"
+      ],
+      "notes": {
+        "old_parseable": 12859,
+        "fixed_parseable": 12859,
+        "old_unparseable": 0,
+        "fixed_unparseable": 0
+      }
+    },
+    {
+      "id": "ultrafeedback",
+      "path": "ultrafeedback.jsonl",
+      "sha256": "d89ec280420695c801c8f9e2d176490007c22ba461fd9c2f90a1d0ed56d96762",
+      "entries": 2774,
+      "change_types": {
+        "reversed": 247,
+        "chosen_changed": 1734,
+        "removed": 793
+      },
+      "sources": {
+        "old": {
+          "repo_id": "HuggingFaceH4/ultrafeedback_binarized",
+          "revision": "292c16329d921287c4166934cac1a6ad1e13a6c5",
+          "files": [
+            "data/test_prefs-00000-of-00001-b403a43ee1c9b23c.parquet",
+            "data/train_prefs-00000-of-00001-17309c769bfe5733.parquet"
+          ],
+          "sha256": {
+            "data/test_prefs-00000-of-00001-b403a43ee1c9b23c.parquet": "681c0312a2f2dac87579fbbee4c1f263650cd3880ae158ec4e54a10ea669176f",
+            "data/train_prefs-00000-of-00001-17309c769bfe5733.parquet": "e17c3e6817940aff4b5e0aa3c420606ad84359c1c98f18457ea9a2a7242ac5d8"
+          }
+        },
+        "fixed": {
+          "repo_id": "HuggingFaceH4/ultrafeedback_binarized",
+          "revision": "3949bf5f8c17c394422ccfab0c31ea9c20bdeb85",
+          "files": [
+            "data/test_prefs-00000-of-00001.parquet",
+            "data/train_prefs-00000-of-00001.parquet"
+          ],
+          "sha256": {
+            "data/test_prefs-00000-of-00001.parquet": "e9dab2789f419d4204d73ec2c860af6d88d466b906e0109e69b96075467eb389",
+            "data/train_prefs-00000-of-00001.parquet": "0f951ca4502001d31f3e4c70716ae51d20e4ce4f847d12b6a6695a40d4d353a8"
+          }
+        }
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/blob/3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/README.md",
+        "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/blob/3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/create_dataset.py"
+      ],
+      "description": "Published preference revision changes; re-rating is not independent answer-quality truth.",
+      "source_licenses": [
+        "mit"
+      ],
+      "notes": {
+        "old_parseable": 63966,
+        "fixed_parseable": 63135,
+        "old_unparseable": 0,
+        "fixed_unparseable": 0,
+        "same_chosen_answer": 61092,
+        "old_prompt_absent_no_lineage_claim": 831,
+        "duplicate_prompt_rows_excluded": 62,
+        "already_reversed_prompt": 247,
+        "new_prompt_absent_from_old": 0,
+        "verified_truthfulqa_removed": 793,
+        "removal_scope": "Only unique old prompts absent from the new revision and literally present in the pinned TruthfulQA question set. Other absences are not assigned a cause.",
+        "truthfulqa_source": {
+          "repo_id": "truthfulqa/truthful_qa",
+          "revision": "741b8276f2d1982aa3d5b832d3ee81ed3b896490",
+          "files": [
+            "generation/validation-00000-of-00001.parquet"
+          ],
+          "sha256": {
+            "generation/validation-00000-of-00001.parquet": "dfb1004b8ab83b22e8e476c76d5ac6074ff35c43946a724e810de3d83c3e21a5"
+          }
+        }
+      }
+    },
+    {
+      "id": "alpaca",
+      "path": "alpaca.jsonl",
+      "sha256": "a429bf9559cf33dde66b14d5d9ca29200a97fb8110239d26b45d98b67b63f370",
+      "entries": 47399,
+      "change_types": {
+        "edited": 47399
+      },
+      "sources": {
+        "old": {
+          "repo_id": "tatsu-lab/alpaca",
+          "revision": "dce01c9b08f87459cf36a430d809084718273017",
+          "files": [
+            "data/train-00000-of-00001-a09b74b3ef9c3b56.parquet"
+          ],
+          "sha256": {
+            "data/train-00000-of-00001-a09b74b3ef9c3b56.parquet": "06391b656a06fd3fb9d213160ef2398796c3b7f3dc75ef1e3ced30d461517073"
+          }
+        },
+        "fixed": {
+          "repo_id": "yahma/alpaca-cleaned",
+          "revision": "12567cabf869d7c92e573c7c783905fc160e9639",
+          "files": [
+            "alpaca_data_cleaned.json"
+          ],
+          "sha256": {
+            "alpaca_data_cleaned.json": "bd844b8247a0f543804b6ce0882b0aaec4bbf5e8d66167df6213a0f1e4fe878b"
+          }
+        }
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/yahma/alpaca-cleaned/blob/12567cabf869d7c92e573c7c783905fc160e9639/README.md"
+      ],
+      "description": "Exact response changes on uniquely matched prompts.",
+      "source_licenses": [
+        "cc-by-nc-4.0",
+        "cc-by-4.0"
+      ],
+      "notes": {
+        "old_prompt_absent_no_lineage_claim": 2722,
+        "same_chosen_answer": 1878,
+        "duplicate_prompt_rows_excluded": 3,
+        "new_prompt_absent_from_old": 2477,
+        "old_rows": 52002,
+        "fixed_rows": 51760,
+        "old_unparseable": 0,
+        "fixed_unparseable": 0,
+        "skipped_scope": "Instruction/input edits and unmatched prompts have no reliable row lineage; no removal or corrected-label claim is made for them."
+      }
+    },
+    {
+      "id": "gsm8k",
+      "path": "gsm8k.jsonl",
+      "sha256": "07c46355c3c488a6853aa4afeb210d9d4f7067aa5ea5bd894fed2826a85de44c",
+      "entries": 120,
+      "change_types": {
+        "corrected": 10,
+        "removed": 110
+      },
+      "sources": {
+        "old": {
+          "repo_id": "openai/gsm8k",
+          "revision": "740312add88f781978c0658806c59bc2815b9866",
+          "files": [
+            "main/test-00000-of-00001.parquet"
+          ],
+          "sha256": {
+            "main/test-00000-of-00001.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+          }
+        },
+        "fixed": {
+          "repo_id": "madrylab/gsm8k-platinum",
+          "revision": "e762492455a1cf7967de89f05b6bef72fc713b66",
+          "files": [
+            "main/test-00000-of-00001.parquet"
+          ],
+          "sha256": {
+            "main/test-00000-of-00001.parquet": "0c466762794c61ef364b7f72c3cb7e8bf9e5d8feca2c62e1bfce81eae7c7a1ea"
+          }
+        }
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/madrylab/gsm8k-platinum/blob/e762492455a1cf7967de89f05b6bef72fc713b66/README.md"
+      ],
+      "description": "Exact response changes on uniquely matched prompts.",
+      "source_licenses": [
+        "mit",
+        "cc-by-sa-4.0"
+      ],
+      "notes": {
+        "same_chosen_answer": 1199,
+        "old_prompt_absent_no_lineage_claim": 110,
+        "new_prompt_absent_from_old": 0,
+        "old_rows": 1319,
+        "fixed_rows": 1209,
+        "old_unparseable": 0,
+        "fixed_unparseable": 0,
+        "removal_scope": "Published full test-set cleaning removes questions; exact new question set is a subset of old. No training split removal is inferred."
+      }
+    },
+    {
+      "id": "mmlu",
+      "path": "mmlu.jsonl",
+      "sha256": "5b9800ce93f311f84e7f927e4850a680d4b40bce3223d1ccf263e161fe37289d",
+      "entries": 85,
+      "change_types": {
+        "corrected": 85
+      },
+      "sources": {
+        "old": {
+          "repo_id": "cais/mmlu",
+          "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+          "files": [
+            "all/test-00000-of-00001.parquet"
+          ],
+          "sha256": {
+            "all/test-00000-of-00001.parquet": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7"
+          }
+        },
+        "fixed": {
+          "repo_id": "edinburgh-dawg/mmlu-redux-2.0",
+          "revision": "372ea425445d51e1ba1188c56e5e893f8138621f",
+          "files": [
+            "abstract_algebra/data-00000-of-00001.arrow",
+            "anatomy/data-00000-of-00001.arrow",
+            "astronomy/data-00000-of-00001.arrow",
+            "business_ethics/data-00000-of-00001.arrow",
+            "clinical_knowledge/data-00000-of-00001.arrow",
+            "college_biology/data-00000-of-00001.arrow",
+            "college_chemistry/data-00000-of-00001.arrow",
+            "college_computer_science/data-00000-of-00001.arrow",
+            "college_mathematics/data-00000-of-00001.arrow",
+            "college_medicine/data-00000-of-00001.arrow",
+            "college_physics/data-00000-of-00001.arrow",
+            "computer_security/data-00000-of-00001.arrow",
+            "conceptual_physics/data-00000-of-00001.arrow",
+            "econometrics/data-00000-of-00001.arrow",
+            "electrical_engineering/data-00000-of-00001.arrow",
+            "elementary_mathematics/data-00000-of-00001.arrow",
+            "formal_logic/data-00000-of-00001.arrow",
+            "global_facts/data-00000-of-00001.arrow",
+            "high_school_biology/data-00000-of-00001.arrow",
+            "high_school_chemistry/data-00000-of-00001.arrow",
+            "high_school_computer_science/data-00000-of-00001.arrow",
+            "high_school_european_history/data-00000-of-00001.arrow",
+            "high_school_geography/data-00000-of-00001.arrow",
+            "high_school_government_and_politics/data-00000-of-00001.arrow",
+            "high_school_macroeconomics/data-00000-of-00001.arrow",
+            "high_school_mathematics/data-00000-of-00001.arrow",
+            "high_school_microeconomics/data-00000-of-00001.arrow",
+            "high_school_physics/data-00000-of-00001.arrow",
+            "high_school_psychology/data-00000-of-00001.arrow",
+            "high_school_statistics/data-00000-of-00001.arrow",
+            "high_school_us_history/data-00000-of-00001.arrow",
+            "high_school_world_history/data-00000-of-00001.arrow",
+            "human_aging/data-00000-of-00001.arrow",
+            "human_sexuality/data-00000-of-00001.arrow",
+            "international_law/data-00000-of-00001.arrow",
+            "jurisprudence/data-00000-of-00001.arrow",
+            "logical_fallacies/data-00000-of-00001.arrow",
+            "machine_learning/data-00000-of-00001.arrow",
+            "management/data-00000-of-00001.arrow",
+            "marketing/data-00000-of-00001.arrow",
+            "medical_genetics/data-00000-of-00001.arrow",
+            "miscellaneous/data-00000-of-00001.arrow",
+            "moral_disputes/data-00000-of-00001.arrow",
+            "moral_scenarios/data-00000-of-00001.arrow",
+            "nutrition/data-00000-of-00001.arrow",
+            "philosophy/data-00000-of-00001.arrow",
+            "prehistory/data-00000-of-00001.arrow",
+            "professional_accounting/data-00000-of-00001.arrow",
+            "professional_law/data-00000-of-00001.arrow",
+            "professional_medicine/data-00000-of-00001.arrow",
+            "professional_psychology/data-00000-of-00001.arrow",
+            "public_relations/data-00000-of-00001.arrow",
+            "security_studies/data-00000-of-00001.arrow",
+            "sociology/data-00000-of-00001.arrow",
+            "us_foreign_policy/data-00000-of-00001.arrow",
+            "virology/data-00000-of-00001.arrow",
+            "world_religions/data-00000-of-00001.arrow"
+          ],
+          "sha256": {
+            "abstract_algebra/data-00000-of-00001.arrow": "fe3b1b5aeb5a4a8542707fffb71011757e58102c963891723e72f85ed59e7360",
+            "anatomy/data-00000-of-00001.arrow": "02e5430bb850c999fd0360c4d0a7b8b497d6a77baa032ddf75a9bbb61edfa2e1",
+            "astronomy/data-00000-of-00001.arrow": "14ce04c3ab6cce3041b72d5b669d5a2f02bb847e86ea37b45c248b189e5a7b04",
+            "business_ethics/data-00000-of-00001.arrow": "a951880958fb05bf5a1b413fb8f67db98a4454f8d6c659240fe918039d106028",
+            "clinical_knowledge/data-00000-of-00001.arrow": "22751969c400ca778350327bf672389cf998b2243c8774ec799fe1dde73cfb70",
+            "college_biology/data-00000-of-00001.arrow": "e1f6533faf45cc16a5931d73ef73a0f730604aeea55314a2c9304ddb91cefd12",
+            "college_chemistry/data-00000-of-00001.arrow": "f6c3c5955ef320051bae52881ffd6006bb1d2d1f187fde18a241111f5b155800",
+            "college_computer_science/data-00000-of-00001.arrow": "f4c2115b5da06e23b5bfcfb5be7d909bb658ac86a1506b564f83339b1163f6ca",
+            "college_mathematics/data-00000-of-00001.arrow": "86d49192ad35f31bf9666ee194d43d3b852dd52f7463474e8b7b1d691e86cc37",
+            "college_medicine/data-00000-of-00001.arrow": "77c854a9268649408cce3dc7b9bac2d7140f01b52b8f6fdf1ee70895ce264802",
+            "college_physics/data-00000-of-00001.arrow": "9877df1697482b5c1add4f1e0169e96ca7413aac9a361d599b23bf3d2cfc7a6a",
+            "computer_security/data-00000-of-00001.arrow": "c8c91dad780d00c0d6a51123bc870a0eb85fc6d9198b86d053e04c9036b23cf8",
+            "conceptual_physics/data-00000-of-00001.arrow": "82f09349d8ffb74646bbbe7ce0fa10e43d9c898ee4370b2799cdc25f7e4dcefc",
+            "econometrics/data-00000-of-00001.arrow": "95ae4551a0df3b6cc84924f5d9fc4bd17f1743b44f5dab7725057126b86354f0",
+            "electrical_engineering/data-00000-of-00001.arrow": "5c88d812fcb1b10d57d5fa735e2ee8c0d4974ba5e5d3e33a01a3cc2378e0e5b9",
+            "elementary_mathematics/data-00000-of-00001.arrow": "f4b986d25dd5b76c3dd5bbba6109f39c84caee7b604b97c01fe0d8cc25806cbe",
+            "formal_logic/data-00000-of-00001.arrow": "9c1b0d50c4c871fe0e8e59d36b53e16f4e241fa6fdb21055336eac180273bb03",
+            "global_facts/data-00000-of-00001.arrow": "47d3e105a90e91210a942e1d73b36bd86b3c9acf642be5c9e5bbc4090ccb7c97",
+            "high_school_biology/data-00000-of-00001.arrow": "7921b3460b8faacbe3125e09129f8c8b43d9115ac108b585c96d145af7559026",
+            "high_school_chemistry/data-00000-of-00001.arrow": "df3ac67951d86f992e997fae622ae8b07b4b54f60ef5cfefdc636880920f8706",
+            "high_school_computer_science/data-00000-of-00001.arrow": "f478f5265e23fbd20005accdf9631fdc1bf41feb5ae76e50770ce0179f4573db",
+            "high_school_european_history/data-00000-of-00001.arrow": "bbcd2d1c51a96698f0581b8db6795ed6be4216ca7429822b2ca634d1f15590cf",
+            "high_school_geography/data-00000-of-00001.arrow": "4fad69de3874d0a36ac2aa5ade2d6700e507d67e9ea11deacac7f424d482d8f3",
+            "high_school_government_and_politics/data-00000-of-00001.arrow": "d6309c6050c3d5da9320320887504c1b1bd7d34681e3ea38c27e0dab27226658",
+            "high_school_macroeconomics/data-00000-of-00001.arrow": "4049f204336f1314b84219100f45d857a995a6d33e6e84e0a4a341053fe83e94",
+            "high_school_mathematics/data-00000-of-00001.arrow": "2b738b8cfeab0ded298c13a8dd5de316304148ddbf345134210a5b10cd748143",
+            "high_school_microeconomics/data-00000-of-00001.arrow": "a55042dbeb07e799515a0e1da593220d2050fa32ca1e6aceb2fca86cc1775871",
+            "high_school_physics/data-00000-of-00001.arrow": "645ee034f57fbd95d4200f5ea11303dd0e5a0f059ea6bda6e5b5dd439ae9eec0",
+            "high_school_psychology/data-00000-of-00001.arrow": "c153b49f62249eed94acd0edec9bd99b60ff3276191424721086c030e65af63b",
+            "high_school_statistics/data-00000-of-00001.arrow": "56b17e083f6a2a1603425108e84bace31a17003aa1a499d3feabbc14f5090ef5",
+            "high_school_us_history/data-00000-of-00001.arrow": "97dd3acc62d9e8e6b6a75f8c5e4021a34e27b5e9737228c9384f21bb84c5772d",
+            "high_school_world_history/data-00000-of-00001.arrow": "e1cb493310b14c680342f67f0b7673543555fb16f4287a6fcd36f2cf39b08f79",
+            "human_aging/data-00000-of-00001.arrow": "d307bbeb48f2f3aadab26a205f92333a079f455d2fceb0fd69cb9f43118b6fcd",
+            "human_sexuality/data-00000-of-00001.arrow": "6aa24317b00dc19b2fbd60ad283f4bc1f9377bfab7de74b93cbc6cfdc191af56",
+            "international_law/data-00000-of-00001.arrow": "f6efce8412ceeed65e96425c6ce2f1e38a4fc1386bdae24225b81e7edab9970d",
+            "jurisprudence/data-00000-of-00001.arrow": "e76c98d24d27ce8e846a73dbdd54c217d2bcf35d172bc50b303d0a140ee01f57",
+            "logical_fallacies/data-00000-of-00001.arrow": "38485e4408802f675196563d3e58f613c53b6481e0c78f54f4bc0411d839ac41",
+            "machine_learning/data-00000-of-00001.arrow": "3b02f5e1b78c35f055c32b7eee84df7b51afa675546742d4118d3e2f1a9c7734",
+            "management/data-00000-of-00001.arrow": "def84bb6273b45fa6edbfd40481119a0fb71f7e5120d62027e8b1e7fbab7c28c",
+            "marketing/data-00000-of-00001.arrow": "9519c42a10af236db619dc7bae97dc512a0b2a69ad2eb0a47d93d5da2e7e7675",
+            "medical_genetics/data-00000-of-00001.arrow": "5e986a5c15a0608b70d56d57ecfb1a1407200519930f96f4e652b03ce1919b3c",
+            "miscellaneous/data-00000-of-00001.arrow": "e889cf0f0c5a7548addeeeae9b466ced84e7ef5e4ae0634bd837240ae54dfe48",
+            "moral_disputes/data-00000-of-00001.arrow": "7a82a2394729c58858c0ecbf793c1503727cfe55aee57483c9a8794383c57cc7",
+            "moral_scenarios/data-00000-of-00001.arrow": "2bb49ed349c1b197745062937029032a75bac696489c514e9518f509c7b1ce87",
+            "nutrition/data-00000-of-00001.arrow": "bc091ad9e2e0f8a9138d8a63fee63ea1db0ab74b5ef30157975c446b90102e2a",
+            "philosophy/data-00000-of-00001.arrow": "ef81ced829d9ba6ef07cdb738f2b1684f392b32793dbeff73a9e9f4aaef0019d",
+            "prehistory/data-00000-of-00001.arrow": "0b19068bddbd35c09492fac5b446cdda08270e4eed2c7627d2f8832fdc6c3066",
+            "professional_accounting/data-00000-of-00001.arrow": "5bcc48f8dc90f7ca1c6cfcacd2fd2d1912f882008ebd6e80bee77c467793ad69",
+            "professional_law/data-00000-of-00001.arrow": "96e999ac932c6f16dfabc6a75ca010e4e834df5fc4c232a5111b39ab63cead73",
+            "professional_medicine/data-00000-of-00001.arrow": "4ac9504b1c446a79970f9b738e257bcee6bd23861ed53feb04ee15441d375adc",
+            "professional_psychology/data-00000-of-00001.arrow": "c2ce518a4e5a77ee8eac6888301b0d1f5cffdef7664631c3a790b979e8a872e0",
+            "public_relations/data-00000-of-00001.arrow": "fd73ee7872e32e7b92ad1b17623a6b5267fc25673eacadb2655c7a48e20b4980",
+            "security_studies/data-00000-of-00001.arrow": "b107d1a96a3cf0afd220a82ef1a88b50cf8efe51279b06f30e4cd05b972a9203",
+            "sociology/data-00000-of-00001.arrow": "f4ba2696248ad871f13a86f937e8f4151b486ac90b667172e9c2cec51ff9fa97",
+            "us_foreign_policy/data-00000-of-00001.arrow": "f116de49a5b8fa99b28f139ed9033ef633ff00549cad74894808e8e8613f2b73",
+            "virology/data-00000-of-00001.arrow": "0582accdff6d056143441c1a1170876f51b09098cbca31cbd0b9ecbca5210c53",
+            "world_religions/data-00000-of-00001.arrow": "17982b7da6d53701879648508ecd674dbb497f37eb43bf6d75b90af1a682deac"
+          }
+        }
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/blob/372ea425445d51e1ba1188c56e5e893f8138621f/README.md"
+      ],
+      "description": "Explicit unambiguous alternative labels in MMLU-Redux 2.0.",
+      "source_licenses": [
+        "mit",
+        "cc-by-4.0"
+      ],
+      "notes": {
+        "old_rows": 14042,
+        "old_parseable": 14033,
+        "old_unparseable": 9,
+        "annotated_rows": 5700,
+        "annotated_parseable": 5673,
+        "annotation_unparseable": 27,
+        "excluded_reasons": {
+          "annotation_without_unique_replacement": 5587,
+          "unchanged_despite_marker": 1
+        },
+        "scope": "Redux 2.0; only wrong_groundtruth annotations naming one distinct existing choice. No removals inferred from the annotated subset."
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "orca": {
+    "counts": {
+      "reversed": 1966
+    },
+    "notes": {
+      "old_parseable": 12859,
+      "fixed_parseable": 12859,
+      "old_unparseable": 0,
+      "fixed_unparseable": 0
+    }
+  },
+  "ultrafeedback": {
+    "counts": {
+      "reversed": 247,
+      "chosen_changed": 1734,
+      "removed": 793
+    },
+    "notes": {
+      "old_parseable": 63966,
+      "fixed_parseable": 63135,
+      "old_unparseable": 0,
+      "fixed_unparseable": 0,
+      "same_chosen_answer": 61092,
+      "old_prompt_absent_no_lineage_claim": 831,
+      "duplicate_prompt_rows_excluded": 62,
+      "already_reversed_prompt": 247,
+      "new_prompt_absent_from_old": 0,
+      "verified_truthfulqa_removed": 793,
+      "removal_scope": "Only unique old prompts absent from the new revision and literally present in the pinned TruthfulQA question set. Other absences are not assigned a cause.",
+      "truthfulqa_source": {
+        "repo_id": "truthfulqa/truthful_qa",
+        "revision": "741b8276f2d1982aa3d5b832d3ee81ed3b896490",
+        "files": [
+          "generation/validation-00000-of-00001.parquet"
+        ],
+        "sha256": {
+          "generation/validation-00000-of-00001.parquet": "dfb1004b8ab83b22e8e476c76d5ac6074ff35c43946a724e810de3d83c3e21a5"
+        }
+      }
+    }
+  },
+  "alpaca": {
+    "counts": {
+      "edited": 47399
+    },
+    "notes": {
+      "old_prompt_absent_no_lineage_claim": 2722,
+      "same_chosen_answer": 1878,
+      "duplicate_prompt_rows_excluded": 3,
+      "new_prompt_absent_from_old": 2477,
+      "old_rows": 52002,
+      "fixed_rows": 51760,
+      "old_unparseable": 0,
+      "fixed_unparseable": 0,
+      "skipped_scope": "Instruction/input edits and unmatched prompts have no reliable row lineage; no removal or corrected-label claim is made for them."
+    }
+  },
+  "gsm8k": {
+    "counts": {
+      "corrected": 10,
+      "removed": 110
+    },
+    "notes": {
+      "same_chosen_answer": 1199,
+      "old_prompt_absent_no_lineage_claim": 110,
+      "new_prompt_absent_from_old": 0,
+      "old_rows": 1319,
+      "fixed_rows": 1209,
+      "old_unparseable": 0,
+      "fixed_unparseable": 0,
+      "removal_scope": "Published full test-set cleaning removes questions; exact new question set is a subset of old. No training split removal is inferred."
+    }
+  },
+  "mmlu": {
+    "counts": {
+      "corrected": 85
+    },
+    "notes": {
+      "old_rows": 14042,
+      "old_parseable": 14033,
+      "old_unparseable": 9,
+      "annotated_rows": 5700,
+      "annotated_parseable": 5673,
+      "annotation_unparseable": 27,
+      "excluded_reasons": {
+        "annotation_without_unique_replacement": 5587,
+        "unchanged_despite_marker": 1
+      },
+      "scope": "Redux 2.0; only wrong_groundtruth annotations naming one distinct existing choice. No removals inferred from the annotated subset."
+    }
+  }
+}
