@@ -26,7 +26,7 @@ The package publication status is tracked in [RELEASE.md](RELEASE.md); until pub
 
 These are agreements with dataset revisions, not independent judgments of answer quality. Runs locally with Python 3.11+. No model calls, server, or database service.
 
-The [sample HTML report](examples/report.html) shows the first 50 reversed pairs from the pinned Intel/Argilla comparison, with the full comparison and llmat summary counts. The small [JSON summary](examples/report.json) is also committed. Full HTML, CSV, and row-level audit files belong under the ignored `outputs/` directory. Download the sample HTML and open it locally; all text and styling are included in the file.
+The [sample HTML report](https://github.com/JOJOCUP1/prefdiff/blob/main/examples/report.html) shows the first 50 reversed pairs from the pinned Intel/Argilla comparison, with the full comparison and llmat summary counts. The small [JSON summary](examples/report.json) is also committed. Full HTML, CSV, and row-level audit files belong under the ignored `outputs/` directory. Download the sample HTML and open it locally; all text and styling are included in the file.
 
 ## Install and try it
 
@@ -38,7 +38,7 @@ prefdiff compare examples/old.jsonl examples/new.jsonl --old-mapping examples/si
 python -m pytest -q
 ```
 
-On macOS/Linux, activate with `source .venv/bin/activate`. For the measured dependency versions, install `requirements.lock` before installing the project: `python -m pip install -r requirements.lock`, then `python -m pip install -e . --no-deps`. The package needs only its base dependencies for comparisons; DuckDB and pytest are evaluation/development extras.
+On macOS/Linux, activate with `source .venv/bin/activate`. For the measured dependency versions, install `requirements.lock` before installing the project: `python -m pip install -r requirements.lock`, then `python -m pip install -e . --no-deps`. The package needs only its base dependencies for in-memory comparisons; DuckDB is available through the evaluation and streaming extras, and pytest through the development extra.
 
 The small example prints one reversal and one unchanged pair. `prefdiff compare --help` lists all options. `--json` writes the summary and unparseable coordinates; `--csv` writes one row per finding with reasons, informational notes, old/new coordinates, and downstream status/coordinates; `--html` writes the self-contained report. The HTML shows each reversed prompt once and the old/new chosen and rejected answers side by side, with downstream badges and a separate ambiguity/unparseable section. Long texts use plain `<details>` elements without truncating the content. No JavaScript or external resources are used.
 
@@ -64,7 +64,7 @@ print(comparison.summary(), mix.summary(), known.summary())
 write_reports(comparison, downstream=mix, html_path="report.html")
 ```
 
-Each input can also be an iterable of `prefdiff.loader.Record` objects, without a mapping. Hub sources require `revision` and optionally `files`; `compare` uses `old_revision`, `new_revision`, `old_files`, and `new_files`. Pass a list as `unparseable` (or `old_unparseable` / `new_unparseable`) to collect malformed-row coordinates; without a collector, malformed rows raise. API calls return results and never write reports implicitly. Use `Path` objects for report output paths.
+Each input can also be an iterable of `prefdiff.loader.Record` objects, without a mapping. Hub sources require `revision` and optionally `files`; `compare` uses `old_revision`, `new_revision`, `old_files`, and `new_files`. In-memory calls raise on malformed rows unless given a list as `unparseable` (or `old_unparseable` / `new_unparseable`) to collect their coordinates. Streaming stores parse failures on disk by default. API calls return results and never write reports implicitly. Use `Path` objects for report output paths.
 
 The test matrix covers Ubuntu, Windows and macOS with Python 3.11 and 3.12. Normal tests block network access. Set `PREFDIFF_NETWORK_TESTS=1` to enable tests marked `network`, or enable the network input in the manual GitHub workflow.
 
@@ -96,11 +96,11 @@ Hugging Face input requires a full 40-character revision hash. Use `--old-file` 
 prefdiff compare Intel/orca_dpo_pairs argilla/distilabel-intel-orca-dpo-pairs --old-mapping examples/old.mapping.json --new-mapping examples/new.mapping.json --old-revision 624952e3f420ae18d88b31977ee2ea436c833abb --new-revision 0b10ec0df32c919f95126b203c8f5962b6875896 --old-file orca_rlhf.jsonl --new-file data/train-00000-of-00001.parquet
 ```
 
-Downloads happen only for remote inputs. Once files are local, comparisons need no network. Large datasets are indexed in memory; no claim of out-of-core operation is made.
+Downloads happen only for remote inputs. Once files are local, comparisons need no network. The default comparison indexes rows in memory; use the optional streaming mode below for disk-backed operation.
 
 ## Evaluation
 
-The reference repositories and tested downstreams are verified and pinned with SHA-256 file checksums in [examples/manifest.json](examples/manifest.json). The scanner maps Intel `question` and Argilla `input` as prompts and consumes only `chosen` and `rejected` alongside them. Parquet reads project these columns. Only `eval/` reads Argilla's original answers, swap markers, scores, and the mix's origin field for evaluation; they never enter the scanner's identities.
+The reference repositories and tested downstreams are verified and pinned with SHA-256 file checksums in [examples/manifest.json](examples/manifest.json). The scanner maps Intel `question` and Argilla `input` as prompts and consumes only `chosen` and `rejected` alongside them. Parquet reads project these columns. In this pinned comparison, only `eval/` reads Argilla's original answers, swap markers, scores, and the mix's origin field for evaluation; they never enter the scanner's identities.
 
 Reproduce the full evaluation and benchmark:
 
@@ -248,6 +248,50 @@ Sharath has 11,859 malformed rows with reassigned fields; its absence count cove
 
 Explicit mappings for additional formats are [end_tokens.mapping.json](examples/end_tokens.mapping.json) (an optional system prefix, a question ending in `<|endoftext|>`, and answer end tokens) and [zangs.mapping.json](examples/zangs.mapping.json) (complete ChatML messages). Malformed framing is unparseable. Bunkalab's zipped CSV is read by the evaluation transport, not by implicit CLI format guessing.
 
+## Scores and full chat context
+
+Score columns are opt-in and must be mapped together:
+
+```json
+{"prompt":"prompt","chosen":"answer_a","rejected":"answer_b","chosen_score":"score_a","rejected_score":"score_b"}
+```
+
+The higher score determines preference, even if it is in the nominal rejected column. Loaded answers and scores are reordered together so reports show that preferred answer as chosen; source coordinates still refer to the original row. Equal scores are ambiguous with a `tied_scores` reason. Missing, nonnumeric or nonfinite mapped scores are unparseable. Unmapped scores remain ignored, including in the pinned Intel/Argilla evaluation. The short independent SQL baseline accepts unscored flat mappings only; it rejects unsupported mappings rather than silently dropping their meaning.
+
+For message arrays, `"context":"full"` in a `chat_last_turn` mapping, or `compare --full-context`, hashes all role/content messages before the final assistant, including system messages. Roles and normalized content are serialized as a canonical JSON array, preserving message boundaries. Both answer histories must agree. Last-turn extraction remains the default. The known Orca registry uses question-only identities, so a full-context identity is not interchangeable with that registry.
+
+## Optional fuzzy matching
+
+`compare --fuzzy` adds `edited_and_reversed` and `edited_same` candidates after exact matching. The prompt and one answer must match exactly after normalization; the other answer must pass normalized Levenshtein similarity. Both directions must have a unique candidate. The default threshold is 0.9; set `--fuzzy-threshold 0.8` explicitly to loosen it. Prompt edits, two-answer edits and multiple plausible matches remain unmatched. A merged finding uses the old key and records its new key and similarity in notes; counts describe findings after those merges.
+
+**Fuzzy matches can be false positives.** In [the measured benchmark](eval/FUZZY.md), threshold 0.8 raises original-suite recall from 71.43% to 85.71% with zero false positives. Default 0.9 does not recover its longer appended edits. An additional artificial near-replacement challenge yields 615 true positives and 615 false positives for edited reversals (50% precision), illustrating that similar text does not prove common lineage. This artificial prevalence is not a real-world precision estimate. Exact matching retains zero false positives in both suites. Fuzzy candidates have a separate HTML section and never enter the exact registry or downstream reversal check.
+
+## Streaming comparison
+
+```sh
+pip install 'prefdiff[stream]'
+prefdiff compare old.parquet new.parquet --old-mapping mapping.json --new-mapping mapping.json --streaming --memory-limit 128MB --json outputs/summary.json --csv outputs/findings.csv --html outputs/report.html
+```
+
+The loader feeds Arrow batches into temporary on-disk DuckDB tables. CSV and parse-failure output are streamed. HTML defaults to 50 reversed cards while retaining full counts and exception sections; use `--html-limit` to set the card count. `--temp-dir` selects the parent of the temporary database. The engine memory limit is not a total-process RSS limit: Arrow, Python and the largest duplicate-identity group also consume memory. Extremely large duplicate groups can still be expensive. Streaming cannot be combined with fuzzy matching, a downstream input or `--findings-json`; use CSV for all findings. Full data and temporary files remain outside Git. See [the scale measurement](eval/SCALE.md) for the actual two-million-row run and its scope.
+
+The Python API returns a context manager in streaming mode:
+
+```python
+from prefdiff import compare
+with compare("old.parquet", "new.parquet", old_mapping="mapping.json",
+             new_mapping="mapping.json", streaming=True) as result:
+    print(result.summary())
+    for finding in result.iter_findings(classification="reversed", limit=50):
+        print(finding.key)
+```
+
+Omit Python unparseable collectors for disk-only issue storage; supplying a list deliberately retains those issues in caller memory.
+
+## GitHub Action
+
+[action.yml](action.yml) compares two full revisions of one Hub dataset, writes a job summary and can post the counts on the triggering PR. See [the action example](docs/action.md) for mappings, file selections, permissions and report artifacts. Ordinary CI is offline; the manual workflow's network switch also runs an end-to-end action smoke test.
+
 ## Training experiment
 
 [The DPO experiment](experiments/dpo_effect/README.md) compares a pinned Qwen2.5 0.5B model with LoRA on all 12,859 original Intel rows against the same rows with only the 1,966 registry pairs flipped. System text, data order and hyperparameters are preserved within each of three paired seeds. It evaluates implicit DPO reward preference accuracy on a pinned external RewardBench split after exact prompt-overlap filtering, with a paired-seed confidence interval.
@@ -264,13 +308,13 @@ Training is separate from the CLI; ordinary comparisons never load a model.
 
 ## Limits
 
-- Changes beyond whitespace or NFC, including punctuation and paraphrases, create different identities. An edited pair appears as old-only and new-only.
+- In default exact mode, changes beyond whitespace or NFC create different identities. An edited pair appears as old-only and new-only. Optional fuzzy results are heuristic and can confuse replacements with edits.
 - Duplicate pair keys are excluded even when all duplicate rows agree on orientation. Repeated prompts with different pairs remain eligible.
 - The example mapping excludes `system` text. It compares question/answer pairs, not complete training conversations. Changing only unmapped fields cannot be detected.
-- Equal normalized answers have no orientation. Tie metadata is unavailable to the scanner, so preserved chosen/rejected order remains unchanged.
-- Chat-array extraction compares the last user/assistant turn, not the full conversation. The strict ChatML rule supports one user turn only. Earlier context changes can therefore be invisible to the identity, or make an unsupported serialization unparseable.
+- Equal normalized answers have no orientation. Explicit mapped equal scores also abstain. Without score mappings, tie metadata is ignored and preserved chosen/rejected order remains unchanged.
+- Default chat-array extraction compares the last user/assistant turn. Use full context when earlier history matters. The strict serialized ChatML rules still support one user turn only.
 - Unparseable rows never produce keys. If any occur, absence claims apply only to parsed rows; the JSON and HTML list each excluded coordinate.
-- No fuzzy matching or semantic judgment is performed. SHA-256 collisions are assumed negligible.
+- No semantic or answer-quality judgment is performed. SHA-256 collisions are assumed negligible. Registry hits establish revision agreement, not whether a model used the row.
 
 Decisions are recorded in [DECISIONS.md](DECISIONS.md). These are label-agreement and exact-identity checks, not independent judgments of answer quality.
 

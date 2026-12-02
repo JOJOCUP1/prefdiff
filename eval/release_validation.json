@@ -1,0 +1,55 @@
+{
+  "evaluation": {
+    "answer_key_rows": 12859,
+    "status_counts": {
+      "swapped": 1966,
+      "tie": 4009,
+      "unchanged": 6884
+    },
+    "answer_key_swapped_keys": 1966,
+    "detected_reversals": 1966,
+    "true_positives": 1966,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "eligible_pairs": 12857,
+    "eligible_rows": 12857,
+    "eligible_swapped_pairs": 1966,
+    "eligible_precision": 1.0,
+    "eligible_recall": 1.0,
+    "predictions_outside_eligible_pairs": 0,
+    "unmatched_original_rows": 0,
+    "unmatched_old_rows": 0,
+    "unmatched_new_rows": 0,
+    "ambiguous_old_rows": 2,
+    "ambiguous_new_rows": 2,
+    "excluded_rows": 2,
+    "exclusion_reason_counts": {
+      "identical_answers": 2
+    },
+    "informational_note_counts": {
+      "duplicate_prompt_new": 364,
+      "duplicate_prompt_old": 364
+    },
+    "marker_inconsistencies": 0,
+    "raw_marker_inconsistencies": 0,
+    "disagreement_rows": 0
+  },
+  "comparison": {
+    "old_rows": 12859,
+    "new_rows": 12859,
+    "pair_keys": 12859,
+    "counts": {
+      "same_orientation": 10891,
+      "reversed": 1966,
+      "only_in_old": 0,
+      "only_in_new": 0,
+      "ambiguous": 2
+    },
+    "ambiguous_old_rows": 2,
+    "ambiguous_new_rows": 2
+  },
+  "sql_all_classifications_equal": true,
+  "scope": "Post-feature exact-mode regression; timing excluded because concurrent work makes this unsuitable as a performance benchmark."
+}
