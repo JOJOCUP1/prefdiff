@@ -2,3 +2,7 @@
 
 __version__ = "0.1.0"
 
+from .api import check_downstream, check_registry, compare
+
+__all__ = ["compare", "check_downstream", "check_registry", "__version__"]
+

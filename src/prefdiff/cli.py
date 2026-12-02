@@ -8,9 +8,7 @@ from typing import Annotated
 import typer
 
 from . import __version__
-from .compare import compare_records
-from .downstream import check_downstream
-from .loader import iter_records, load_mapping
+from .api import check_downstream, compare
 from .report import write_reports
 
 app = typer.Typer(no_args_is_help=True, help="Find exact preference reversals between dataset revisions.")
@@ -72,16 +70,19 @@ def compare_command(
         validate_output_paths(outputs, inputs)
         old_issues, new_issues, downstream_issues = [], [], []
         input_paths: list[Path] = []
-        comparison = compare_records(
-            iter_records(old, load_mapping(old_mapping), revision=old_revision, files=old_file, cache_dir=cache_dir, unparseable=old_issues, input_paths=input_paths),
-            iter_records(new, load_mapping(new_mapping), revision=new_revision, files=new_file, cache_dir=cache_dir, unparseable=new_issues, input_paths=input_paths),
+        comparison = compare(
+            old, new, old_mapping=old_mapping, new_mapping=new_mapping,
+            old_revision=old_revision, new_revision=new_revision,
+            old_files=old_file, new_files=new_file, cache_dir=cache_dir,
+            old_unparseable=old_issues, new_unparseable=new_issues, input_paths=input_paths,
         )
         downstream_result = None
         if downstream is not None:
             downstream_result = check_downstream(
                 comparison,
-                iter_records(downstream, load_mapping(downstream_mapping), revision=downstream_revision, files=downstream_file, cache_dir=cache_dir, unparseable=downstream_issues, input_paths=input_paths),
-                unparseable=downstream_issues,
+                downstream, mapping=downstream_mapping, revision=downstream_revision,
+                files=downstream_file, cache_dir=cache_dir,
+                unparseable=downstream_issues, input_paths=input_paths,
             )
         validate_output_paths(outputs, inputs + input_paths)
         summary = write_reports(

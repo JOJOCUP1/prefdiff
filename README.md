@@ -46,6 +46,28 @@ The existing `--findings-json findings.json` option still saves all classificati
 
 `--html-limit 50` displays the first 50 reversed pairs in deterministic key order while retaining the full summary and exception sections. It requires `--html` and does not limit CSV, JSON, or detection. Omit it for a full HTML report.
 
+## Python API
+
+The CLI uses the same public functions as Python callers:
+
+```python
+from prefdiff import compare, check_downstream, check_registry
+from prefdiff.report import write_reports
+
+comparison = compare("examples/old.jsonl", "examples/new.jsonl",
+                     old_mapping="examples/simple.mapping.json",
+                     new_mapping="examples/simple.mapping.json")
+mix = check_downstream(comparison, "mix.parquet", mapping="mix.mapping.json")
+known = check_registry("mix.parquet", mapping="mix.mapping.json",
+                       registry="registry/intel_orca_argilla.jsonl")
+print(comparison.summary(), mix.summary(), known.summary())
+write_reports(comparison, downstream=mix, html_path="report.html")
+```
+
+Each input can also be an iterable of `prefdiff.loader.Record` objects, without a mapping. Hub sources require `revision` and optionally `files`; `compare` uses `old_revision`, `new_revision`, `old_files`, and `new_files`. Pass a list as `unparseable` (or `old_unparseable` / `new_unparseable`) to collect malformed-row coordinates; without a collector, malformed rows raise. API calls return results and never write reports implicitly. Use `Path` objects for report output paths.
+
+The test matrix covers Ubuntu, Windows and macOS with Python 3.11 and 3.12. Normal tests block network access. Set `PREFDIFF_NETWORK_TESTS=1` to enable tests marked `network`, or enable the network input in the manual GitHub workflow.
+
 ## Inputs and matching
 
 Read a local JSONL or Parquet file, or a Hugging Face dataset at a full commit hash. A mapping file selects exactly three distinct string columns:
