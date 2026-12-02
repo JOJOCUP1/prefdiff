@@ -1,0 +1,97 @@
+{
+  "searched_on": "2026-12-02",
+  "method": "Public Hub name search followed by pinned dataset cards, file metadata and exact-content checks. This is a bounded candidate search, not an exhaustive lineage graph.",
+  "queries": [
+    {
+      "query": "orca_dpo_pairs",
+      "url": "https://huggingface.co/api/datasets?search=orca_dpo_pairs&limit=100&full=true",
+      "returned": 86,
+      "limit": 100
+    },
+    {
+      "query": "orca-dpo",
+      "url": "https://huggingface.co/api/datasets?search=orca-dpo&limit=100&full=true",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "query": "dpo-mix",
+      "url": "https://huggingface.co/api/datasets?search=dpo-mix&limit=100&full=true",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "query": "bagel",
+      "url": "https://huggingface.co/api/datasets?search=bagel&limit=100&full=true",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "query": "chatml_dpo_pairs",
+      "url": "https://huggingface.co/api/datasets?search=chatml_dpo_pairs&limit=100&full=true",
+      "returned": 8,
+      "limit": 100
+    }
+  ],
+  "candidates": [
+    {
+      "repo_id": "mlabonne/chatml_dpo_pairs",
+      "revision": "83b4615b4141d3f1b3e68de21f62994d9cfd7e12",
+      "rows": 12859,
+      "row_count_basis": "Downloaded file count or Parquet metadata",
+      "card_url": "https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/blob/83b4615b4141d3f1b3e68de21f62994d9cfd7e12/README.md",
+      "selected": true,
+      "evidence": "Explicit source card and preprocessing code load Intel/orca_dpo_pairs.",
+      "scope": "train"
+    },
+    {
+      "repo_id": "jan-hq/bagel_dpo_binarized",
+      "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
+      "rows": 59406,
+      "row_count_basis": "Downloaded file count or Parquet metadata",
+      "card_url": "https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/blob/ff445c9e75e127d5867a54258cadfcfbd87a9da2/README.md",
+      "selected": true,
+      "evidence": "Schema-only card; original Intel content is inferred from exact pair and orientation overlap, not proven by a source recipe.",
+      "scope": "test+train"
+    },
+    {
+      "repo_id": "GenRM/orca_dpo_pairs-Intel",
+      "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
+      "rows": 12859,
+      "row_count_basis": "Downloaded file count or Parquet metadata",
+      "card_url": "https://huggingface.co/datasets/GenRM/orca_dpo_pairs-Intel/blob/9d93ece2a32381ab77221df98c24f3d474a03b75/README.md",
+      "selected": true,
+      "evidence": "The downloaded JSONL SHA-256 is byte-identical to the pinned Intel source. This is a copy control, not an independent mixture.",
+      "scope": "train"
+    },
+    {
+      "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+      "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
+      "rows": 12859,
+      "row_count_basis": "Pinned card train_prefs=12359/test_prefs=500",
+      "card_url": "https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/blob/31c9da6c8e51cf13a141ca1baa5f9f34470f0057/README.md",
+      "selected": false,
+      "evidence": "Candidate reformat; card names OpenOrca but does not state an Intel source. Not selected over candidates with explicit source code or stronger content evidence."
+    },
+    {
+      "repo_id": "Sharathhebbar24/orca_dpo_pairs",
+      "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",
+      "rows": 12859,
+      "row_count_basis": "Downloaded Parquet metadata",
+      "card_url": "https://huggingface.co/datasets/Sharathhebbar24/orca_dpo_pairs/blob/25647d49d7111b2b57393cf56ce18ceabf613f1c/README.md",
+      "selected": false,
+      "evidence": "Card explicitly names Intel, but prompt strings carry an endoftext suffix and answers carry ChatML endings. Not selected because the explicit mlabonne reformat and mixture cover distinct use cases without another extraction rule."
+    },
+    {
+      "repo_id": "CorticalStack/tak-stack-dpo",
+      "revision": "969104800a9b107d24b6d6a74a93d75b2ea0b09c",
+      "rows": 10856,
+      "row_count_basis": "Pinned card",
+      "card_url": "https://huggingface.co/datasets/CorticalStack/tak-stack-dpo/blob/969104800a9b107d24b6d6a74a93d75b2ea0b09c/README.md",
+      "selected": false,
+      "evidence": "Excluded: its card names the cleaned Argilla source, not direct Intel; another cleaned-source control would not address the question."
+    }
+  ],
+  "bagel_provenance_note": "The upstream Bagel card links a builder whose older version loaded Intel directly, but its source changed to Argilla on 2024-01-11. That history is context, not proof of which build jan-hq republished. Current exact matching establishes retained original rows and orientations.",
+  "bagel_historical_source_url": "https://github.com/jondurbin/bagel/blob/864866b544299c59f140bde6eee18558ba461833/bagel/data_sources/orca_dpo_pairs.py"
+}

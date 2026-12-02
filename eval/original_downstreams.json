@@ -1,0 +1,376 @@
+{
+  "reversed_reference_pairs": 1966,
+  "search": {
+    "searched_on": "2026-12-02",
+    "method": "Public Hub name search followed by pinned dataset cards, file metadata and exact-content checks. This is a bounded candidate search, not an exhaustive lineage graph.",
+    "queries": [
+      {
+        "query": "orca_dpo_pairs",
+        "url": "https://huggingface.co/api/datasets?search=orca_dpo_pairs&limit=100&full=true",
+        "returned": 86,
+        "limit": 100
+      },
+      {
+        "query": "orca-dpo",
+        "url": "https://huggingface.co/api/datasets?search=orca-dpo&limit=100&full=true",
+        "returned": 100,
+        "limit": 100
+      },
+      {
+        "query": "dpo-mix",
+        "url": "https://huggingface.co/api/datasets?search=dpo-mix&limit=100&full=true",
+        "returned": 100,
+        "limit": 100
+      },
+      {
+        "query": "bagel",
+        "url": "https://huggingface.co/api/datasets?search=bagel&limit=100&full=true",
+        "returned": 100,
+        "limit": 100
+      },
+      {
+        "query": "chatml_dpo_pairs",
+        "url": "https://huggingface.co/api/datasets?search=chatml_dpo_pairs&limit=100&full=true",
+        "returned": 8,
+        "limit": 100
+      }
+    ],
+    "candidates": [
+      {
+        "repo_id": "mlabonne/chatml_dpo_pairs",
+        "revision": "83b4615b4141d3f1b3e68de21f62994d9cfd7e12",
+        "rows": 12859,
+        "row_count_basis": "Downloaded file count or Parquet metadata",
+        "card_url": "https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/blob/83b4615b4141d3f1b3e68de21f62994d9cfd7e12/README.md",
+        "selected": true,
+        "evidence": "Explicit source card and preprocessing code load Intel/orca_dpo_pairs.",
+        "scope": "train"
+      },
+      {
+        "repo_id": "jan-hq/bagel_dpo_binarized",
+        "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
+        "rows": 59406,
+        "row_count_basis": "Downloaded file count or Parquet metadata",
+        "card_url": "https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/blob/ff445c9e75e127d5867a54258cadfcfbd87a9da2/README.md",
+        "selected": true,
+        "evidence": "Schema-only card; original Intel content is inferred from exact pair and orientation overlap, not proven by a source recipe.",
+        "scope": "test+train"
+      },
+      {
+        "repo_id": "GenRM/orca_dpo_pairs-Intel",
+        "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
+        "rows": 12859,
+        "row_count_basis": "Downloaded file count or Parquet metadata",
+        "card_url": "https://huggingface.co/datasets/GenRM/orca_dpo_pairs-Intel/blob/9d93ece2a32381ab77221df98c24f3d474a03b75/README.md",
+        "selected": true,
+        "evidence": "The downloaded JSONL SHA-256 is byte-identical to the pinned Intel source. This is a copy control, not an independent mixture.",
+        "scope": "train"
+      },
+      {
+        "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+        "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
+        "rows": 12859,
+        "row_count_basis": "Pinned card train_prefs=12359/test_prefs=500",
+        "card_url": "https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/blob/31c9da6c8e51cf13a141ca1baa5f9f34470f0057/README.md",
+        "selected": false,
+        "evidence": "Candidate reformat; card names OpenOrca but does not state an Intel source. Not selected over candidates with explicit source code or stronger content evidence."
+      },
+      {
+        "repo_id": "Sharathhebbar24/orca_dpo_pairs",
+        "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",
+        "rows": 12859,
+        "row_count_basis": "Downloaded Parquet metadata",
+        "card_url": "https://huggingface.co/datasets/Sharathhebbar24/orca_dpo_pairs/blob/25647d49d7111b2b57393cf56ce18ceabf613f1c/README.md",
+        "selected": false,
+        "evidence": "Card explicitly names Intel, but prompt strings carry an endoftext suffix and answers carry ChatML endings. Not selected because the explicit mlabonne reformat and mixture cover distinct use cases without another extraction rule."
+      },
+      {
+        "repo_id": "CorticalStack/tak-stack-dpo",
+        "revision": "969104800a9b107d24b6d6a74a93d75b2ea0b09c",
+        "rows": 10856,
+        "row_count_basis": "Pinned card",
+        "card_url": "https://huggingface.co/datasets/CorticalStack/tak-stack-dpo/blob/969104800a9b107d24b6d6a74a93d75b2ea0b09c/README.md",
+        "selected": false,
+        "evidence": "Excluded: its card names the cleaned Argilla source, not direct Intel; another cleaned-source control would not address the question."
+      }
+    ],
+    "bagel_provenance_note": "The upstream Bagel card links a builder whose older version loaded Intel directly, but its source changed to Argilla on 2024-01-11. That history is context, not proof of which build jan-hq republished. Current exact matching establishes retained original rows and orientations.",
+    "bagel_historical_source_url": "https://github.com/jondurbin/bagel/blob/864866b544299c59f140bde6eee18558ba461833/bagel/data_sources/orca_dpo_pairs.py"
+  },
+  "datasets": [
+    {
+      "repo_id": "mlabonne/chatml_dpo_pairs",
+      "revision": "83b4615b4141d3f1b3e68de21f62994d9cfd7e12",
+      "scope": "All explicitly selected published splits; training-only counts are separate.",
+      "total_source_rows": 12859,
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "matches_any_original_key": 12859,
+      "distinct_original_keys": 12859,
+      "matched_original_key_orientation_counts": {
+        "identical_answers": 2,
+        "original_orientation": 12857
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 12859,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1966,
+            "contains_new_orientation": 0,
+            "not_present": 0,
+            "ambiguous": 0
+          }
+        }
+      },
+      "old_orientation_examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 7286
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 11595
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 948
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 8484
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 10501
+            }
+          ]
+        }
+      ],
+      "unparseable_reason_counts": {},
+      "unparseable_examples": []
+    },
+    {
+      "repo_id": "jan-hq/bagel_dpo_binarized",
+      "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
+      "scope": "All explicitly selected published splits; training-only counts are separate.",
+      "total_source_rows": 59406,
+      "summary": {
+        "parsed_rows": 59406,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1926,
+          "contains_new_orientation": 0,
+          "not_present": 40,
+          "ambiguous": 0
+        }
+      },
+      "matches_any_original_key": 12651,
+      "distinct_original_keys": 12651,
+      "matched_original_key_orientation_counts": {
+        "identical_answers": 2,
+        "original_orientation": 12649
+      },
+      "by_split": {
+        "test": {
+          "parsed_rows": 2971,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 94,
+            "contains_new_orientation": 0,
+            "not_present": 1872,
+            "ambiguous": 0
+          }
+        },
+        "train": {
+          "parsed_rows": 56435,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1832,
+            "contains_new_orientation": 0,
+            "not_present": 134,
+            "ambiguous": 0
+          }
+        }
+      },
+      "old_orientation_examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 44042
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 1407
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 48786
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 43102
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 29932
+            }
+          ]
+        }
+      ],
+      "unparseable_reason_counts": {},
+      "unparseable_examples": []
+    },
+    {
+      "repo_id": "GenRM/orca_dpo_pairs-Intel",
+      "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
+      "scope": "All explicitly selected published splits; training-only counts are separate.",
+      "total_source_rows": 12859,
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "matches_any_original_key": 12859,
+      "distinct_original_keys": 12859,
+      "matched_original_key_orientation_counts": {
+        "identical_answers": 2,
+        "original_orientation": 12857
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 12859,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1966,
+            "contains_new_orientation": 0,
+            "not_present": 0,
+            "ambiguous": 0
+          }
+        }
+      },
+      "old_orientation_examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 7286
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 11595
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 948
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 8484
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 10501
+            }
+          ]
+        }
+      ],
+      "unparseable_reason_counts": {},
+      "unparseable_examples": []
+    }
+  ]
+}

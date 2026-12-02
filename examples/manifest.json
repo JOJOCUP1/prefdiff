@@ -49,5 +49,91 @@
         "data/train-00000-of-00001.parquet": "8ef860a586341e4ac4811633bce2bbf99d4187be05fd59ce82b356e59aca8c4c"
       }
     }
+  },
+  "original_downstreams": {
+    "chatml": {
+      "repo_id": "mlabonne/chatml_dpo_pairs",
+      "revision": "83b4615b4141d3f1b3e68de21f62994d9cfd7e12",
+      "config": "default",
+      "split": "train",
+      "split_files": {
+        "train": [
+          "data/train-00000-of-00001.parquet"
+        ]
+      },
+      "files": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "mapping": "chatml.mapping.json",
+      "rows": 12859,
+      "row_counts": {
+        "train": 12859
+      },
+      "card_url": "https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/blob/83b4615b4141d3f1b3e68de21f62994d9cfd7e12/README.md",
+      "verified_api": "https://huggingface.co/api/datasets/mlabonne/chatml_dpo_pairs",
+      "sha256": {
+        "data/train-00000-of-00001.parquet": "7e0ef559bdcf783e259be5f80d82a564c3a471768808efbd8258d5c6f44c35c7"
+      },
+      "provenance": "Explicit source card and preprocessing code load Intel/orca_dpo_pairs.",
+      "evidence_type": "explicit_card"
+    },
+    "bagel": {
+      "repo_id": "jan-hq/bagel_dpo_binarized",
+      "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
+      "config": "default",
+      "split": "test+train",
+      "split_files": {
+        "test": [
+          "data/test-00000-of-00001.parquet"
+        ],
+        "train": [
+          "data/train-00000-of-00001.parquet"
+        ]
+      },
+      "files": [
+        "data/test-00000-of-00001.parquet",
+        "data/train-00000-of-00001.parquet"
+      ],
+      "mapping": "downstream.mapping.json",
+      "rows": 59406,
+      "row_counts": {
+        "test": 2971,
+        "train": 56435
+      },
+      "card_url": "https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/blob/ff445c9e75e127d5867a54258cadfcfbd87a9da2/README.md",
+      "verified_api": "https://huggingface.co/api/datasets/jan-hq/bagel_dpo_binarized",
+      "sha256": {
+        "data/test-00000-of-00001.parquet": "4d571454db293055d7cf5f7e8bc45cbd5f475b86cab4836e497c54adefb6845a",
+        "data/train-00000-of-00001.parquet": "2512ae718394a879deeafb9d83961878c6a34421e93b3d32b0a35a442e04299e"
+      },
+      "provenance": "Schema-only card; original Intel content is inferred from exact pair and orientation overlap, not proven by a source recipe.",
+      "evidence_type": "content_inference"
+    },
+    "intel_copy": {
+      "repo_id": "GenRM/orca_dpo_pairs-Intel",
+      "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
+      "config": "default",
+      "split": "train",
+      "split_files": {
+        "train": [
+          "orca_rlhf.jsonl"
+        ]
+      },
+      "files": [
+        "orca_rlhf.jsonl"
+      ],
+      "mapping": "old.mapping.json",
+      "rows": 12859,
+      "row_counts": {
+        "train": 12859
+      },
+      "card_url": "https://huggingface.co/datasets/GenRM/orca_dpo_pairs-Intel/blob/9d93ece2a32381ab77221df98c24f3d474a03b75/README.md",
+      "verified_api": "https://huggingface.co/api/datasets/GenRM/orca_dpo_pairs-Intel",
+      "sha256": {
+        "orca_rlhf.jsonl": "ccfb85f1dc86bb7a016db1f3e96ccc74d3f28dc9bd4bd65a1f861c2773e0848f"
+      },
+      "provenance": "The downloaded JSONL SHA-256 is byte-identical to the pinned Intel source. This is a copy control, not an independent mixture.",
+      "evidence_type": "byte_identical_copy"
+    }
   }
 }
