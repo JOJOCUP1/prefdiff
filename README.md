@@ -1,5 +1,7 @@
 # prefdiff
 
+Find preference labels that flipped between dataset revisions and check which downstream datasets retain them.
+
 **Five preference datasets retain at least 100 old-version rows from published preference changes. Three evaluation copies separately retain answers with published corrections.**
 
 These are exact matches at pinned revisions in a bounded audit. They describe stored rows, not independent answer-quality judgments, actual model training or Hub-wide prevalence.
@@ -29,8 +31,6 @@ Bagel's nine Alpaca edits are excluded, reducing its count from 3,679 to **3,670
 A translation may keep the original English fields on purpose. These matches do not establish an error in translated text or a need to remove evaluation questions. The 110 Platinum removals present in each GSM8K copy are excluded from this tier.
 
 [Tier rules, every positive dataset and the loose-count breakdown](eval/HUB_TIERS.md). [Full audit, zeros, exclusions, source pins and checksums](eval/HUB_AUDIT.md).
-
-Find preference labels that flipped between dataset revisions and check which downstream datasets retain them.
 
 PyPI publication is pending (the package endpoint returned 404 on 2026-12-02). From a checkout:
 
