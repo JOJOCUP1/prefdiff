@@ -1,0 +1,14 @@
+{
+  "verified_on": "2026-12-02",
+  "model": {
+    "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "benchmark": {
+    "repo_id": "allenai/reward-bench",
+    "revision": "168d848cdbbea9764fae4a544dc9ca1e6cca4931",
+    "file": "data/filtered-00000-of-00001.parquet",
+    "sha256": "65473c20ed0627e02503557ae102c25c6b0e66b5ed69ee327e224bb95e70ca29",
+    "checksum_source": "Pinned Hub tree LFS oid; verified against downloaded bytes before any run"
+  }
+}

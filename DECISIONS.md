@@ -1,5 +1,7 @@
 # Decisions
 
+- The DPO experiment is separate from the CLI and requires CUDA before downloading model weights or running training. Preserve Intel system messages and all 12,859 rows, changing only the 1,966 registry choices. Use matched settings within three paired seeds and a pinned external preference set with exact prompt-overlap exclusions. Report truncated micro preference accuracy, not an official leaderboard score. The three-seed bootstrap is coarse and may under-cover; this host has no measured training result.
+
 - Synthetic truth tracks source-coordinate pairs independently of scanner hashes. Report both all-intended-swap recall and exact-eligible recall, retaining edited and duplicate-key misses in the former. The difflib baseline matches raw answer swaps among changed lines, rather than treating every changed line as a reversal. Undefined precision or recall stays undefined.
 - The second real evaluation combines only UltraFeedback preference splits, excluding SFT/generation views of the same rows. Its 30-finding review checks text and label orientation, not answer quality. Pair resampling and filtering create substantial unmatched identities; no exhaustive recall claim is made without a separate answer key.
 

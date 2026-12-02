@@ -248,6 +248,20 @@ Sharath has 11,859 malformed rows with reassigned fields; its absence count cove
 
 Explicit mappings for additional formats are [end_tokens.mapping.json](examples/end_tokens.mapping.json) (an optional system prefix, a question ending in `<|endoftext|>`, and answer end tokens) and [zangs.mapping.json](examples/zangs.mapping.json) (complete ChatML messages). Malformed framing is unparseable. Bunkalab's zipped CSV is read by the evaluation transport, not by implicit CLI format guessing.
 
+## Training experiment
+
+[The DPO experiment](experiments/dpo_effect/README.md) compares a pinned Qwen2.5 0.5B model with LoRA on all 12,859 original Intel rows against the same rows with only the 1,966 registry pairs flipped. System text, data order and hyperparameters are preserved within each of three paired seeds. It evaluates implicit DPO reward preference accuracy on a pinned external RewardBench split after exact prompt-overlap filtering, with a paired-seed confidence interval.
+
+**Status: not run.** This machine has Intel integrated graphics and no usable CUDA training environment. The preflight stopped before downloading model weights or starting training. No accuracy or training-effect result is claimed. [RESULTS.md](experiments/dpo_effect/RESULTS.md) records the limitation and the recipe documents installation, assumptions and expected resource costs.
+
+After installing the separate experiment requirements on a CUDA machine, run:
+
+```sh
+python -m experiments.dpo_effect.run
+```
+
+Training is separate from the CLI; ordinary comparisons never load a model.
+
 ## Limits
 
 - Changes beyond whitespace or NFC, including punctuation and paraphrases, create different identities. An edited pair appears as old-only and new-only.
