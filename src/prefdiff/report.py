@@ -24,6 +24,8 @@ CLASS_LABELS = {
     "only_in_old": "Only in old",
     "only_in_new": "Only in new",
     "ambiguous": "Ambiguous",
+    "edited_and_reversed": "Edited and reversed (heuristic)",
+    "edited_same": "Edited, same orientation (heuristic)",
 }
 DOWNSTREAM_LABELS = {
     "contains_old_orientation": "Old orientation in mix",
@@ -32,6 +34,9 @@ DOWNSTREAM_LABELS = {
     "ambiguous": "Ambiguous in mix",
 }
 REASON_LABELS = {
+    "tied_scores": "The mapped scores are tied; no strict preference is inferred.",
+    "fuzzy_exact_answer_anchor": "An unchanged answer anchors this heuristic match; the other answer is edited.",
+    "fuzzy_ambiguous_candidates": "Multiple possible edited matches exist; no match was selected.",
     "duplicate_identity_old": "Pair key occurs more than once in the old revision.",
     "duplicate_identity_new": "Pair key occurs more than once in the new revision.",
     "duplicate_identity_downstream": "Pair key occurs more than once in the downstream mix.",
@@ -169,7 +174,15 @@ def _coordinate_html(rows: Sequence[IndexedRecord]) -> str:
 def _messages(values: Sequence[str], label: str) -> str:
     if not values:
         return ""
-    items = "".join(f"<li>{escape(REASON_LABELS.get(value, value))}</li>" for value in values)
+    labels = []
+    for value in values:
+        if value.startswith("fuzzy_similarity:"):
+            labels.append("Normalized edit similarity: " + value.split(":", 1)[1] + ". This is not a probability.")
+        elif value.startswith("fuzzy_new_key:"):
+            labels.append("New pair key: " + value.split(":", 1)[1])
+        else:
+            labels.append(REASON_LABELS.get(value, value))
+    items = "".join(f"<li>{escape(value)}</li>" for value in labels)
     return f'<p class="muted">{escape(label)}</p><ul class="notes">{items}</ul>'
 
 
@@ -187,7 +200,7 @@ def _reversed_html(finding: Finding, number: int, downstream: DownstreamResult |
     parts = [
         f'<article class="pair" id="pair-{escape(finding.key)}">',
         '<div class="pair-title">',
-        f'<div><h3>Reversed pair {number:,}</h3><div class="key">{escape(finding.key)}</div></div>',
+        f'<div><h3>{escape(CLASS_LABELS[finding.classification])} pair {number:,}</h3><div class="key">{escape(finding.key)}</div></div>',
         f'<span class="badge {escape(status)}">{escape(badge)}</span></div>',
         '<div class="prompt"><h4>Prompt</h4>',
         _text(finding.old[0].record.prompt, "prompt"),
@@ -198,6 +211,8 @@ def _reversed_html(finding: Finding, number: int, downstream: DownstreamResult |
         parts += [
             f'<div class="revision"><h3>{label}</h3>',
             _coordinate_html(rows),
+            (f'<p>Mapped scores: chosen {record.chosen_score}, rejected {record.rejected_score}. '
+             'Answers are ordered by score in this view.</p>' if record.chosen_score is not None else ''),
             '<h4>Chosen answer</h4>', _text(record.chosen, "chosen answer"),
             '<h4>Rejected answer</h4>', _text(record.rejected, "rejected answer"), '</div>',
         ]
@@ -249,7 +264,7 @@ def render_html(
         '<div class="summary-grid"><div class="panel"><h2>Comparison summary</h2>',
         _summary_table([
             ("Old parsed rows", comparison.old_rows), ("New parsed rows", comparison.new_rows),
-            ("Pair keys", len(comparison.findings)),
+            ("Findings" if any(name.startswith("edited_") for name in summary["counts"]) else "Pair keys", len(comparison.findings)),
             *[(CLASS_LABELS[name], count) for name, count in summary["counts"].items()],
             ("Unparseable rows", issue_count),
         ]), '</div>',
@@ -271,6 +286,16 @@ def render_html(
         parts.append('<p>No reversed pairs.</p>')
     for number, finding in enumerate(shown_findings, 1):
         parts.append(_reversed_html(finding, number, downstream))
+    edited = [finding for finding in comparison.findings if finding.classification in {"edited_and_reversed", "edited_same"}]
+    if edited:
+        parts.append('</section><section id="edited"><h2>Edited matches (heuristic)</h2>'
+                     '<p>These are approximate candidates, not exact reversals. Replacement pairs can resemble edits. '
+                     'They are excluded from exact downstream and registry checks.</p>')
+        shown_edited = edited[:reversed_limit]
+        if reversed_limit is not None:
+            parts.append(f'<p>Showing {len(shown_edited):,} of {len(edited):,} edited matches; summary counts include all.</p>')
+        for number, finding in enumerate(shown_edited, 1):
+            parts.append(_reversed_html(finding, number, None))
     parts.append('</section><section id="ambiguous"><h2>Ambiguous pairs</h2>')
     ambiguous_findings = [f for f in comparison.findings if f.classification == "ambiguous"]
     ambiguous_downstream = [f for f in downstream.findings.values() if f.status == "ambiguous"] if downstream else []

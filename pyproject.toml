@@ -30,6 +30,7 @@ dependencies = [
 
 [project.optional-dependencies]
 eval = ["duckdb>=1.2,<2"]
+stream = ["duckdb>=1.2,<2"]
 dev = ["pytest>=8,<10"]
 
 [project.scripts]

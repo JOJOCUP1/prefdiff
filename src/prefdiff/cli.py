@@ -57,11 +57,19 @@ def compare_command(
     csv_path: Annotated[Path | None, typer.Option("--csv", help="Write one CSV row per finding.")] = None,
     html_path: Annotated[Path | None, typer.Option("--html", help="Write a self-contained HTML report.")] = None,
     html_limit: Annotated[int | None, typer.Option("--html-limit", min=0, help="Show only this many reversed pairs in HTML; keep full summary counts.")] = None,
+    fuzzy: Annotated[bool, typer.Option(help="Find heuristic edited matches after exact matching.")] = False,
+    fuzzy_threshold: Annotated[float, typer.Option(help="Minimum normalized edit similarity for fuzzy matches.")] = 0.9,
+    full_context: Annotated[bool, typer.Option(help="Include all preceding chat messages in the identity.")] = False,
+    streaming: Annotated[bool, typer.Option(help="Use disk-backed DuckDB comparison; requires the stream extra.")] = False,
+    memory_limit: Annotated[str, typer.Option(help="DuckDB memory limit in streaming mode.")] = "128MB",
+    temp_dir: Annotated[Path | None, typer.Option(help="Parent directory for streaming temporary files.")] = None,
 ) -> None:
     """Print a JSON summary. Duplicate pair keys and equal answers remain ambiguous."""
     try:
         if html_limit is not None and html_path is None:
             raise ValueError("--html-limit requires --html")
+        if streaming and (fuzzy or downstream is not None or findings_json is not None):
+            raise ValueError("--streaming does not support --fuzzy, --downstream or --findings-json; use CSV for all findings")
         if downstream is not None and downstream_mapping is None:
             raise ValueError("--downstream requires --downstream-mapping")
         if downstream is None and any(value is not None for value in (downstream_mapping, downstream_revision, downstream_file)):
@@ -71,11 +79,27 @@ def compare_command(
         validate_output_paths(outputs, inputs)
         old_issues, new_issues, downstream_issues = [], [], []
         input_paths: list[Path] = []
+        if streaming:
+            from .streaming import write_streaming_reports
+
+            with compare(old, new, old_mapping=old_mapping, new_mapping=new_mapping,
+                         old_revision=old_revision, new_revision=new_revision,
+                         old_files=old_file, new_files=new_file, cache_dir=cache_dir,
+                         streaming=True, memory_limit=memory_limit, temp_dir=temp_dir,
+                         full_context=full_context, input_paths=input_paths,
+                         fuzzy_threshold=fuzzy_threshold) as disk:
+                validate_output_paths(outputs, inputs + input_paths)
+                summary = write_streaming_reports(disk, json_path=summary_json, csv_path=csv_path,
+                                                  html_path=html_path, html_limit=html_limit)
+            typer.echo(json.dumps(summary, indent=2))
+            return
         comparison = compare(
             old, new, old_mapping=old_mapping, new_mapping=new_mapping,
             old_revision=old_revision, new_revision=new_revision,
             old_files=old_file, new_files=new_file, cache_dir=cache_dir,
             old_unparseable=old_issues, new_unparseable=new_issues, input_paths=input_paths,
+            fuzzy=fuzzy, fuzzy_threshold=fuzzy_threshold, full_context=full_context,
+            memory_limit=memory_limit, temp_dir=temp_dir,
         )
         downstream_result = None
         if downstream is not None:
@@ -84,6 +108,7 @@ def compare_command(
                 downstream, mapping=downstream_mapping, revision=downstream_revision,
                 files=downstream_file, cache_dir=cache_dir,
                 unparseable=downstream_issues, input_paths=input_paths,
+                full_context=full_context,
             )
         validate_output_paths(outputs, inputs + input_paths)
         summary = write_reports(
