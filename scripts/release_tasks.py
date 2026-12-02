@@ -65,6 +65,8 @@ def proposals(api, gate):
     specs = json.loads((ROOT / "eval/proposals.json").read_text())["datasets"]
     for spec in specs[:5]:
         repo = spec["repo_id"]
+        if spec["status"] != "prepared_not_posted":
+            continue
         if existing_report(api, repo):
             print(repo + ": skipped because a related report already exists")
             continue
@@ -110,12 +112,11 @@ def space(api, gate):
         shutil.copyfile(folder / "bot/README.md", folder / "README.md")
         gate.run("upload:" + space_repo, lambda: api.upload_folder(repo_id=space_repo, repo_type="space", folder_path=folder,
                  commit_message="Deploy audited dataset watcher"))
-    gate.run("secret:" + space_repo, lambda: api.add_space_secret(space_repo, key="HF_TOKEN", value=os.environ["HF_TOKEN"]))
     gate.run("state-variable:" + space_repo, lambda: api.add_space_variable(space_repo, key="PREFDIFF_STATE_REPO", value=state_repo))
     # Explicitly keep dry-run mode until all other publication actions finish.
     gate.run("mode-variable:" + space_repo, lambda: api.add_space_variable(space_repo, key="PREFDIFF_POST", value="0"))
     record("space", f"https://huggingface.co/spaces/{space_repo}")
-    print("Dry-run deployed. Enable PREFDIFF_POST=1 only after other publishers finish and review the logs.")
+    print("Dry-run deployed. Configure a restricted HF_TOKEN secret in the Space settings yourself; this script never saves the local token. Enable PREFDIFF_POST=1 only after other publishers finish and review the logs.")
 
 
 def main(argv=None):

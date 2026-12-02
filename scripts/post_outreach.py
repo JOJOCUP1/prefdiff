@@ -31,6 +31,9 @@ def write_status(directory: Path, state: dict) -> None:
     lines += ["", "Run `python scripts/post_outreach.py` after setting `HF_TOKEN` in the environment. "
               "Tokens are used in memory only. Existing recorded URLs are skipped. A request interrupted after submission "
               "is marked for review and is not retried automatically; inspect the dataset's discussions before clearing that state.", ""]
+    publications = directory / "publications.json"
+    if publications.exists():
+        lines += ["Published links:", ""] + [f"- {name}: {url}" for name, url in json.loads(publications.read_text()).items()]
     (directory / "STATUS.md").write_text("\n".join(lines), encoding="utf-8")
 
 
