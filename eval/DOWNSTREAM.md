@@ -113,3 +113,35 @@ All row indexes are zero-based and per file. [mix_audit.json](mix_audit.json) co
 Only compact summaries and [the first 50 reversed pairs](../examples/report.html) are committed. The HTML sample retains full comparison/downstream summary counts. Full HTML/CSV and per-key audits go under ignored `outputs/`; see [README.md](../README.md) for generation commands. The previous large files were removed from the current tree by a normal commit, without rewriting history.
 
 Neither a positive exact match nor source-card provenance proves a model was trained on a row. Old orientation means a label that disagrees with the pinned Argilla revision; no independent quality judgment is made. The absence of an exact key does not establish semantic absence, and this work does not use fuzzy matching.
+
+## Audit
+
+The registry check now covers seven selected public downstreams. The additional bounded queries were `orca_dpo_pairs` (30 results, sorted by downloads), `chatml_dpo_pairs` (up to 20 results), and `dpo-mix` (up to 20). Search hits are leads, not verified provenance. Four additional candidates were selected for inspection and all four were scanned. Query results, inspected cards, exclusions, evidence and coordinate examples are in [wider_audit_a.json](wider_audit_a.json) and [wider_audit_b.json](wider_audit_b.json). All selected data files have full revision pins and SHA-256 checksums in the manifest.
+
+| Dataset | Split | Rows | Old | New | Not present | Ambiguous | Unparseable |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `mlabonne/chatml_dpo_pairs` | `train` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
+| `jan-hq/bagel_dpo_binarized` | `test` | 2,971 | 94 | 0 | 1,872 | 0 | 0 |
+| `jan-hq/bagel_dpo_binarized` | `train` | 56,435 | 1,832 | 0 | 134 | 0 | 0 |
+| `GenRM/orca_dpo_pairs-Intel` | `train` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
+| `HuggingFaceH4/orca_dpo_pairs` | `train_prefs` | 12,359 | 1,890 | 0 | 76 | 0 | 0 |
+| `HuggingFaceH4/orca_dpo_pairs` | `test_prefs` | 500 | 76 | 0 | 1,890 | 0 | 0 |
+| `Sharathhebbar24/orca_dpo_pairs` | `train` | 12,859 | 138 | 0 | 1,828 | 0 | 11,859 |
+| `Zangs3011/intel_orca_dpo_pairs_ChatML_format` | `train` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
+| `bunkalab/topic_based_chatml_dpo_pairs` | `train` | 2,084 | 139 | 0 | 1,793 | 34 | 0 |
+
+Rows include unparseable rows. The status columns count the same 1,966 registry keys separately for each split; split absences must not be added together. These labels mean agreement with original Intel or Argilla's LLM-based re-rating, not objective error or actual model exposure.
+
+H4 and Zangs each contain all 12,859 original keys and retain the original orientation (two equal-answer pairs have no orientation). Their cards lack an explicit Intel build recipe, so this is measured content overlap. Zangs serializes an optional system block and one user message in the prompt, plus complete assistant messages in its answer fields; the strict `chatml_messages` mode removes only that framing.
+
+Sharath's card names Intel, but its stored columns change meaning after zero-based row 999. The first 1,000 rows parse under the explicit `text_end_tokens` rule and contain 138 old-orientation registry keys. All remaining 11,859 rows are unparseable: their `chosen` field contains the question/system, `rejected` contains the original chosen answer, and `prompt` contains the original rejected answer. A separate diagnostic confirms that reassignment against source content; the scanner does not rotate fields or infer labels. Its 1,828 absent keys are absent only among 1,000 parsed rows. Five original coordinates are in `wider_audit_a.json`; all exclusions are in ignored `outputs/wider_a/sharath_unparseable.json`.
+
+Bunkalab's card explicitly derives from Mlabonne and selects topics. Its 2,084 CSV records match 1,558 distinct Intel keys. There are 139 unique old-orientation registry matches and 34 ambiguous registry keys due to duplicates, including duplicates with agreeing labels. The evaluation reads a checksum-verified, explicitly named ZIP member without extracting it to disk, retaining archive/member and zero-based CSV record coordinates. This transport is evaluation-only; the CLI's direct inputs remain JSONL, Parquet and pinned Hub files.
+
+Reproduce all selected checks, or add `--dataset owner/name` for one candidate:
+
+```sh
+python -m eval.audit_registry --manifest examples/manifest.json --registry registry/intel_orca_argilla.jsonl --cache-dir .cache/huggingface
+```
+
+[The compact audit](audit.json) keeps full counts and five coordinate examples; report generation can save all rows under ignored outputs.

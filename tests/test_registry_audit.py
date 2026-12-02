@@ -21,4 +21,4 @@ def test_registry_audit_preserves_split_scope():
     assert result["by_split"]["test"]["counts"]["not_present"] == 1
     assert result["by_split"]["test"]["unparseable_rows"] == 1
     assert result["examples"][0]["coordinates"][0]["row_index"] == 9
-    assert "`test` | 0 | 0 | 0 | 1 | 0" in markdown_table([result])
+    assert "`test` | 1 | 0 | 0 | 1 | 0 | 1" in markdown_table([result])

@@ -135,5 +135,123 @@
       "provenance": "The downloaded JSONL SHA-256 is byte-identical to the pinned Intel source. This is a copy control, not an independent mixture.",
       "evidence_type": "byte_identical_copy"
     }
+  },
+  "wider_downstreams": {
+    "h4": {
+      "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+      "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
+      "config": "default",
+      "split": "train_prefs+test_prefs",
+      "split_files": {
+        "train_prefs": [
+          "data/train_prefs-00000-of-00001.parquet"
+        ],
+        "test_prefs": [
+          "data/test_prefs-00000-of-00001.parquet"
+        ]
+      },
+      "files": [
+        "data/train_prefs-00000-of-00001.parquet",
+        "data/test_prefs-00000-of-00001.parquet"
+      ],
+      "mapping": "downstream.mapping.json",
+      "rows": 12859,
+      "row_counts": {
+        "train_prefs": 12359,
+        "test_prefs": 500
+      },
+      "card_url": "https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/blob/31c9da6c8e51cf13a141ca1baa5f9f34470f0057/README.md",
+      "verified_api": "https://huggingface.co/api/datasets/HuggingFaceH4/orca_dpo_pairs/revision/31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
+      "sha256": {
+        "data/train_prefs-00000-of-00001.parquet": "01f5b0976c81c0658ac47befff2a7ecfa0379842f36692f0379a9cdf5d282e41",
+        "data/test_prefs-00000-of-00001.parquet": "4fb3827a7197d075b22174cd0fa751ae17c5601a744892dabe4181fea21229ff"
+      },
+      "provenance": "Card names OpenOrca, not Intel; all parsed row identities and orientations are checked against Intel as content evidence.",
+      "evidence_type": "content_inference",
+      "byte_identical_intel_mirror": false
+    },
+    "sharath": {
+      "repo_id": "Sharathhebbar24/orca_dpo_pairs",
+      "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",
+      "config": "default",
+      "split": "train",
+      "split_files": {
+        "train": [
+          "data/train-00000-of-00001.parquet"
+        ]
+      },
+      "files": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "mapping": "end_tokens.mapping.json",
+      "rows": 12859,
+      "row_counts": {
+        "train": 12859
+      },
+      "card_url": "https://huggingface.co/datasets/Sharathhebbar24/orca_dpo_pairs/blob/25647d49d7111b2b57393cf56ce18ceabf613f1c/README.md",
+      "verified_api": "https://huggingface.co/api/datasets/Sharathhebbar24/orca_dpo_pairs/revision/25647d49d7111b2b57393cf56ce18ceabf613f1c",
+      "sha256": {
+        "data/train-00000-of-00001.parquet": "432c3d7ec07f03db1c41e04d72312e7dac3f5c9a138f5ac5426ba30b7006285b"
+      },
+      "provenance": "Card explicitly describes a cleansed version of Intel/orca_dpo_pairs; the pinned file has inconsistent column placement after row 999.",
+      "evidence_type": "explicit_card",
+      "byte_identical_intel_mirror": false
+    },
+    "zangs_chatml": {
+      "repo_id": "Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "revision": "74d9b8be1f8bd6211518a8c96b033e27d35577d5",
+      "config": "default",
+      "split": "train",
+      "split_files": {
+        "train": [
+          "data/train-00000-of-00001.parquet"
+        ]
+      },
+      "files": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "mapping": "zangs.mapping.json",
+      "card_url": "https://huggingface.co/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format/blob/74d9b8be1f8bd6211518a8c96b033e27d35577d5/README.md",
+      "verified_api": "https://huggingface.co/api/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "sha256": {
+        "data/train-00000-of-00001.parquet": "6a8b0090674c3346438aadb36c08ba0423eade4c549d8bb46f679ee1104de4d0"
+      },
+      "provenance": "Schema-only card. All 12,859 extracted pair keys match the Intel reference with its original orientation (except two equal-answer pairs); lineage is content inference, not a documented build recipe.",
+      "evidence_type": "content_inference",
+      "rows": 12859,
+      "row_counts": {
+        "train": 12859
+      }
+    },
+    "bunkalab_topic": {
+      "repo_id": "bunkalab/topic_based_chatml_dpo_pairs",
+      "revision": "32ba79ccef5ffbd4eac5c7302077a62f5e030638",
+      "config": "default",
+      "split": "train",
+      "split_files": {
+        "train": [
+          "final_dpo_data.csv.zip"
+        ]
+      },
+      "files": [
+        "final_dpo_data.csv.zip"
+      ],
+      "mapping": "old.mapping.json",
+      "card_url": "https://huggingface.co/datasets/bunkalab/topic_based_chatml_dpo_pairs/blob/32ba79ccef5ffbd4eac5c7302077a62f5e030638/README.md",
+      "verified_api": "https://huggingface.co/api/datasets/bunkalab/topic_based_chatml_dpo_pairs",
+      "sha256": {
+        "final_dpo_data.csv.zip": "27b287a111cc57d30ebe56d0acc3b9bc680036004bf3c3977a6d0cbbbc1de550"
+      },
+      "provenance": "Explicit mlabonne source and topic-based row selection.",
+      "evidence_type": "explicit_card",
+      "transport": "zip_csv",
+      "archive_members": {
+        "final_dpo_data.csv.zip": "final_dpo_data.csv"
+      },
+      "rows": 2084,
+      "row_counts": {
+        "train": 2084
+      }
+    }
   }
 }

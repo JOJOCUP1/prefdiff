@@ -1,0 +1,612 @@
+{
+  "registry_entries": 1966,
+  "datasets": [
+    {
+      "repo_id": "mlabonne/chatml_dpo_pairs",
+      "revision": "83b4615b4141d3f1b3e68de21f62994d9cfd7e12",
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 12859,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1966,
+            "contains_new_orientation": 0,
+            "not_present": 0,
+            "ambiguous": 0
+          }
+        }
+      },
+      "examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 7286
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 11595
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 948
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 8484
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet",
+              "row_index": 10501
+            }
+          ]
+        }
+      ],
+      "unparseable_examples": []
+    },
+    {
+      "repo_id": "jan-hq/bagel_dpo_binarized",
+      "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
+      "summary": {
+        "parsed_rows": 59406,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1926,
+          "contains_new_orientation": 0,
+          "not_present": 40,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "test": {
+          "parsed_rows": 2971,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 94,
+            "contains_new_orientation": 0,
+            "not_present": 1872,
+            "ambiguous": 0
+          }
+        },
+        "train": {
+          "parsed_rows": 56435,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1832,
+            "contains_new_orientation": 0,
+            "not_present": 134,
+            "ambiguous": 0
+          }
+        }
+      },
+      "examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 44042
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 1407
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 48786
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 43102
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet",
+              "row_index": 29932
+            }
+          ]
+        }
+      ],
+      "unparseable_examples": []
+    },
+    {
+      "repo_id": "GenRM/orca_dpo_pairs-Intel",
+      "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 12859,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1966,
+            "contains_new_orientation": 0,
+            "not_present": 0,
+            "ambiguous": 0
+          }
+        }
+      },
+      "examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 7286
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 11595
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 948
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 8484
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl",
+              "row_index": 10501
+            }
+          ]
+        }
+      ],
+      "unparseable_examples": []
+    },
+    {
+      "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+      "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train_prefs": {
+          "parsed_rows": 12359,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1890,
+            "contains_new_orientation": 0,
+            "not_present": 76,
+            "ambiguous": 0
+          }
+        },
+        "test_prefs": {
+          "parsed_rows": 500,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 76,
+            "contains_new_orientation": 0,
+            "not_present": 1890,
+            "ambiguous": 0
+          }
+        }
+      },
+      "examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 5966
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 11268
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 12104
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 7294
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 1885
+            }
+          ]
+        }
+      ],
+      "unparseable_examples": []
+    },
+    {
+      "repo_id": "Sharathhebbar24/orca_dpo_pairs",
+      "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",
+      "summary": {
+        "parsed_rows": 1000,
+        "unparseable_rows": 11859,
+        "counts": {
+          "contains_old_orientation": 138,
+          "contains_new_orientation": 0,
+          "not_present": 1828,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 1000,
+          "unparseable_rows": 11859,
+          "counts": {
+            "contains_old_orientation": 138,
+            "contains_new_orientation": 0,
+            "not_present": 1828,
+            "ambiguous": 0
+          }
+        }
+      },
+      "examples": [
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 948
+            }
+          ]
+        },
+        {
+          "key": "02d3fae381337a264ad053366aec250e5685534264b42d1feeb817f36a9e648b",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 892
+            }
+          ]
+        },
+        {
+          "key": "058843c615aa3a1647a396bbf99895d08657c193e0685eccc4ac55bea481bf4f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 923
+            }
+          ]
+        },
+        {
+          "key": "06f6e3ee99c6b3663ef2c1897b3aed3dc9335a517896e8a4f8f7eb6ad6a61e8c",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 775
+            }
+          ]
+        },
+        {
+          "key": "0d2633454937082c45ddd5791d62d153fdb47dded8801b979377776fe022f8bb",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 449
+            }
+          ]
+        }
+      ],
+      "unparseable_examples": [
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1000,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        },
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1001,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        },
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1002,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        },
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1003,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        },
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1004,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        }
+      ]
+    },
+    {
+      "repo_id": "Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "revision": "74d9b8be1f8bd6211518a8c96b033e27d35577d5",
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 12859,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1966,
+            "contains_new_orientation": 0,
+            "not_present": 0,
+            "ambiguous": 0
+          }
+        }
+      },
+      "examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 7286
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 11595
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 948
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 8484
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 10501
+            }
+          ]
+        }
+      ],
+      "unparseable_examples": []
+    },
+    {
+      "repo_id": "bunkalab/topic_based_chatml_dpo_pairs",
+      "revision": "32ba79ccef5ffbd4eac5c7302077a62f5e030638",
+      "summary": {
+        "parsed_rows": 2084,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 139,
+          "contains_new_orientation": 0,
+          "not_present": 1793,
+          "ambiguous": 34
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 2084,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 139,
+            "contains_new_orientation": 0,
+            "not_present": 1793,
+            "ambiguous": 34
+          }
+        }
+      },
+      "examples": [
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 1356
+            }
+          ]
+        },
+        {
+          "key": "009b69c2e8bbdf722fda9e41a45ec0250944542418c1e6b38edcab1efebbc03e",
+          "status": "ambiguous",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 2042
+            },
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 2043
+            },
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 2044
+            }
+          ]
+        },
+        {
+          "key": "0192380c3695044f9221a7affe4e743e9105bced93b769c7185cf215450aa436",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 1673
+            }
+          ]
+        },
+        {
+          "key": "069602b314e7af2cf57a0e1a34fc10f84734a37d76e8a12af4ecbd710e1306f5",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 1816
+            }
+          ]
+        },
+        {
+          "key": "0b22a6fe54b060e777d4dd59ff9ae4729dd6f2a00bbf740191b59853fabadaf8",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 1396
+            }
+          ]
+        }
+      ],
+      "unparseable_examples": []
+    }
+  ]
+}

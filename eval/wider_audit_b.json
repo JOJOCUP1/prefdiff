@@ -1,0 +1,266 @@
+{
+  "searched_on": "2026-12-02",
+  "method": "Two bounded public Hub name searches, at most 20 results each. Four pinned cards inspected; two additional original-source candidates selected. Not exhaustive.",
+  "queries": [
+    {
+      "query": "chatml_dpo_pairs",
+      "url": "https://huggingface.co/api/datasets?search=chatml_dpo_pairs&limit=20&full=true",
+      "limit": 20,
+      "returned": 8,
+      "repo_ids": [
+        "mlabonne/chatml_dpo_pairs",
+        "bunkalab/topic_based_chatml_dpo_pairs",
+        "hongce-tech/chatml_dpo_pairs",
+        "Felladrin/ChatML-distilabel-intel-orca-dpo-pairs",
+        "Radiantloom/distilabel-intel-orca-dpo-pairs-chatml",
+        "Felladrin/ChatML-oasst2_dpo_pairs_en",
+        "NickyNicky/distilabel-intel-orca-dpo-pairs_gemma_chatml",
+        "Zangs3011/intel_orca_dpo_pairs_ChatML_format"
+      ]
+    },
+    {
+      "query": "dpo-mix",
+      "url": "https://huggingface.co/api/datasets?search=dpo-mix&limit=20&full=true",
+      "limit": 20,
+      "returned": 20,
+      "repo_ids": [
+        "open-llm-leaderboard-old/details_Undi95__Mixtral-4x7B-DPO-RPChat",
+        "open-llm-leaderboard-old/details_macadeliccc__laser-dolphin-mixtral-2x7b-dpo",
+        "open-llm-leaderboard-old/details_macadeliccc__laser-dolphin-mixtral-4x7b-dpo",
+        "open-llm-leaderboard-old/details_Swisslex__Mixtral-8x7b-DPO-v0.1",
+        "open-llm-leaderboard-old/details_NousResearch__Nous-Hermes-2-Mixtral-8x7B-DPO",
+        "open-llm-leaderboard-old/details_Swisslex__Mixtral-8x7b-DPO-v0.2",
+        "open-llm-leaderboard-old/details_cloudyu__Mixtral_7Bx2_MoE_DPO",
+        "open-llm-leaderboard-old/details_zhengr__MixTAO-7Bx2-MoE-DPO",
+        "open-llm-leaderboard-old/details_kodonho__Momo-70b-DPO-mixed",
+        "open-llm-leaderboard-old/details_cloudyu__Mixtral-8x7B-Instruct-v0.1-DPO",
+        "open-llm-leaderboard-old/details_cloudyu__Truthful_DPO_cloudyu_Mixtral_34Bx2_MoE_60B",
+        "open-llm-leaderboard-old/details_yunconglong__Mixtral_7Bx2_MoE_13B_DPO",
+        "argilla/dpo-mix-7k",
+        "open-llm-leaderboard-old/details_Radiantloom__radiantloom-mixtral-8x7b-fusion-dpo",
+        "alvarobartt/dpo-mix-7k-simplified",
+        "open-llm-leaderboard-old/details_ArianAskari__SOLID-SFT-DPO-MixQV3-SOLIDRejected-SFTChosen-Zephyr-7b-beta",
+        "open-llm-leaderboard-old/details_ArianAskari__SOLID-SFT-DPO-MixQV2-SOLIDRejected-SFTChosen-Zephyr-7b-beta",
+        "open-llm-leaderboard-old/details_ArianAskari__SOLID-SFT-DPO-MixQV3-SOLIDChosen-SFTRejected-Zephyr-7b-beta",
+        "open-llm-leaderboard-old/details_ArianAskari__SOLID-SFT-DPO-MixQV2-SOLIDChosen-SFTRejected-Zephyr-7b-beta",
+        "open-llm-leaderboard-old/details_vistagi__Mixtral-8x7b-v0.1-dpo"
+      ]
+    }
+  ],
+  "inspected_candidates": [
+    {
+      "repo_id": "hongce-tech/chatml_dpo_pairs",
+      "revision": "a2fd6a6c31d6b83c2c64e60449bffcf3cfe4e503",
+      "card_url": "https://huggingface.co/datasets/hongce-tech/chatml_dpo_pairs/raw/a2fd6a6c31d6b83c2c64e60449bffcf3cfe4e503/README.md",
+      "selected": false,
+      "reason": "No card and JSON format; not selected over explicit provenance and measured overlap candidates."
+    },
+    {
+      "repo_id": "Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "revision": "74d9b8be1f8bd6211518a8c96b033e27d35577d5",
+      "card_url": "https://huggingface.co/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format/raw/74d9b8be1f8bd6211518a8c96b033e27d35577d5/README.md",
+      "selected": true,
+      "reason": "Schema-only card; exact-content check below determines overlap."
+    },
+    {
+      "repo_id": "bunkalab/topic_based_chatml_dpo_pairs",
+      "revision": "32ba79ccef5ffbd4eac5c7302077a62f5e030638",
+      "card_url": "https://huggingface.co/datasets/bunkalab/topic_based_chatml_dpo_pairs/raw/32ba79ccef5ffbd4eac5c7302077a62f5e030638/README.md",
+      "selected": true,
+      "reason": "Explicit mlabonne source and topic-based row selection."
+    },
+    {
+      "repo_id": "argilla/dpo-mix-7k",
+      "revision": "f8869fc91bde5c71a104667292addcbbfd15985d",
+      "card_url": "https://huggingface.co/datasets/argilla/dpo-mix-7k/raw/f8869fc91bde5c71a104667292addcbbfd15985d/README.md",
+      "selected": false,
+      "reason": "Card explicitly uses cleaned Argilla Orca; outside original-data audit."
+    }
+  ],
+  "registry_entries": 1966,
+  "datasets": [
+    {
+      "repo_id": "Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "revision": "74d9b8be1f8bd6211518a8c96b033e27d35577d5",
+      "source_rows": 12859,
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 12859,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1966,
+            "contains_new_orientation": 0,
+            "not_present": 0,
+            "ambiguous": 0
+          }
+        }
+      },
+      "matches_any_intel_pair_rows": 12859,
+      "distinct_intel_keys": 12859,
+      "intel_orientation_rows": {
+        "old": 12857,
+        "identical_answers": 2
+      },
+      "examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 7286
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 11595
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 948
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 8484
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet",
+              "row_index": 10501
+            }
+          ]
+        }
+      ],
+      "unparseable": [],
+      "provenance": "Schema-only card. All 12,859 extracted pair keys match the Intel reference with its original orientation (except two equal-answer pairs); lineage is content inference, not a documented build recipe."
+    },
+    {
+      "repo_id": "bunkalab/topic_based_chatml_dpo_pairs",
+      "revision": "32ba79ccef5ffbd4eac5c7302077a62f5e030638",
+      "source_rows": 2084,
+      "summary": {
+        "parsed_rows": 2084,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 139,
+          "contains_new_orientation": 0,
+          "not_present": 1793,
+          "ambiguous": 34
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 2084,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 139,
+            "contains_new_orientation": 0,
+            "not_present": 1793,
+            "ambiguous": 34
+          }
+        }
+      },
+      "matches_any_intel_pair_rows": 2084,
+      "distinct_intel_keys": 1558,
+      "intel_orientation_rows": {
+        "old": 2084
+      },
+      "examples": [
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 1356
+            }
+          ]
+        },
+        {
+          "key": "009b69c2e8bbdf722fda9e41a45ec0250944542418c1e6b38edcab1efebbc03e",
+          "status": "ambiguous",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 2042
+            },
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 2043
+            },
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 2044
+            }
+          ]
+        },
+        {
+          "key": "0192380c3695044f9221a7affe4e743e9105bced93b769c7185cf215450aa436",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 1673
+            }
+          ]
+        },
+        {
+          "key": "069602b314e7af2cf57a0e1a34fc10f84734a37d76e8a12af4ecbd710e1306f5",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 1816
+            }
+          ]
+        },
+        {
+          "key": "0b22a6fe54b060e777d4dd59ff9ae4729dd6f2a00bbf740191b59853fabadaf8",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip#member=final_dpo_data.csv",
+              "row_index": 1396
+            }
+          ]
+        }
+      ],
+      "unparseable": [],
+      "provenance": "Explicit mlabonne source and topic-based row selection.",
+      "ambiguous_matching_rows": 76,
+      "ambiguity_explanation": "34 registry identities each occur more than once, all stored in original Intel orientation. They remain ambiguous rather than being counted as confident old-orientation matches."
+    }
+  ]
+}

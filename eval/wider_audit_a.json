@@ -1,0 +1,312 @@
+{
+  "searched_on": "2026-12-02",
+  "scope": "Two candidates: H4 is selected from the bounded query; Sharath is carried forward from the prior candidate audit. Search results are leads, not verified lineage claims.",
+  "queries": [
+    {
+      "query": "orca_dpo_pairs",
+      "limit": 30,
+      "sort": "downloads",
+      "returned": 30,
+      "result_ids": [
+        "arcee-ai/distilabel-intel-orca-dpo-pairs-binarized",
+        "argilla/distilabel-intel-orca-dpo-pairs",
+        "HuggingFaceH4/orca_dpo_pairs",
+        "Intel/orca_dpo_pairs",
+        "multilingual/orca_dpo_pairs",
+        "when2rl/distilabel-intel-orca-dpo-pairs_cleaned_reformatted",
+        "Ja-ck/Orca-DPO-Pairs-KO",
+        "BramVanroy/orca_dpo_pairs_dutch_cleaned",
+        "open-llm-leaderboard-old/details_glenn2__gemma-7b-lora-distilabel-intel-orca-dpo-pairs",
+        "kuotient/orca-math-korean-dpo-pairs",
+        "malhajar/orca_dpo_pairs-tr",
+        "jpacifico/french-orca-dpo-pairs-revised",
+        "5CD-AI/Vietnamese-Intel-orca_dpo_pairs-gg-translated",
+        "AIffl/french_orca_dpo_pairs",
+        "yongtae-jp/orca_dpo_pairs_ja",
+        "aaditya/orca_dpo_pairs-Hinglish-Codemix",
+        "mayflowergmbh/intel_orca_dpo_pairs_de",
+        "aaditya/orca_dpo_pairs-Hindi_",
+        "yusufbaykaloglu/distilabel-intel-orca-dpo-pairs-TR",
+        "mlabonne/distilabel-intel-orca-dpo-pairs",
+        "orangetin/orca-dpo-pairs-cleaned",
+        "manishiitg/argilla-distilabel-intel-orca-dpo-pairs",
+        "malhajar/distilabel-intel-orca-dpo-pairs-tr",
+        "cstr/intel_orca_dpo_pairs_de",
+        "BramVanroy/orca_dpo_pairs_dutch",
+        "ibivibiv/cleaned_orca_math_dpo_pairs",
+        "PJMixers/Intel_orca_dpo_pairs-PreferenceShareGPT",
+        "mncai/orca_dpo_pairs_ko",
+        "tanliboy/orca_dpo_pairs",
+        "PRLM/distilabel-intel-orca-dpo-pairs-balanced-subsets-translated"
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+      "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
+      "total_source_rows": 12859,
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train_prefs": {
+          "parsed_rows": 12359,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1890,
+            "contains_new_orientation": 0,
+            "not_present": 76,
+            "ambiguous": 0
+          }
+        },
+        "test_prefs": {
+          "parsed_rows": 500,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 76,
+            "contains_new_orientation": 0,
+            "not_present": 1890,
+            "ambiguous": 0
+          }
+        }
+      },
+      "matches_any_original_key": 12859,
+      "matching_original_orientation": 12859,
+      "distinct_original_keys": 12859,
+      "old_orientation_examples": [
+        {
+          "key": "0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 5966
+            }
+          ]
+        },
+        {
+          "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 11268
+            }
+          ]
+        },
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 12104
+            }
+          ]
+        },
+        {
+          "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 7294
+            }
+          ]
+        },
+        {
+          "key": "0088e7575027eeec0547a6f863b4089b94e937514dcaca55c10ee3393768bd0f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet",
+              "row_index": 1885
+            }
+          ]
+        }
+      ],
+      "unparseable_reason_counts": {},
+      "unparseable_examples": [],
+      "card_url": "https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/blob/31c9da6c8e51cf13a141ca1baa5f9f34470f0057/README.md",
+      "provenance": "Card names OpenOrca, not Intel; all parsed row identities and orientations are checked against Intel as content evidence.",
+      "byte_identical_intel_mirror": false
+    },
+    {
+      "repo_id": "Sharathhebbar24/orca_dpo_pairs",
+      "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",
+      "total_source_rows": 12859,
+      "summary": {
+        "parsed_rows": 1000,
+        "unparseable_rows": 11859,
+        "counts": {
+          "contains_old_orientation": 138,
+          "contains_new_orientation": 0,
+          "not_present": 1828,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 1000,
+          "unparseable_rows": 11859,
+          "counts": {
+            "contains_old_orientation": 138,
+            "contains_new_orientation": 0,
+            "not_present": 1828,
+            "ambiguous": 0
+          }
+        }
+      },
+      "matches_any_original_key": 1000,
+      "matching_original_orientation": 1000,
+      "distinct_original_keys": 1000,
+      "old_orientation_examples": [
+        {
+          "key": "00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 948
+            }
+          ]
+        },
+        {
+          "key": "02d3fae381337a264ad053366aec250e5685534264b42d1feeb817f36a9e648b",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 892
+            }
+          ]
+        },
+        {
+          "key": "058843c615aa3a1647a396bbf99895d08657c193e0685eccc4ac55bea481bf4f",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 923
+            }
+          ]
+        },
+        {
+          "key": "06f6e3ee99c6b3663ef2c1897b3aed3dc9335a517896e8a4f8f7eb6ad6a61e8c",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 775
+            }
+          ]
+        },
+        {
+          "key": "0d2633454937082c45ddd5791d62d153fdb47dded8801b979377776fe022f8bb",
+          "status": "contains_old_orientation",
+          "coordinates": [
+            {
+              "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+              "row_index": 449
+            }
+          ]
+        }
+      ],
+      "unparseable_reason_counts": {
+        "text_end_tokens prompt must end with <|endoftext|>": 11859
+      },
+      "unparseable_examples": [
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1000,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        },
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1001,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        },
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1002,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        },
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1003,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        },
+        {
+          "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+          "row_index": 1004,
+          "reason": "text_end_tokens prompt must end with <|endoftext|>"
+        }
+      ],
+      "card_url": "https://huggingface.co/datasets/Sharathhebbar24/orca_dpo_pairs/blob/25647d49d7111b2b57393cf56ce18ceabf613f1c/README.md",
+      "provenance": "Card explicitly describes a cleansed version of Intel/orca_dpo_pairs; the pinned file has inconsistent column placement after row 999.",
+      "byte_identical_intel_mirror": false,
+      "format_diagnosis": {
+        "parseable_range": "rows 0 through 999",
+        "unparseable_range": "rows 1000 through 12858",
+        "diagnostic_shifted_rows_matching_original": 11859,
+        "interpretation": "After row 999 the field contents match a cyclic reassignment of question/chosen/rejected relative to the column names. This is diagnostic evidence only. The scanner does not rotate columns, infer labels, or include these rows in matches.",
+        "examples": [
+          {
+            "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+            "row_index": 1000,
+            "chosen_field": "system/question with endoftext separators",
+            "rejected_field": "original Intel chosen answer with im_end terminator",
+            "prompt_field": "original Intel rejected answer with im_end terminator",
+            "diagnostic_original_key": "023c99ee1721561e361c8a2ffb1138253d81ea55fec7f7bed72865e235d53275",
+            "diagnostic_original_orientation_agrees": true
+          },
+          {
+            "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+            "row_index": 1001,
+            "chosen_field": "system/question with endoftext separators",
+            "rejected_field": "original Intel chosen answer with im_end terminator",
+            "prompt_field": "original Intel rejected answer with im_end terminator",
+            "diagnostic_original_key": "db7f3200fe1fbe991232ab45a304f6980e3ebc972a6690489629a385168fbc6a",
+            "diagnostic_original_orientation_agrees": true
+          },
+          {
+            "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+            "row_index": 1002,
+            "chosen_field": "system/question with endoftext separators",
+            "rejected_field": "original Intel chosen answer with im_end terminator",
+            "prompt_field": "original Intel rejected answer with im_end terminator",
+            "diagnostic_original_key": "98c4ac87432a1fc8803e164a668aa5fbe047cfb1bb3c7652a429c5ad70eae5a6",
+            "diagnostic_original_orientation_agrees": true
+          },
+          {
+            "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+            "row_index": 1003,
+            "chosen_field": "system/question with endoftext separators",
+            "rejected_field": "original Intel chosen answer with im_end terminator",
+            "prompt_field": "original Intel rejected answer with im_end terminator",
+            "diagnostic_original_key": "89c1447adfce22cdaff697e0d357fa1f492b360ae6b7200ebdf18761099851a1",
+            "diagnostic_original_orientation_agrees": true
+          },
+          {
+            "source": "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet",
+            "row_index": 1004,
+            "chosen_field": "system/question with endoftext separators",
+            "rejected_field": "original Intel chosen answer with im_end terminator",
+            "prompt_field": "original Intel rejected answer with im_end terminator",
+            "diagnostic_original_key": "5a3a498289e485affbfd1df74745911ac6b083eaa71198a6e092e70c1f1cf220",
+            "diagnostic_original_orientation_agrees": true
+          }
+        ],
+        "absence_scope": "Not present among the 1000 parseable rows only; 11859 malformed rows prevent whole-dataset absence claims."
+      }
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # Decisions
 
+- Additional serialization rules are opt-in. `text_end_tokens` accepts one question and an optional system prefix separated by explicit endoftext tokens, plus exact answer suffixes. `chatml_messages` accepts an optional system block, one user block, and complete assistant answer blocks. Reject extra turns or embedded framing. Never rotate mislabeled columns to recover a plausible row.
+- The bounded wider audit records search hits separately from inspected candidates. All four selected new candidates are scanned. ZIP CSV support is an evaluation transport with an explicitly pinned archive/member and checksum, not automatic CLI format inference. Duplicate matches remain ambiguous; malformed rows qualify absence claims. Compact audit files keep five coordinate examples; full exclusions stay in ignored outputs.
+
 - Public API entry points share the CLI's loading and matching logic. Paths and Hub IDs require explicit mappings; `Record` iterables reject mapping/revision/file options. Library callers keep fail-fast parsing unless they pass an unparseable collector.
 - A registry stores only validated SHA-256 fingerprints and pinned source references. Reject duplicate registry keys, extra text fields, invalid pins and inconsistent key framing or choices. It is not a privacy boundary: public source text can be hashed to recover membership. A registry disagreement with Argilla's LLM re-rating is not an objective error label.
 

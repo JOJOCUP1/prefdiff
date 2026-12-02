@@ -217,6 +217,26 @@ prefdiff compare Intel/orca_dpo_pairs argilla/distilabel-intel-orca-dpo-pairs `
 
 The line continuations above are PowerShell syntax. Join the lines or use your shell's continuation syntax elsewhere. To refresh the committed sample, use the same input options with `--html examples/report.html --html-limit 50` instead of the full-output flags. Earlier full reports remain in Git history; removal from the current checkout uses normal commits, without rewriting history.
 
+## Audit
+
+The expanded registry audit covers seven selected downstreams. Every file and split is pinned with a checksum. The same 1,966 registry keys are checked independently for each split.
+
+| Dataset | Split | Rows | Old | New | Not present | Ambiguous | Unparseable |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `mlabonne/chatml_dpo_pairs` | `train` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
+| `jan-hq/bagel_dpo_binarized` | `test` | 2,971 | 94 | 0 | 1,872 | 0 | 0 |
+| `jan-hq/bagel_dpo_binarized` | `train` | 56,435 | 1,832 | 0 | 134 | 0 | 0 |
+| `GenRM/orca_dpo_pairs-Intel` | `train` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
+| `HuggingFaceH4/orca_dpo_pairs` | `train_prefs` | 12,359 | 1,890 | 0 | 76 | 0 | 0 |
+| `HuggingFaceH4/orca_dpo_pairs` | `test_prefs` | 500 | 76 | 0 | 1,890 | 0 | 0 |
+| `Sharathhebbar24/orca_dpo_pairs` | `train` | 12,859 | 138 | 0 | 1,828 | 0 | 11,859 |
+| `Zangs3011/intel_orca_dpo_pairs_ChatML_format` | `train` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
+| `bunkalab/topic_based_chatml_dpo_pairs` | `train` | 2,084 | 139 | 0 | 1,793 | 34 | 0 |
+
+Sharath has 11,859 malformed rows with reassigned fields; its absence count covers only the 1,000 parsed rows. Bunkalab has repeated identities, so 34 registry keys abstain as ambiguous. H4 and Zangs have exact content overlap, without a source recipe in their cards. GenRM is a byte-identical copy control. These counts describe disagreement with Argilla's LLM-based re-rating, not objective errors. See [the full audit](eval/DOWNSTREAM.md#audit) for search bounds, provenance, format diagnostics and reproduction commands.
+
+Explicit mappings for additional formats are [end_tokens.mapping.json](examples/end_tokens.mapping.json) (an optional system prefix, a question ending in `<|endoftext|>`, and answer end tokens) and [zangs.mapping.json](examples/zangs.mapping.json) (complete ChatML messages). Malformed framing is unparseable. Bunkalab's zipped CSV is read by the evaluation transport, not by implicit CLI format guessing.
+
 ## Limits
 
 - Changes beyond whitespace or NFC, including punctuation and paraphrases, create different identities. An edited pair appears as old-only and new-only.
