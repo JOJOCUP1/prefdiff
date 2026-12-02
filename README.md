@@ -1,6 +1,30 @@
 # prefdiff
 
-Find examples whose chosen and rejected answers swapped between two preference dataset revisions, even when row order or IDs changed. Check whether a downstream mix contains those pairs, then share a readable report with exact source coordinates. Runs locally with Python 3.11. No model calls, server, or database service.
+Find preference labels that flipped between dataset revisions and check which downstream datasets retain them.
+
+```sh
+pip install prefdiff
+```
+
+After cloning this repository for the example files:
+
+```sh
+prefdiff compare examples/old.jsonl examples/new.jsonl \
+  --old-mapping examples/simple.mapping.json --new-mapping examples/simple.mapping.json \
+  --json summary.json --csv findings.csv --html report.html
+```
+
+The package publication status is tracked in [RELEASE.md](RELEASE.md); until publication, install from this checkout with `pip install .`.
+
+| Headline result | Measured value |
+| --- | ---: |
+| Intel to Argilla recorded flips recovered | 1,966 / 1,966 |
+| Precision / recall against recorded changes | 100% / 100% |
+| Mlabonne reformat retaining original labels | 1,966 |
+| Bagel train / test retaining original labels | 1,832 / 94 |
+| SQL classification agreement | 100%; SQL was faster |
+
+These are agreements with dataset revisions, not independent judgments of answer quality. Runs locally with Python 3.11+. No model calls, server, or database service.
 
 The [sample HTML report](examples/report.html) shows the first 50 reversed pairs from the pinned Intel/Argilla comparison, with the full comparison and llmat summary counts. The small [JSON summary](examples/report.json) is also committed. Full HTML, CSV, and row-level audit files belong under the ignored `outputs/` directory. Download the sample HTML and open it locally; all text and styling are included in the file.
 

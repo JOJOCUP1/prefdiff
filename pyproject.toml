@@ -6,6 +6,21 @@ build-backend = "hatchling.build"
 name = "prefdiff"
 version = "0.1.0"
 description = "Find exact preference reversals between dataset revisions."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "mate"}]
+keywords = ["rlhf", "dpo", "preference-datasets", "dataset-audit", "huggingface"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 requires-python = ">=3.11"
 dependencies = [
   "typer>=0.15,<1",
@@ -20,9 +35,16 @@ dev = ["pytest>=8,<10"]
 [project.scripts]
 prefdiff = "prefdiff.cli:app"
 
+[project.urls]
+Homepage = "https://github.com/JOJOCUP1/prefdiff"
+Repository = "https://github.com/JOJOCUP1/prefdiff"
+Issues = "https://github.com/JOJOCUP1/prefdiff/issues"
+Documentation = "https://github.com/JOJOCUP1/prefdiff#readme"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/prefdiff"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["network: requires PREFDIFF_NETWORK_TESTS=1 and network access"]
 

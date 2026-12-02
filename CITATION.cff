@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use prefdiff in your work, please cite this software."
+title: prefdiff
+abstract: "Local comparison and downstream auditing of preference dataset revisions."
+type: software
+authors:
+  - name: mate
+repository-code: "https://github.com/JOJOCUP1/prefdiff"
+url: "https://github.com/JOJOCUP1/prefdiff"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-02
