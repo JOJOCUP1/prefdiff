@@ -1,0 +1,155 @@
+{
+  "evaluation": {
+    "answer_key_rows": 12859,
+    "status_counts": {
+      "swapped": 1966,
+      "tie": 4009,
+      "unchanged": 6884
+    },
+    "answer_key_swapped_keys": 1966,
+    "detected_reversals": 1925,
+    "true_positives": 1925,
+    "false_positives": 0,
+    "false_negatives": 41,
+    "precision": 1.0,
+    "recall": 0.9791454730417091,
+    "eligible_pairs": 12493,
+    "eligible_rows": 12493,
+    "eligible_swapped_pairs": 1925,
+    "eligible_precision": 1.0,
+    "eligible_recall": 1.0,
+    "predictions_outside_eligible_pairs": 0,
+    "unmatched_original_rows": 0,
+    "unmatched_old_rows": 0,
+    "unmatched_new_rows": 0,
+    "ambiguous_old_rows": 366,
+    "ambiguous_new_rows": 366,
+    "excluded_rows": 366,
+    "exclusion_reason_counts": {
+      "duplicate_prompt_new": 364,
+      "duplicate_prompt_old": 364,
+      "identical_answers": 2
+    },
+    "marker_inconsistencies": 0,
+    "raw_marker_inconsistencies": 0,
+    "disagreement_rows": 41
+  },
+  "comparison": {
+    "old_rows": 12859,
+    "new_rows": 12859,
+    "pair_keys": 12859,
+    "counts": {
+      "same_orientation": 10568,
+      "reversed": 1925,
+      "only_in_old": 0,
+      "only_in_new": 0,
+      "ambiguous": 366
+    },
+    "ambiguous_old_rows": 366,
+    "ambiguous_new_rows": 366
+  },
+  "benchmark": {
+    "trials": 5,
+    "cache": "warm operating-system file cache; one untimed warmup per implementation",
+    "order": "alternating Python/SQL and SQL/Python",
+    "end_to_end_scope": "local file read, projection, NFC/whitespace normalization, hashes, ambiguity counts, comparison, result materialization; excludes downloads and answer-key evaluation",
+    "compare_only_scope": "prebuilt Python indexes or SQL key table; includes final classification and materialization; excludes input reading and identity preparation",
+    "all_classifications_equal": true,
+    "sql_threads": "DuckDB default",
+    "environment": {
+      "python": "3.11.18",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "packages": {
+        "duckdb": "1.5.6",
+        "pyarrow": "23.0.1",
+        "typer": "0.29.3"
+      }
+    },
+    "seconds": {
+      "python_end_to_end_seconds": [
+        1.8210932000074536,
+        1.8533614000189118,
+        1.8462047000066377,
+        2.0548369999742135,
+        2.2878429999982473
+      ],
+      "sql_end_to_end_seconds": [
+        0.9776838000107091,
+        0.9737179000221658,
+        1.0137650999822654,
+        1.0180867000017315,
+        1.1032102999743074
+      ],
+      "python_compare_only_seconds": [
+        0.06998950001434423,
+        0.07881109998561442,
+        0.06867450001300313,
+        0.26352849998511374,
+        0.08385600001201965
+      ],
+      "sql_compare_only_seconds": [
+        0.03432720000273548,
+        0.052577099995687604,
+        0.043153800012078136,
+        0.0281107000191696,
+        0.05179130000760779
+      ]
+    },
+    "median_seconds": {
+      "python_end_to_end_seconds": 1.8533614000189118,
+      "sql_end_to_end_seconds": 1.0137650999822654,
+      "python_compare_only_seconds": 0.07881109998561442,
+      "sql_compare_only_seconds": 0.043153800012078136
+    }
+  },
+  "manifest": {
+    "verified_on": "2026-12-02",
+    "datasets": {
+      "old": {
+        "repo_id": "Intel/orca_dpo_pairs",
+        "revision": "624952e3f420ae18d88b31977ee2ea436c833abb",
+        "config": "default",
+        "split": "train",
+        "files": [
+          "orca_rlhf.jsonl"
+        ],
+        "verified_api": "https://huggingface.co/api/datasets/Intel/orca_dpo_pairs",
+        "card_url": "https://huggingface.co/datasets/Intel/orca_dpo_pairs/blob/624952e3f420ae18d88b31977ee2ea436c833abb/README.md",
+        "mapping": "old.mapping.json",
+        "prompt_scope": "Question/input text only; system is not part of this scalar prompt mapping.",
+        "sha256": {
+          "orca_rlhf.jsonl": "ccfb85f1dc86bb7a016db1f3e96ccc74d3f28dc9bd4bd65a1f861c2773e0848f"
+        }
+      },
+      "new": {
+        "repo_id": "argilla/distilabel-intel-orca-dpo-pairs",
+        "revision": "0b10ec0df32c919f95126b203c8f5962b6875896",
+        "config": "default",
+        "split": "train",
+        "files": [
+          "data/train-00000-of-00001.parquet"
+        ],
+        "verified_api": "https://huggingface.co/api/datasets/argilla/distilabel-intel-orca-dpo-pairs",
+        "card_url": "https://huggingface.co/datasets/argilla/distilabel-intel-orca-dpo-pairs/blob/0b10ec0df32c919f95126b203c8f5962b6875896/README.md",
+        "mapping": "new.mapping.json",
+        "prompt_scope": "Question/input text only; system is not part of this scalar prompt mapping.",
+        "sha256": {
+          "data/train-00000-of-00001.parquet": "a6d5aacb9bffba634a6b3605a6ff5f53aca93dc96c9d6dc2d27a88e11b41faaf"
+        }
+      },
+      "downstream": {
+        "repo_id": "llmat/dpo-orpo-mix-50k",
+        "revision": "d1eec72c709d5b1cde9ca47aae6b39934f8dab01",
+        "config": "default",
+        "split": "train",
+        "files": [
+          "data/train-00000-of-00001.parquet"
+        ],
+        "verified_api": "https://huggingface.co/api/datasets/llmat/dpo-orpo-mix-50k",
+        "card_url": "https://huggingface.co/datasets/llmat/dpo-orpo-mix-50k/blob/d1eec72c709d5b1cde9ca47aae6b39934f8dab01/README.md",
+        "mapping_status": "Deferred: chosen and rejected are chat message arrays; explicit extraction is needed before scanning."
+      }
+    }
+  }
+}

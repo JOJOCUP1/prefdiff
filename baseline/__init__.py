@@ -1,0 +1,1 @@
+"""DuckDB comparison baseline."""
