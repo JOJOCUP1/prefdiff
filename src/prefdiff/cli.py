@@ -8,8 +8,9 @@ from typing import Annotated
 import typer
 
 from . import __version__
-from .api import check_downstream, compare
-from .report import write_reports
+from .api import check_downstream, check_registry, compare
+from .registry import load_registry
+from .report import write_registry_reports, write_reports
 
 app = typer.Typer(no_args_is_help=True, help="Find exact preference reversals between dataset revisions.")
 
@@ -100,6 +101,43 @@ def compare_command(
                 json.dumps({"summary": summary, "findings": [asdict(f) for f in comparison.findings]}, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
+    except (ValueError, OSError) as error:
+        typer.echo(f"Error: {error}", err=True)
+        raise typer.Exit(1) from error
+    typer.echo(json.dumps(summary, indent=2))
+
+
+@app.command("check-registry")
+def registry_command(
+    dataset: Annotated[str, typer.Argument(help="Local JSONL/Parquet file or Hugging Face owner/dataset.")],
+    mapping: Annotated[Path, typer.Option(exists=True, dir_okay=False, help="Column mapping JSON.")],
+    registry: Annotated[Path, typer.Option(exists=True, dir_okay=False, help="Known-reversal registry JSONL.")],
+    revision: Annotated[str | None, typer.Option(help="Full Hub commit hash.")] = None,
+    files: Annotated[list[str] | None, typer.Option("--file", help="Hub file; repeat for splits or shards.")] = None,
+    cache_dir: Annotated[Path | None, typer.Option(help="Hub download cache directory.")] = None,
+    summary_json: Annotated[Path | None, typer.Option("--json", help="Write the summary and unparseable coordinates as JSON.")] = None,
+    csv_path: Annotated[Path | None, typer.Option("--csv", help="Write one CSV row per registry key.")] = None,
+    html_path: Annotated[Path | None, typer.Option("--html", help="Write a self-contained HTML report.")] = None,
+    html_limit: Annotated[int | None, typer.Option("--html-limit", min=0, help="Limit matched-pair cards in HTML; keep full counts and exceptions.")] = None,
+) -> None:
+    """Check a dataset against hashes of known preference reversals."""
+    try:
+        if html_limit is not None and html_path is None:
+            raise ValueError("--html-limit requires --html")
+        outputs = [path for path in (summary_json, csv_path, html_path) if path is not None]
+        inputs = [Path(dataset), mapping, registry]
+        validate_output_paths(outputs, inputs)
+        entries = load_registry(registry)
+        issues, input_paths = [], []
+        result = check_registry(
+            dataset, registry=entries, mapping=mapping, revision=revision,
+            files=files, cache_dir=cache_dir, unparseable=issues, input_paths=input_paths,
+        )
+        validate_output_paths(outputs, inputs + input_paths)
+        summary = write_registry_reports(
+            result, entries, json_path=summary_json, csv_path=csv_path,
+            html_path=html_path, match_limit=html_limit,
+        )
     except (ValueError, OSError) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(1) from error

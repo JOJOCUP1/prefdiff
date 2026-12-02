@@ -138,6 +138,14 @@ Five-trial medians on the recorded Windows/Python 3.11.18 environment were **1.9
 
 ## Downstream mix
 
+To check a dataset without downloading the reference revisions, use the [hash-only registry](registry/README.md):
+
+```sh
+prefdiff check-registry data.parquet --mapping mapping.json --registry registry/intel_orca_argilla.jsonl --json summary.json --csv findings.csv --html report.html
+```
+
+Hub inputs use `--revision` and repeatable `--file`. The same four downstream statuses and overwrite protections apply. Registry reports display observed text, expected old/new chosen hashes and coordinates; the registry itself contains no answer text. `--html-limit 50` limits matched cards only. [Registry validation](eval/registry_validation.json) reproduces the three pinned checks below. "Reversed" means disagreement with Argilla's LLM-based re-rating, not objective error.
+
 Add `--downstream`, `--downstream-mapping`, and a full `--downstream-revision` for a Hub input. Local JSONL/Parquet inputs do not need a revision. `--downstream-file` selects repository files just like the old/new options.
 
 For message arrays, use this explicit mapping:

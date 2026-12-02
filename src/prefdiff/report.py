@@ -8,13 +8,14 @@ from html import escape
 import io
 import json
 from pathlib import Path
-from typing import TYPE_CHECKING, Mapping, Sequence
+from typing import TYPE_CHECKING, Iterable, Mapping, Sequence
 
 from .compare import Comparison, Finding, IndexedRecord
 
 if TYPE_CHECKING:
     from .downstream import DownstreamResult
     from .loader import UnparseableRow
+    from .registry import RegistryEntry
 
 
 CLASS_LABELS = {
@@ -333,6 +334,183 @@ def write_reports(
         outputs.append((Path(csv_path), render_csv(comparison, downstream=downstream)))
     if html_path is not None:
         outputs.append((Path(html_path), render_html(comparison, downstream=downstream, unparseable=unparseable, reversed_limit=reversed_limit)))
+    for path, content in outputs:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8", newline="") as handle:
+            handle.write(content)
+    return summary
+
+
+REGISTRY_LABELS = {
+    "contains_old_orientation": "Old orientation",
+    "contains_new_orientation": "New orientation",
+    "not_present": "Not present among parsed rows",
+    "ambiguous": "Ambiguous",
+}
+REGISTRY_CSV_FIELDS = (
+    "key", "class", "reasons", "coordinates", "old_chosen_hash", "new_chosen_hash",
+    "old_source", "new_source",
+)
+
+
+def _registry_entries(result: DownstreamResult, registry: Iterable[RegistryEntry]) -> dict[str, RegistryEntry]:
+    from .registry import validate_registry
+
+    entries = {entry.key: entry for entry in validate_registry(registry)}
+    if entries.keys() != result.findings.keys():
+        raise ValueError("Report registry keys must match the checked registry keys")
+    return entries
+
+
+def build_registry_summary(result: DownstreamResult, registry: Iterable[RegistryEntry]) -> dict:
+    entries = _registry_entries(result, registry)
+    sources = {(entry.old_source.repo_id, entry.old_source.revision,
+                entry.new_source.repo_id, entry.new_source.revision) for entry in entries.values()}
+    return {
+        "registry_entries": len(entries), **result.summary(),
+        "unparseable": [asdict(row) for row in result.unparseable],
+        "registry_sources": [
+            {"old": {"repo_id": old, "revision": old_revision},
+             "new": {"repo_id": new, "revision": new_revision}}
+            for old, old_revision, new, new_revision in sorted(sources)
+        ],
+    }
+
+
+def render_registry_csv(result: DownstreamResult, registry: Iterable[RegistryEntry]) -> str:
+    entries = _registry_entries(result, registry)
+    output = io.StringIO(newline="")
+    writer = csv.DictWriter(output, fieldnames=REGISTRY_CSV_FIELDS)
+    writer.writeheader()
+    for key, entry in entries.items():
+        finding = result.findings[key]
+        writer.writerow({
+            "key": key, "class": finding.status, "reasons": ";".join(finding.reasons),
+            "coordinates": json.dumps(_coordinates(finding.matches), ensure_ascii=False),
+            "old_chosen_hash": entry.old_chosen_hash, "new_chosen_hash": entry.new_chosen_hash,
+            "old_source": json.dumps(asdict(entry.old_source)), "new_source": json.dumps(asdict(entry.new_source)),
+        })
+    return output.getvalue()
+
+
+def _registry_hashes(entry: RegistryEntry) -> str:
+    return (f'<p class="key">Expected old chosen hash: <code>{escape(entry.old_chosen_hash)}</code></p>'
+            f'<p class="key">Expected new chosen hash: <code>{escape(entry.new_chosen_hash)}</code></p>')
+
+
+def _observed_row(item: IndexedRecord) -> str:
+    record = item.record
+    return (f'<div class="prompt"><h4>Observed prompt</h4>{_text(record.prompt, "prompt")}</div>'
+            '<div class="answers"><div class="revision"><h4>Observed chosen answer</h4>'
+            f'{_text(record.chosen, "chosen answer")}</div>'
+            f'<div class="revision"><h4>Observed rejected answer</h4>{_text(record.rejected, "rejected answer")}</div></div>')
+
+
+def render_registry_html(
+    result: DownstreamResult, registry: Iterable[RegistryEntry], *, match_limit: int | None = None,
+) -> str:
+    if match_limit is not None and (not isinstance(match_limit, int) or match_limit < 0):
+        raise ValueError("Matched-pair limit must be a nonnegative integer")
+    entries = _registry_entries(result, registry)
+    summary = build_registry_summary(result, entries.values())
+    matched = [result.findings[key] for key in entries
+               if result.findings[key].status in {"contains_old_orientation", "contains_new_orientation"}]
+    shown = matched[:match_limit]
+    sample_note = (
+        f'<p><strong>Sample report: showing the first {len(shown):,} of {len(matched):,} matched pairs in pair-key order.</strong> '
+        'Counts, absent keys, ambiguities and unparseable rows cover the complete check.</p>'
+        if match_limit is not None else ""
+    )
+    parts = [
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">',
+        f'<title>prefdiff registry check</title><style>{STYLE}</style></head><body><main>',
+        '<header><h1>Known-reversal registry check</h1>',
+        '<p>Exact matches to a registry of preference label changes.</p>', sample_note,
+        '<p class="muted">The registry contains hashes, not source text. Answer text below comes only from the checked dataset. '
+        'Old and new describe agreement with the pinned revisions; neither establishes objective answer quality. '
+        'Row indexes are zero-based. Not present means no exact match among parsed rows.</p>',
+        '<nav aria-label="Report sections"><a href="#matches">Matched pairs</a><a href="#absent">Absent keys</a>'
+        '<a href="#ambiguous">Ambiguous pairs</a><a href="#unparseable">Unparseable rows</a></nav></header>',
+        '<div class="summary-grid"><div class="panel"><h2>Registry summary</h2>',
+        _summary_table([("Registry keys", len(entries)), ("Parsed rows", result.parsed_rows),
+                        ("Unparseable rows", len(result.unparseable)),
+                        *[(REGISTRY_LABELS[name], count) for name, count in summary["counts"].items()]]),
+        '</div><div class="panel"><h2>Reference revisions</h2>',
+    ]
+    for source_pair in summary["registry_sources"]:
+        for side, source in source_pair.items():
+            parts.append(f'<p class="coordinate">{escape(side.title())}: <code>{escape(source["repo_id"])}@{escape(source["revision"])}</code></p>')
+    if not summary["registry_sources"]:
+        parts.append('<p>Empty registry.</p>')
+    parts.append('</div></div><section id="matches"><h2>Matched pairs</h2>')
+    if not matched:
+        parts.append('<p>No unambiguous matched pairs.</p>')
+    for number, finding in enumerate(shown, 1):
+        parts += [
+            f'<article class="pair" id="pair-{escape(finding.key)}"><div class="pair-title">',
+            f'<div><h3>Matched pair {number:,}</h3><div class="key">{escape(finding.key)}</div></div>',
+            f'<span class="badge {escape(finding.status)}">{escape(REGISTRY_LABELS[finding.status])}</span></div>',
+            _coordinate_html(finding.matches), _registry_hashes(entries[finding.key]),
+            _observed_row(finding.matches[0]), '</article>',
+        ]
+    parts.append('</section><section id="absent"><h2>Absent keys</h2>')
+    absent = [key for key in entries if result.findings[key].status == "not_present"]
+    if absent:
+        parts.append(f'<details><summary>Show {len(absent):,} keys not present among parsed rows</summary><ul class="key">')
+        parts.extend(f'<li><code>{escape(key)}</code></li>' for key in absent)
+        parts.append('</ul></details>')
+    else:
+        parts.append('<p>No absent keys.</p>')
+    parts.append('</section><section id="ambiguous"><h2>Ambiguous pairs</h2>')
+    ambiguous = [result.findings[key] for key in entries if result.findings[key].status == "ambiguous"]
+    if not ambiguous:
+        parts.append('<p>No ambiguous pairs.</p>')
+    for finding in ambiguous:
+        parts += [f'<article class="exception"><h3>Ambiguous pair</h3><div class="key">{escape(finding.key)}</div>',
+                  _messages(finding.reasons, "Reasons"), _registry_hashes(entries[finding.key])]
+        for item in finding.matches:
+            parts += [_coordinate_html([item]), '<details><summary>Show observed row</summary>', _observed_row(item), '</details>']
+        parts.append('</article>')
+    parts.append('</section><section id="unparseable"><h2>Unparseable rows</h2>')
+    if result.unparseable:
+        parts.append('<p>These rows did not produce identities and are excluded from matching.</p><div class="panel">'
+                     '<table class="issue-table"><thead><tr><th>Coordinate</th><th>Reason</th></tr></thead><tbody>')
+        for row in result.unparseable:
+            parts.append(f'<tr><td><code>{escape(row.source)}</code> · row {row.row_index}</td><td>{escape(row.reason)}</td></tr>')
+        parts.append('</tbody></table></div>')
+    else:
+        parts.append('<p>No unparseable rows.</p>')
+    parts.append('</section><footer>Preference changes describe dataset labels; they do not establish answer quality. '
+                 'This file is self-contained and makes no external requests.</footer></main></body></html>\n')
+    return "\n".join(parts)
+
+
+def write_registry_reports(
+    result: DownstreamResult, registry: Iterable[RegistryEntry], *,
+    json_path: str | Path | None = None, csv_path: str | Path | None = None,
+    html_path: str | Path | None = None, match_limit: int | None = None,
+) -> dict:
+    """Write summaries and observed rows without inventing registry source text."""
+    if match_limit is not None and (not isinstance(match_limit, int) or match_limit < 0):
+        raise ValueError("Matched-pair limit must be a nonnegative integer")
+    paths = [Path(path) for path in (json_path, csv_path, html_path) if path is not None]
+    for index, path in enumerate(paths):
+        if any(path.resolve() == other.resolve() or (path.exists() and other.exists() and path.samefile(other))
+               for other in paths[:index]):
+            raise ValueError("Report output paths must be distinct")
+        if path.is_dir():
+            raise ValueError(f"Report output is a directory: {path}")
+    entries = _registry_entries(result, registry)
+    summary = build_registry_summary(result, entries.values())
+    outputs = []
+    if json_path is not None:
+        outputs.append((Path(json_path), json.dumps(summary, ensure_ascii=False, indent=2) + "\n"))
+    if csv_path is not None:
+        outputs.append((Path(csv_path), render_registry_csv(result, entries.values())))
+    if html_path is not None:
+        outputs.append((Path(html_path), render_registry_html(result, entries.values(), match_limit=match_limit)))
     for path, content in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", encoding="utf-8", newline="") as handle:
