@@ -1,5 +1,7 @@
 # Decisions
 
+- Source distributions use an explicit allowlist of project files and directories. Ignored reports, raw inputs, caches and training outputs are not release assets. Inspect both built archives before publication; Git ignore rules alone do not define package contents.
+
 - Mapped scores explicitly determine preference: reorder answers and scores together into the common chosen/rejected record. Equal scores have no strict orientation and stay ambiguous throughout comparison, downstream and registry checks. Unmapped scores remain ignored. Full chat context uses canonical JSON role/content pairs after per-field normalization; it is incompatible with a question-only registry identity.
 - Optional fuzzy matching considers only exact unmatched rows with one unchanged answer and an identical prompt. Require mutually unique candidates and a normalized Levenshtein threshold; do not choose a nearest row among several candidates. Edited matches retain the old key and note the new key. They never enter exact reversal registries or downstream checks. Near replacements can cause false positives, as the separate benchmark demonstrates.
 - Streaming stages Arrow batches in an ephemeral on-disk DuckDB database and streams report records and parse failures. Memory includes Python/Arrow and the largest duplicate-key group as well as the configured DuckDB budget. The default HTML is a 50-card sample with complete counts/exceptions. Fuzzy matching and downstream indexing remain in-memory operations and cannot be combined with streaming in the CLI.
