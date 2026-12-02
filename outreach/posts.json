@@ -1,0 +1,62 @@
+{
+  "reference_old": "624952e3f420ae18d88b31977ee2ea436c833abb",
+  "reference_new": "0b10ec0df32c919f95126b203c8f5962b6875896",
+  "posts": [
+    {
+      "repo_id": "mlabonne/chatml_dpo_pairs",
+      "revision": "83b4615b4141d3f1b3e68de21f62994d9cfd7e12",
+      "draft": "mlabonne-chatml-dpo-pairs.md",
+      "title": "Exact preference-label overlap with the original Intel Orca revision",
+      "word_count": 153,
+      "mirror_exempt": false
+    },
+    {
+      "repo_id": "jan-hq/bagel_dpo_binarized",
+      "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
+      "draft": "jan-hq-bagel-dpo-binarized.md",
+      "title": "Exact preference-label overlap with the original Intel Orca revision",
+      "word_count": 172,
+      "mirror_exempt": false
+    },
+    {
+      "repo_id": "GenRM/orca_dpo_pairs-Intel",
+      "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
+      "draft": "genrm-orca-dpo-pairs-intel.md",
+      "title": "Exact preference-label overlap with the original Intel Orca revision",
+      "word_count": 157,
+      "mirror_exempt": false
+    },
+    {
+      "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+      "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
+      "draft": "huggingfaceh4-orca-dpo-pairs.md",
+      "title": "Exact preference-label overlap with the original Intel Orca revision",
+      "word_count": 170,
+      "mirror_exempt": false
+    },
+    {
+      "repo_id": "Sharathhebbar24/orca_dpo_pairs",
+      "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",
+      "draft": "sharathhebbar24-orca-dpo-pairs.md",
+      "title": "Exact preference-label overlap with the original Intel Orca revision",
+      "word_count": 169,
+      "mirror_exempt": false
+    },
+    {
+      "repo_id": "Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "revision": "74d9b8be1f8bd6211518a8c96b033e27d35577d5",
+      "draft": "zangs3011-intel-orca-dpo-pairs-chatml-format.md",
+      "title": "Exact preference-label overlap with the original Intel Orca revision",
+      "word_count": 158,
+      "mirror_exempt": false
+    },
+    {
+      "repo_id": "bunkalab/topic_based_chatml_dpo_pairs",
+      "revision": "32ba79ccef5ffbd4eac5c7302077a62f5e030638",
+      "draft": "bunkalab-topic-based-chatml-dpo-pairs.md",
+      "title": "Exact preference-label overlap with the original Intel Orca revision",
+      "word_count": 166,
+      "mirror_exempt": false
+    }
+  ]
+}
