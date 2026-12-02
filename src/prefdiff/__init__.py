@@ -3,6 +3,7 @@
 __version__ = "0.2.0"
 
 from .api import check_downstream, check_registry, compare
+from .doctor import doctor, warn_if_superseded
 
-__all__ = ["compare", "check_downstream", "check_registry", "__version__"]
+__all__ = ["compare", "check_downstream", "check_registry", "doctor", "warn_if_superseded", "__version__"]
 

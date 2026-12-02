@@ -45,6 +45,14 @@ Documentation = "https://github.com/JOJOCUP1/prefdiff#readme"
 [tool.hatch.build.targets.wheel]
 packages = ["src/prefdiff"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"registry/index.json" = "prefdiff/data/registry/index.json"
+"registry/orca.jsonl" = "prefdiff/data/registry/orca.jsonl"
+"registry/ultrafeedback.jsonl" = "prefdiff/data/registry/ultrafeedback.jsonl"
+"registry/alpaca.jsonl" = "prefdiff/data/registry/alpaca.jsonl"
+"registry/gsm8k.jsonl" = "prefdiff/data/registry/gsm8k.jsonl"
+"registry/mmlu.jsonl" = "prefdiff/data/registry/mmlu.jsonl"
+
 [tool.hatch.build.targets.sdist]
 include = [
   "/src", "/tests", "/baseline", "/eval", "/experiments", "/examples",

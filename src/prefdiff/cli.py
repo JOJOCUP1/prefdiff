@@ -169,6 +169,53 @@ def registry_command(
     typer.echo(json.dumps(summary, indent=2))
 
 
+@app.command("doctor")
+def doctor_command(
+    dataset: Annotated[str, typer.Argument(help="Local data file or pinned Hub dataset.")],
+    registry_index: Annotated[Path | None, typer.Option(help="Typed registry index; defaults to the bundled index.")] = None,
+    revision: Annotated[str | None, typer.Option(help="Full Hub revision hash.")] = None,
+    files: Annotated[list[str] | None, typer.Option("--file", help="Explicit Hub data files.")] = None,
+    cache_dir: Annotated[Path | None, typer.Option()] = None,
+    mapping: Annotated[Path | None, typer.Option(help="Optional existing preference mapping; otherwise detect supported formats.")] = None,
+    json_path: Annotated[Path | None, typer.Option("--json")] = None,
+    csv_path: Annotated[Path | None, typer.Option("--csv")] = None,
+    html_path: Annotated[Path | None, typer.Option("--html")] = None,
+    html_limit: Annotated[int, typer.Option(min=0)] = 50,
+) -> None:
+    """Report exact old, fixed and neither matches for every registered change."""
+    from .doctor import doctor, write_doctor_reports
+    try:
+        result = doctor(dataset, registry_index=registry_index, revision=revision, files=files,
+                        cache_dir=cache_dir, mapping=mapping)
+        summary = write_doctor_reports(result, json_path=json_path, csv_path=csv_path,
+                                       html_path=html_path, html_limit=html_limit)
+    except (ValueError, OSError) as error:
+        typer.echo(f"Error: {error}", err=True)
+        raise typer.Exit(1) from error
+    typer.echo(json.dumps(summary, indent=2))
+
+
+@app.command("propose")
+def propose_command(
+    dataset: Annotated[str, typer.Argument()],
+    output_dir: Annotated[Path, typer.Option(help="New or empty directory for copies and PR.md.")],
+    registry_index: Annotated[Path | None, typer.Option()] = None,
+    revision: Annotated[str | None, typer.Option()] = None,
+    files: Annotated[list[str] | None, typer.Option("--file")] = None,
+    cache_dir: Annotated[Path | None, typer.Option()] = None,
+    mapping: Annotated[Path | None, typer.Option()] = None,
+) -> None:
+    """Write a corrected copy and a review description; never submit it automatically."""
+    from .propose import propose
+    try:
+        result = propose(dataset, output_dir=output_dir, registry_index=registry_index,
+                         revision=revision, files=files, cache_dir=cache_dir, mapping=mapping)
+    except (ValueError, OSError) as error:
+        typer.echo(f"Error: {error}", err=True)
+        raise typer.Exit(1) from error
+    typer.echo(json.dumps({"changed_rows": result["changed_rows"], "skipped": len(result["skipped"]), "output_dir": str(output_dir)}, indent=2))
+
+
 if __name__ == "__main__":
     app()
 
