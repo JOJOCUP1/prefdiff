@@ -7,46 +7,48 @@
       "unchanged": 6884
     },
     "answer_key_swapped_keys": 1966,
-    "detected_reversals": 1925,
-    "true_positives": 1925,
+    "detected_reversals": 1966,
+    "true_positives": 1966,
     "false_positives": 0,
-    "false_negatives": 41,
+    "false_negatives": 0,
     "precision": 1.0,
-    "recall": 0.9791454730417091,
-    "eligible_pairs": 12493,
-    "eligible_rows": 12493,
-    "eligible_swapped_pairs": 1925,
+    "recall": 1.0,
+    "eligible_pairs": 12857,
+    "eligible_rows": 12857,
+    "eligible_swapped_pairs": 1966,
     "eligible_precision": 1.0,
     "eligible_recall": 1.0,
     "predictions_outside_eligible_pairs": 0,
     "unmatched_original_rows": 0,
     "unmatched_old_rows": 0,
     "unmatched_new_rows": 0,
-    "ambiguous_old_rows": 366,
-    "ambiguous_new_rows": 366,
-    "excluded_rows": 366,
+    "ambiguous_old_rows": 2,
+    "ambiguous_new_rows": 2,
+    "excluded_rows": 2,
     "exclusion_reason_counts": {
-      "duplicate_prompt_new": 364,
-      "duplicate_prompt_old": 364,
       "identical_answers": 2
+    },
+    "informational_note_counts": {
+      "duplicate_prompt_new": 364,
+      "duplicate_prompt_old": 364
     },
     "marker_inconsistencies": 0,
     "raw_marker_inconsistencies": 0,
-    "disagreement_rows": 41
+    "disagreement_rows": 0
   },
   "comparison": {
     "old_rows": 12859,
     "new_rows": 12859,
     "pair_keys": 12859,
     "counts": {
-      "same_orientation": 10568,
-      "reversed": 1925,
+      "same_orientation": 10891,
+      "reversed": 1966,
       "only_in_old": 0,
       "only_in_new": 0,
-      "ambiguous": 366
+      "ambiguous": 2
     },
-    "ambiguous_old_rows": 366,
-    "ambiguous_new_rows": 366
+    "ambiguous_old_rows": 2,
+    "ambiguous_new_rows": 2
   },
   "benchmark": {
     "trials": 5,
@@ -68,39 +70,39 @@
     },
     "seconds": {
       "python_end_to_end_seconds": [
-        1.8210932000074536,
-        1.8533614000189118,
-        1.8462047000066377,
-        2.0548369999742135,
-        2.2878429999982473
+        2.0019644999993034,
+        2.0360418999916874,
+        2.1141149000031874,
+        2.1086108000017703,
+        1.8370266999991145
       ],
       "sql_end_to_end_seconds": [
-        0.9776838000107091,
-        0.9737179000221658,
-        1.0137650999822654,
-        1.0180867000017315,
-        1.1032102999743074
+        1.1038189000100829,
+        1.0868753000104334,
+        1.000401299999794,
+        1.045329699991271,
+        1.118989500013413
       ],
       "python_compare_only_seconds": [
-        0.06998950001434423,
-        0.07881109998561442,
-        0.06867450001300313,
-        0.26352849998511374,
-        0.08385600001201965
+        0.27895940002053976,
+        0.05516720001469366,
+        0.07495390000985935,
+        0.266475000011269,
+        0.08343869997770526
       ],
       "sql_compare_only_seconds": [
-        0.03432720000273548,
-        0.052577099995687604,
-        0.043153800012078136,
-        0.0281107000191696,
-        0.05179130000760779
+        0.041297699994174764,
+        0.030812700017122552,
+        0.034879999991972,
+        0.045437199994921684,
+        0.04192749998765066
       ]
     },
     "median_seconds": {
-      "python_end_to_end_seconds": 1.8533614000189118,
-      "sql_end_to_end_seconds": 1.0137650999822654,
-      "python_compare_only_seconds": 0.07881109998561442,
-      "sql_compare_only_seconds": 0.043153800012078136
+      "python_end_to_end_seconds": 2.0360418999916874,
+      "sql_end_to_end_seconds": 1.0868753000104334,
+      "python_compare_only_seconds": 0.08343869997770526,
+      "sql_compare_only_seconds": 0.041297699994174764
     }
   },
   "manifest": {

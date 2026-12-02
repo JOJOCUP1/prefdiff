@@ -16,31 +16,37 @@ Only the mapped prompt, chosen and rejected columns enter the scanner. Evaluatio
 | --- | ---: |
 | Answer-key rows | 12,859 |
 | Swapped answer-key pairs | 1,966 |
-| Detected reversals | 1,925 |
+| Detected reversals | 1,966 |
 | Precision, all answer-key swaps | 100.0000% |
-| Recall, all answer-key swaps | 97.9145% |
-| Eligible pairs | 12,493 |
-| Eligible swapped pairs | 1,925 |
+| Recall, all answer-key swaps | 100.0000% |
+| Eligible pairs | 12,857 |
+| Eligible swapped pairs | 1,966 |
 | Precision within eligible pairs | 100.0000% |
 | Recall within eligible pairs | 100.0000% |
-| False positives / false negatives | 0 / 41 |
+| False positives / false negatives | 0 / 0 |
 | Unmatched old / new rows | 0 / 0 |
-| Ambiguous old / new rows | 366 / 366 |
+| Ambiguous old / new rows | 2 / 2 |
 | Raw / normalized marker inconsistencies | 0 / 0 |
 
 Exact status counts: swapped = 1,966, tie = 4,009, unchanged = 6,884.
 
-Exclusion counts by reason (reasons can overlap): `duplicate_prompt_new` = 364, `duplicate_prompt_old` = 364, `identical_answers` = 2. The two identical-answer exclusions are identical after normalization, not necessarily before it.
+Exclusion counts by reason (reasons can overlap): `identical_answers` = 2. Identical-answer exclusions are identical after normalization, not necessarily before it.
 
-Eligible pairs have the same normalized prompt and unordered answers in both revisions, a unique prompt and identity on each side, distinct answers, and original-answer orientation that agrees with Intel. All-marker recall keeps excluded swap markers in its denominator; eligible recall does not.
+Informational notes per finding: `duplicate_prompt_new` = 364, `duplicate_prompt_old` = 364. These notes do not change eligibility or classification.
+
+Eligible pairs have the same normalized prompt and unordered answers in both revisions, a unique pair key on each side, distinct answers, and original-answer orientation that agrees with Intel. A repeated prompt alone does not exclude a pair. All-marker recall keeps excluded swap markers in its denominator; eligible recall does not.
+
+## Policy change
+
+The earlier prompt-level ambiguity rule missed 41 swaps despite each having a unique pair key. The key already includes both answers, so a repeated prompt with different answer pairs has an unambiguous exact match. Repeated prompts are now informational notes. Only a repeated pair key within a revision or identical normalized answers makes a pair ambiguous. The SQL baseline uses the same policy.
 
 ## Disagreements
 
 Every disagreement is listed with zero-based original row coordinates in `disagreements.csv`; every excluded row is in `excluded_rows.csv`. All rows were checked, not sampled.
 
-- `duplicate_prompt_old;duplicate_prompt_new`: 41 rows.
+No disagreements: every marked swap was recovered, with no false positives or marker inconsistencies.
 
-Repeated prompts are deliberately ambiguous even when their answer pairs differ. The exact answers could distinguish some of these pairs, but this conservative policy does not infer a match for any repeated prompt. Identical normalized answers also have no meaningful orientation. These exclusions are real misses against the full swap-marker list, not labeling errors.
+Duplicate pair keys cannot be matched confidently by row order or IDs, and identical normalized answers have no meaningful orientation. These remain exclusions. Repeated prompts with distinct answer pairs are matched normally.
 
 The prompt mapping uses Intel `question` and Argilla `input`. The separate `system` column is not part of this configured identity; neither are IDs, ratings, rationales, or status. Changing an answer or prompt beyond NFC/whitespace normalization prevents exact matching. Ties are retained as unchanged chosen/rejected orientation because the scanner cannot see tie metadata.
 
@@ -50,8 +56,8 @@ Medians of 5 warm-cache trials on Python 3.11.18, Windows-10-10.0.26200-SP0. Run
 
 | Scope | Python | DuckDB SQL |
 | --- | ---: | ---: |
-| Local input through classified results | 1.8534 s | 1.0138 s |
-| Comparison with indexes/keys prepared | 0.0788 s | 0.0432 s |
+| Local input through classified results | 2.0360 s | 1.0869 s |
+| Comparison with indexes/keys prepared | 0.0834 s | 0.0413 s |
 
 The SQL baseline independently performs NFC/whitespace normalization, SHA-256 identities, duplicate detection and orientation comparison. It uses native DuckDB JSONL/Parquet readers, an in-memory temporary key table and the default thread count. Python uses its normal loader and in-memory indexes. Neither receives precomputed identities from the other. The comparison-only row excludes both implementations' preparation work and must not be read as total runtime.
 
@@ -64,4 +70,4 @@ python -m pip install -e '.[dev,eval]'
 python -m eval.run --manifest examples/manifest.json --output eval --trials 5
 ```
 
-The command downloads the pinned old/new files if local `--old` and `--new` paths are omitted, verifies SHA-256 checksums, runs the scanner, audits the separate answer key, checks all SQL classifications and writes these results. The downstream repository is verified and pinned only. HTML reporting and downstream scanning are intentionally deferred at this checkpoint.
+The command downloads the pinned old/new files if local `--old` and `--new` paths are omitted, verifies SHA-256 checksums, runs the scanner, audits the separate answer key, checks all SQL classifications and writes these results. This evaluation measures recorded preference reversals; the downstream check is reported separately in `eval/DOWNSTREAM.md`.

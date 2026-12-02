@@ -36,9 +36,9 @@ Each pair key receives exactly one class:
 | `reversed` | Same prompt and answers; preferred answer changed |
 | `only_in_old` | Identity appears only in the old revision |
 | `only_in_new` | Identity appears only in the new revision |
-| `ambiguous` | Repeated prompt, repeated identity, or answers equal after normalization |
+| `ambiguous` | Repeated pair key within a revision, or answers equal after normalization |
 
-A repeated normalized prompt anywhere in either revision makes every identity for that prompt ambiguous. This is intentionally conservative, including cases with distinct answer pairs. Counts describe pair keys; row counts are reported separately because duplicate identities may contain multiple rows. Every row retains its file and zero-based row index. JSONL indexes count physical lines, including blank lines; Parquet indexes count rows.
+A repeated normalized prompt is an informational note, not an ambiguity reason. The key already includes both answers, so different answer pairs for one prompt can be matched exactly. Repeated pair keys within a revision remain ambiguous and are never paired by row order or ID. Counts describe pair keys; row counts are reported separately because duplicate identities may contain multiple rows. Every row retains its file and zero-based row index. JSONL indexes count physical lines, including blank lines; Parquet indexes count rows.
 
 Hugging Face input requires a full 40-character revision hash. Use `--old-file` and `--new-file` for explicit repository paths; repeat them for shards. Without a file selection, discovery succeeds only when the pinned repository has exactly one supported data file. This avoids silently mixing train and test splits.
 
@@ -64,15 +64,15 @@ The exact answer key has 1,966 swaps, not an assumed 2,000. Results on 12,859 ro
 
 | Measure | Result |
 | --- | ---: |
-| Detected reversals | 1,925 |
+| Detected reversals | 1,966 |
 | Precision | 100% |
-| Recall across all swap markers | 97.9145% |
-| Eligible pairs | 12,493 |
+| Recall across all swap markers | 100% |
+| Eligible pairs | 12,857 |
 | Eligible precision / recall | 100% / 100% |
-| Ambiguous rows per revision | 366 |
+| Ambiguous rows per revision | 2 |
 | Unmatched rows | 0 |
 
-All 41 missed swaps have duplicate prompts. Their answer pairs are individually unique, but the conservative prompt policy abstains. The 366 ambiguous rows comprise 364 repeated-prompt rows and two pairs whose answers are identical after normalization. Eligible recall and all-marker recall are both reported so these misses remain visible. These metrics measure recovery of recorded label changes, not whether an answer is better or factually correct.
+The earlier prompt-level rule missed 41 swaps despite their individually unique pair keys. Treating repeated prompts as notes recovers all 41 without a false positive. The two remaining ambiguous rows have answers identical after normalization. Both eligible and all-marker precision/recall are 100%, with zero disagreements. These metrics measure recovery of recorded label changes, not whether an answer is better or factually correct.
 
 ## SQL baseline
 
@@ -84,12 +84,12 @@ python -m baseline.run path/to/intel.jsonl path/to/argilla.parquet --old-mapping
 
 DuckDB runs in process with temporary in-memory tables. Both implementations read the same local files, normalize their own text, and return identical classifications in the evaluation. The benchmark reports complete local scans and comparison with prepared identities separately, using warm-cache repeated trials. SQL is as good at detecting these exact swaps. The tool's useful additions are the loader, source coordinates, explicit ambiguity results, and CLI; this project does not claim better reversal detection than a correct SQL query.
 
-Five-trial medians on the recorded Windows/Python 3.11.18 environment were **1.8534 s for prefdiff and 1.0138 s for SQL** from local files through classifications. Prepared comparison took 0.0788 s and 0.0432 s respectively. SQL was faster on this dataset. Python retains full row references; the baseline materializes keys, classes, and counts, so the outputs have different memory costs. Downloads and answer-key evaluation are excluded from both timings.
+Five-trial medians on the recorded Windows/Python 3.11.18 environment were **2.0360 s for prefdiff and 1.0869 s for SQL** from local files through classifications. Prepared comparison took 0.0834 s and 0.0413 s respectively. SQL was faster on this dataset. Python retains full row references; the baseline materializes keys, classes, and counts, so the outputs have different memory costs. Downloads and answer-key evaluation are excluded from both timings.
 
 ## Limits and next step
 
 - Changes beyond whitespace or NFC, including punctuation and paraphrases, create different identities. An edited pair appears as old-only and new-only.
-- Duplicate prompts are excluded even when their answer pairs could distinguish them. This costs recall and is a deliberate policy, not a labeling error.
+- Duplicate pair keys are excluded even when all duplicate rows agree on orientation. Repeated prompts with different pairs remain eligible.
 - The example mapping excludes `system` text. It compares question/answer pairs, not complete training conversations. Changing only unmapped fields cannot be detected.
 - Equal normalized answers have no orientation. Tie metadata is unavailable to the scanner, so preserved chosen/rejected order remains unchanged.
 - Flat text columns are supported now. The pinned downstream mixture has chat-message arrays and requires explicit extraction rules before downstream support is added.

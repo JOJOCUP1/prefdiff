@@ -33,7 +33,7 @@ def compare_command(
     cache_dir: Annotated[Path | None, typer.Option(help="Hub download cache directory.")] = None,
     findings_json: Annotated[Path | None, typer.Option(help="Save all classifications and source rows as JSON.")] = None,
 ) -> None:
-    """Print a JSON summary. Duplicate prompts and equal answers remain ambiguous."""
+    """Print a JSON summary. Duplicate pair keys and equal answers remain ambiguous."""
     try:
         if findings_json is not None:
             inputs = {Path(value).resolve() for value in (old, new, old_mapping, new_mapping)}

@@ -47,6 +47,16 @@ def test_sql_normalizes_every_python_whitespace_character():
         assert baseline.compare(connection) == expected
 
 
+def test_sql_reverses_unique_pair_under_repeated_prompt():
+    old = [record("p"), record("p", "another", "answer", 1)]
+    new = [record("p", "no", "yes"), record("p", "another", "answer", 1)]
+    expected = {finding.key: finding.classification for finding in compare_records(old, new).findings}
+    assert sorted(expected.values()) == ["reversed", "same_orientation"]
+    with baseline.connect_records(old, new) as connection:
+        baseline.prepare(connection)
+        assert baseline.compare(connection) == expected
+
+
 def test_sql_reads_mapped_jsonl_and_parquet(tmp_path):
     old_path = tmp_path / "old's.jsonl"
     new_path = tmp_path / "new.parquet"
@@ -54,3 +64,15 @@ def test_sql_reads_mapped_jsonl_and_parquet(tmp_path):
     pq.write_table(pa.Table.from_pylist([{"input": "p", "chosen": "no", "rejected": "yes", "original_chosen": "unused"}]), new_path)
     result = baseline.run(old_path, new_path, ColumnMapping("question", "answer", "bad"), ColumnMapping("input", "chosen", "rejected"))
     assert list(result.values()) == ["reversed"]
+
+
+def test_sql_reads_snapshot_symlinks(tmp_path):
+    blob = tmp_path / "blobhash"
+    blob.write_text('{"prompt":"p","chosen":"a","rejected":"b"}\n', encoding="utf-8")
+    snapshot = tmp_path / "train.jsonl"
+    try:
+        snapshot.symlink_to(blob)
+    except OSError:
+        pytest.skip("Symlink creation is unavailable")
+    mapping = ColumnMapping("prompt", "chosen", "rejected")
+    assert list(baseline.run(snapshot, snapshot, mapping, mapping).values()) == ["same_orientation"]

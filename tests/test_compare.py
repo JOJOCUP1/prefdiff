@@ -30,13 +30,24 @@ def test_reordered_rows(pair):
     assert not result.reversed_keys
 
 
-def test_duplicate_prompts_are_ambiguous_even_with_distinct_answers(pair):
+def test_repeated_prompt_with_distinct_pairs_can_reverse(pair):
+    other = replace(pair, chosen="Another answer", row_index=1)
+    result = compare_records([pair, other], [other, reverse(pair)])
+    assert len(result.findings) == 2
+    by_key = {finding.key: finding for finding in result.findings}
+    assert by_key[identify(pair).key].classification == "reversed"
+    assert by_key[identify(other).key].classification == "same_orientation"
+    assert all(f.reasons == () for f in result.findings)
+    assert all(f.notes == ("duplicate_prompt_old", "duplicate_prompt_new") for f in result.findings)
+    assert result.summary()["ambiguous_old_rows"] == 0
+    assert result.summary()["ambiguous_new_rows"] == 0
+
+
+def test_repeated_prompt_does_not_hide_removed_pair(pair):
     other = replace(pair, chosen="Another answer", row_index=1)
     result = compare_records([pair, other], [reverse(pair)])
-    assert len(result.findings) == 2
-    assert all(f.classification == "ambiguous" for f in result.findings)
-    assert result.summary()["ambiguous_old_rows"] == 2
-    assert result.summary()["ambiguous_new_rows"] == 1
+    assert {f.classification for f in result.findings} == {"reversed", "only_in_old"}
+    assert all(f.notes == ("duplicate_prompt_old",) for f in result.findings)
 
 
 def test_duplicate_identity_is_not_matched_by_position(pair):
@@ -44,6 +55,8 @@ def test_duplicate_identity_is_not_matched_by_position(pair):
     finding, = result.findings
     assert finding.classification == "ambiguous"
     assert "duplicate_identity_old" in finding.reasons
+    assert "duplicate_prompt_old" not in finding.reasons
+    assert "duplicate_prompt_old" in finding.notes
 
 
 def test_edited_answer_is_old_only_and_new_only(pair):

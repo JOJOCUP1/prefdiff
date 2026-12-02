@@ -1,3 +1,5 @@
+import hashlib
+
 import pytest
 
 pytest.importorskip("duckdb")
@@ -24,7 +26,7 @@ def audit(rows, old_records=None):
 
 
 def test_eligible_and_full_marker_recall_are_separate():
-    rows = [row("unique"), row("duplicate"), row("duplicate", "unchanged", "other", "answer"), row("tie", "tie", "same", " same")]
+    rows = [row("unique"), row("duplicate"), row("duplicate", "unchanged"), row("tie", "tie", "same", " same")]
     metrics, disagreements, exclusions = audit(rows)
     assert metrics["precision"] == 1
     assert metrics["recall"] == 0.5
@@ -33,8 +35,18 @@ def test_eligible_and_full_marker_recall_are_separate():
     assert metrics["ambiguous_old_rows"] == metrics["ambiguous_new_rows"] == 3
     assert len(disagreements) == 1
     assert disagreements[0]["new_row_index"] == 1
-    assert "duplicate_prompt" in disagreements[0]["reasons"]
+    assert "duplicate_identity" in disagreements[0]["reasons"]
     assert len(exclusions) == 3
+
+
+def test_repeated_prompt_with_distinct_answers_remains_eligible():
+    rows = [row("p"), row("p", "unchanged", "another", "answer")]
+    metrics, disagreements, exclusions = audit(rows)
+    assert metrics["eligible_pairs"] == 2
+    assert metrics["detected_reversals"] == 1
+    assert metrics["precision"] == metrics["recall"] == 1
+    assert metrics["ambiguous_old_rows"] == metrics["ambiguous_new_rows"] == 0
+    assert disagreements == exclusions == []
 
 
 def test_marker_disagreement_is_not_silently_excluded():
@@ -82,3 +94,19 @@ def test_checksum_mismatch_fails(tmp_path):
 def test_unpinned_evaluation_manifest_fails_before_download():
     with pytest.raises(ValueError, match="40-character"):
         resolve_data({"revision": "main"}, None)
+
+
+def test_cached_symlink_keeps_data_file_extension(tmp_path):
+    blob = tmp_path / "blobhash"
+    blob.write_bytes(b'{"prompt":"p","chosen":"a","rejected":"b"}\n')
+    snapshot = tmp_path / "train.jsonl"
+    try:
+        snapshot.symlink_to(blob)
+    except OSError:
+        pytest.skip("Symlink creation is unavailable")
+    entry = {
+        "revision": "a" * 40,
+        "files": ["train.jsonl"],
+        "sha256": {"train.jsonl": hashlib.sha256(blob.read_bytes()).hexdigest()},
+    }
+    assert resolve_data(entry, snapshot) == snapshot.absolute()

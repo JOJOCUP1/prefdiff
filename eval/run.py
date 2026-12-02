@@ -137,6 +137,9 @@ def audit_answer_key(
         "ambiguous_new_rows": sum(len(f.new) for f in comparison.findings if f.classification == "ambiguous"),
         "excluded_rows": len(exclusions),
         "exclusion_reason_counts": dict(sorted(exclusion_reasons.items())),
+        "informational_note_counts": dict(sorted(Counter(
+            note for finding in comparison.findings for note in finding.notes
+        ).items())),
         "marker_inconsistencies": marker_inconsistencies,
         "raw_marker_inconsistencies": raw_marker_inconsistencies,
         "disagreement_rows": len(disagreements),
@@ -229,7 +232,7 @@ def resolve_data(entry: dict, local: Path | None) -> Path:
 
         local = Path(hf_hub_download(entry["repo_id"], filename, repo_type="dataset", revision=entry["revision"]))
     verify_file(local, entry["sha256"][filename])
-    return local.resolve()
+    return local.absolute()
 
 
 AUDIT_FIELDS = ["new_source", "new_row_index", "old_source", "old_row_indexes", "status", "original_key", "current_key", "eligible", "expected_reversed", "detected_reversed", "marker_consistent", "raw_marker_consistent", "classification", "reasons"]
@@ -270,14 +273,19 @@ def results_markdown(metrics: dict, timings: dict, manifest: dict, disagreements
         f"| Ambiguous old / new rows | {metrics['ambiguous_old_rows']} / {metrics['ambiguous_new_rows']} |",
         f"| Raw / normalized marker inconsistencies | {metrics['raw_marker_inconsistencies']} / {metrics['marker_inconsistencies']} |", "",
         "Exact status counts: " + ", ".join(f"{name} = {count:,}" for name, count in metrics["status_counts"].items()) + ".", "",
-        "Exclusion counts by reason (reasons can overlap): " + ", ".join(f"`{name}` = {count:,}" for name, count in metrics["exclusion_reason_counts"].items()) + ". The two identical-answer exclusions are identical after normalization, not necessarily before it.", "",
-        "Eligible pairs have the same normalized prompt and unordered answers in both revisions, a unique prompt and identity on each side, distinct answers, and original-answer orientation that agrees with Intel. All-marker recall keeps excluded swap markers in its denominator; eligible recall does not.", "",
+        "Exclusion counts by reason (reasons can overlap): " + (", ".join(f"`{name}` = {count:,}" for name, count in metrics["exclusion_reason_counts"].items()) or "none") + ". Identical-answer exclusions are identical after normalization, not necessarily before it.", "",
+        "Informational notes per finding: " + (", ".join(f"`{name}` = {count:,}" for name, count in metrics["informational_note_counts"].items()) or "none") + ". These notes do not change eligibility or classification.", "",
+        "Eligible pairs have the same normalized prompt and unordered answers in both revisions, a unique pair key on each side, distinct answers, and original-answer orientation that agrees with Intel. A repeated prompt alone does not exclude a pair. All-marker recall keeps excluded swap markers in its denominator; eligible recall does not.", "",
+        "## Policy change", "",
+        "The earlier prompt-level ambiguity rule missed 41 swaps despite each having a unique pair key. The key already includes both answers, so a repeated prompt with different answer pairs has an unambiguous exact match. Repeated prompts are now informational notes. Only a repeated pair key within a revision or identical normalized answers makes a pair ambiguous. The SQL baseline uses the same policy.", "",
         "## Disagreements", "",
         "Every disagreement is listed with zero-based original row coordinates in `disagreements.csv`; every excluded row is in `excluded_rows.csv`. All rows were checked, not sampled.", "",
     ]
     for reason, count in sorted(reasons.items()):
         lines.append(f"- `{reason}`: {count} rows.")
-    lines += ["", "Repeated prompts are deliberately ambiguous even when their answer pairs differ. The exact answers could distinguish some of these pairs, but this conservative policy does not infer a match for any repeated prompt. Identical normalized answers also have no meaningful orientation. These exclusions are real misses against the full swap-marker list, not labeling errors.", "",
+    if not reasons:
+        lines.append("No disagreements: every marked swap was recovered, with no false positives or marker inconsistencies.")
+    lines += ["", "Duplicate pair keys cannot be matched confidently by row order or IDs, and identical normalized answers have no meaningful orientation. These remain exclusions. Repeated prompts with distinct answer pairs are matched normally.", "",
         "The prompt mapping uses Intel `question` and Argilla `input`. The separate `system` column is not part of this configured identity; neither are IDs, ratings, rationales, or status. Changing an answer or prompt beyond NFC/whitespace normalization prevents exact matching. Ties are retained as unchanged chosen/rejected orientation because the scanner cannot see tie metadata.", "",
         "## SQL baseline", "", f"Medians of {timings['trials']} warm-cache trials on Python {timings['environment']['python']}, {timings['environment']['platform']}. Runs alternate order after one untimed warmup per implementation. Downloads and answer-key auditing are excluded.", "",
         "| Scope | Python | DuckDB SQL |", "| --- | ---: | ---: |",
@@ -286,7 +294,7 @@ def results_markdown(metrics: dict, timings: dict, manifest: dict, disagreements
         "The SQL baseline independently performs NFC/whitespace normalization, SHA-256 identities, duplicate detection and orientation comparison. It uses native DuckDB JSONL/Parquet readers, an in-memory temporary key table and the default thread count. Python uses its normal loader and in-memory indexes. Neither receives precomputed identities from the other. The comparison-only row excludes both implementations' preparation work and must not be read as total runtime.", "",
         "SQL produces exactly the same classification for every key, including every reversal and ambiguous pair. It is as good for detecting these exact swaps; prefdiff adds a reusable loader, source coordinates, explicit decisions and a CLI. Python retains records and coordinates in its findings; this SQL baseline materializes keys, classes and row counts. Their results agree but their memory use and returned data differ. This benchmark does not establish a general performance advantage. Raw timings, versions and scopes are in `metrics.json`.", "",
         "## Reproduce", "", "```powershell", "python -m pip install -e '.[dev,eval]'", "python -m eval.run --manifest examples/manifest.json --output eval --trials 5", "```", "",
-        "The command downloads the pinned old/new files if local `--old` and `--new` paths are omitted, verifies SHA-256 checksums, runs the scanner, audits the separate answer key, checks all SQL classifications and writes these results. The downstream repository is verified and pinned only. HTML reporting and downstream scanning are intentionally deferred at this checkpoint.", ""]
+        "The command downloads the pinned old/new files if local `--old` and `--new` paths are omitted, verifies SHA-256 checksums, runs the scanner, audits the separate answer key, checks all SQL classifications and writes these results. This evaluation measures recorded preference reversals; the downstream check is reported separately in `eval/DOWNSTREAM.md`.", ""]
     return "\n".join(lines)
 
 

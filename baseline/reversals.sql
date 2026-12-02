@@ -19,12 +19,7 @@ SELECT side, prompt_hash,
          WHEN chosen_hash > rejected_hash THEN 1 END AS orientation
 FROM hashes;
 
-WITH prompts AS (
-    SELECT prompt_hash,
-        count(*) FILTER (WHERE side = 'old') AS old_prompt_count,
-        count(*) FILTER (WHERE side = 'new') AS new_prompt_count
-    FROM pair_keys GROUP BY prompt_hash
-), pairs AS (
+WITH pairs AS (
     SELECT key, prompt_hash,
         count(*) FILTER (WHERE side = 'old') AS old_count,
         count(*) FILTER (WHERE side = 'new') AS new_count,
@@ -34,13 +29,12 @@ WITH prompts AS (
     FROM pair_keys GROUP BY key, prompt_hash
 )
 SELECT key,
-    CASE WHEN old_prompt_count > 1 OR new_prompt_count > 1
-                   OR old_count > 1 OR new_count > 1 OR identical_answers
+    CASE WHEN old_count > 1 OR new_count > 1 OR identical_answers
          THEN 'ambiguous'
          WHEN old_count = 0 THEN 'only_in_new'
          WHEN new_count = 0 THEN 'only_in_old'
          WHEN old_orientation <> new_orientation THEN 'reversed'
          ELSE 'same_orientation' END AS classification,
     old_count, new_count
-FROM pairs JOIN prompts USING (prompt_hash)
+FROM pairs
 ORDER BY key;

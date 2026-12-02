@@ -30,6 +30,7 @@ class Finding:
     old: tuple[IndexedRecord, ...]
     new: tuple[IndexedRecord, ...]
     reasons: tuple[str, ...] = ()
+    notes: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -73,10 +74,11 @@ def compare_indexes(old: DatasetIndex, new: DatasetIndex) -> Comparison:
         new_rows = tuple(new.by_key.get(key, ()))
         representative = (old_rows or new_rows)[0].identity
         reasons = []
+        notes = []
         if old.prompt_counts.get(representative.prompt_hash, 0) > 1:
-            reasons.append("duplicate_prompt_old")
+            notes.append("duplicate_prompt_old")
         if new.prompt_counts.get(representative.prompt_hash, 0) > 1:
-            reasons.append("duplicate_prompt_new")
+            notes.append("duplicate_prompt_new")
         if len(old_rows) > 1:
             reasons.append("duplicate_identity_old")
         if len(new_rows) > 1:
@@ -93,7 +95,7 @@ def compare_indexes(old: DatasetIndex, new: DatasetIndex) -> Comparison:
             classification = "same_orientation"
         else:
             classification = "reversed"
-        findings.append(Finding(key, classification, old_rows, new_rows, tuple(reasons)))
+        findings.append(Finding(key, classification, old_rows, new_rows, tuple(reasons), tuple(notes)))
     return Comparison(tuple(findings), old.row_count, new.row_count)
 
 

@@ -25,7 +25,7 @@ def quote_string(value: str) -> str:
 
 
 def file_projection(path: str | Path, mapping: ColumnMapping, side: str) -> str:
-    path = Path(path).resolve()
+    path = Path(path).absolute()
     fields = [mapping.prompt, mapping.chosen, mapping.rejected]
     if path.suffix.lower() == ".parquet":
         reader = f"read_parquet({quote_string(str(path))})"
