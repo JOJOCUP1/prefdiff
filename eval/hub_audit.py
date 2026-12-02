@@ -61,13 +61,15 @@ def render(rows, *, complete=False):
         "All configs in the preferred representation are included, which can create duplicate matches that abstain. "
         "Per-dataset limit: 256 MiB and 100 files; total selected-byte limit: 4 GiB. Unknown file sizes, gated/private repositories, "
         "unrecognized formats and resource exclusions are listed, not counted as clean. Reference source repositories are controls and excluded from the headline.", "",
-        "Old/fixed are distinct row coordinates with unambiguous exact version matches. Duplicates are retained in diagnostics but excluded from these totals. "
+        "Old/fixed are distinct row coordinates with unambiguous exact version matches. Change-type totals can overlap on the same row. Duplicates are retained in diagnostics but excluded from these totals. "
         "A zero means no registered exact old version found in parseable rows, not proof of quality, provenance or absence from unparseable rows. "
         "The unparseable/excluded count includes negatively labeled KTO completions: they do not represent positive answers. "
         "Per-fix counts, coordinates, pins and file SHA-256 values are saved in the audit manifest and ignored full-result folder.", "",
         f"Of the positive datasets, {positive - removal_only} have a non-removal old-version match and {removal_only} have only source-specific removal overlaps. "
         "Removal overlap does not establish that the target dataset should delete that question. A cleaned source can match a different source's removal registry. "
-        "Test fixtures and evaluation copies may intentionally retain an older version; the counts do not establish a need to change them.", "",
+        "Test fixtures and evaluation copies may intentionally retain an older version; the counts do not establish a need to change them. "
+        "The meta-math/GSM8K_zh and swulling/gsm8k_chinese matches are in retained English question/answer fields, not their separate Chinese translations. "
+        "KTO matches refer to positive completions and do not establish full pair reversals.", "",
         "| Dataset | Status | Rows | Old | Fixed | Unparseable | Ambiguous fixes | Old change types |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |"]
     for r in sorted(rows, key=lambda x: (-x.get("summary", {}).get("superseded_rows", 0), x["repo_id"])):
         s = r.get("summary", {})

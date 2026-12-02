@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-02",
+  "checks": [
+    {
+      "repo_id": "meta-math/GSM8K_zh",
+      "revision": "4a5009abc37cbb2d3fd1a745f80e5ea1405ba9aa",
+      "file": "GSM8K_zh.json",
+      "sha256": "b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1",
+      "inspected_row_index": 0,
+      "fields": [
+        "question",
+        "answer_only",
+        "answer",
+        "question_zh",
+        "answer_zh",
+        "split"
+      ],
+      "selected_fields": [
+        "question",
+        "answer"
+      ],
+      "interpretation": "Exact matches concern retained English source fields. Separate Chinese fields are not checked by this adapter."
+    },
+    {
+      "repo_id": "swulling/gsm8k_chinese",
+      "revision": "961c39528fe28d424672b44e768d72d5bf089ca2",
+      "file": "data/test-00000-of-00001.parquet",
+      "sha256": "b10a3aff772b7cd391efc2b6f4e51ccccb3911871480b3ab04c8346bfe7adf60",
+      "inspected_row_index": 0,
+      "fields": [
+        "question",
+        "answer",
+        "question_zh-cn",
+        "answer_only"
+      ],
+      "selected_fields": [
+        "question",
+        "answer"
+      ],
+      "interpretation": "Exact matches concern retained English source fields. Separate Chinese fields are not checked by this adapter."
+    }
+  ]
+}
