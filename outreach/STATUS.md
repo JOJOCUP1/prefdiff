@@ -8,10 +8,10 @@ No selected dataset qualifies for the byte-identical, explicitly declared Intel 
 | --- | --- | --- | --- |
 | `mlabonne/chatml_dpo_pairs` | skipped | Not posted | HF_TOKEN is not set |
 | `jan-hq/bagel_dpo_binarized` | skipped | Not posted | HF_TOKEN is not set |
-| `GenRM/orca_dpo_pairs-Intel` | skipped | Not posted | HF_TOKEN is not set |
+| `GenRM/orca_dpo_pairs-Intel` | skipped | Not posted | Not selected for this round by request |
 | `HuggingFaceH4/orca_dpo_pairs` | skipped | Not posted | HF_TOKEN is not set |
-| `Sharathhebbar24/orca_dpo_pairs` | skipped | Not posted | HF_TOKEN is not set |
-| `Zangs3011/intel_orca_dpo_pairs_ChatML_format` | skipped | Not posted | HF_TOKEN is not set |
-| `bunkalab/topic_based_chatml_dpo_pairs` | skipped | Not posted | HF_TOKEN is not set |
+| `Sharathhebbar24/orca_dpo_pairs` | skipped | Not posted | Not selected for this round by request |
+| `Zangs3011/intel_orca_dpo_pairs_ChatML_format` | skipped | Not posted | Not selected for this round by request |
+| `bunkalab/topic_based_chatml_dpo_pairs` | skipped | Not posted | Not selected for this round by request |
 
 Run `python scripts/post_outreach.py` after setting `HF_TOKEN` in the environment. Tokens are used in memory only. Existing recorded URLs are skipped. A request interrupted after submission is marked for review and is not retried automatically; inspect the dataset's discussions before clearing that state.

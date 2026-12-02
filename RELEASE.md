@@ -36,3 +36,7 @@ Remove-Item Env:TWINE_PASSWORD
 ```
 
 Then verify `pip install prefdiff==0.2.0` and `prefdiff version` in another new virtual environment, and update this status with the actual PyPI URL. Keep token values out of commands, files and logs; the example references an environment variable and never expands its value into a command argument.
+
+## Follow-up publication preflight
+
+On 2026-12-02, PYPI_TOKEN, HF_TOKEN and GITHUB_TOKEN were all absent from process and persistent environments. Token-dependent publication/posting is skipped. This round selects only H4 Orca, Mlabonne and Bagel discussions; the other four are explicitly skipped. Git commits continue using the configured identity.

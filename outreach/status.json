@@ -19,7 +19,7 @@
       "draft": "genrm-orca-dpo-pairs-intel.md",
       "discussion_url": null,
       "status": "skipped",
-      "reason": "HF_TOKEN is not set"
+      "reason": "Not selected for this round by request"
     },
     "HuggingFaceH4/orca_dpo_pairs": {
       "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
@@ -33,21 +33,21 @@
       "draft": "sharathhebbar24-orca-dpo-pairs.md",
       "discussion_url": null,
       "status": "skipped",
-      "reason": "HF_TOKEN is not set"
+      "reason": "Not selected for this round by request"
     },
     "Zangs3011/intel_orca_dpo_pairs_ChatML_format": {
       "revision": "74d9b8be1f8bd6211518a8c96b033e27d35577d5",
       "draft": "zangs3011-intel-orca-dpo-pairs-chatml-format.md",
       "discussion_url": null,
       "status": "skipped",
-      "reason": "HF_TOKEN is not set"
+      "reason": "Not selected for this round by request"
     },
     "bunkalab/topic_based_chatml_dpo_pairs": {
       "revision": "32ba79ccef5ffbd4eac5c7302077a62f5e030638",
       "draft": "bunkalab-topic-based-chatml-dpo-pairs.md",
       "discussion_url": null,
       "status": "skipped",
-      "reason": "HF_TOKEN is not set"
+      "reason": "Not selected for this round by request"
     }
   }
 }

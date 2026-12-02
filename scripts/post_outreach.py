@@ -76,7 +76,9 @@ def post_outreach(root: Path, *, api_factory=HfApi) -> dict:
             continue
         current = {"revision": post["revision"], "draft": post["draft"], "discussion_url": None}
         state["datasets"][repo_id] = current
-        if post.get("mirror_exempt"):
+        if post.get("selected_this_round") is False:
+            current.update(status="skipped", reason="Not selected for this round by request")
+        elif post.get("mirror_exempt"):
             current.update(status="skipped", reason="Declared byte-identical Intel mirror")
         elif api is None:
             current.update(status="skipped", reason="HF_TOKEN is not set")
