@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-02",
+  "versions": {
+    "0.2.0": {
+      "artifacts": {
+        "prefdiff-0.2.0-py3-none-any.whl": {
+          "sha256": "4b3f911b7445a389e12fcc9df24b32cd8f0220cab0043db32f74f9610d0e7e86",
+          "bytes": 41508
+        },
+        "prefdiff-0.2.0.tar.gz": {
+          "sha256": "d1ecc54641737119969502627a25ceffa657f7cdfa7e2d981ef89955fc769f3a",
+          "bytes": 592504
+        }
+      },
+      "twine_check": "passed",
+      "archive_scope": "passed"
+    },
+    "0.3.0": {
+      "artifacts": {
+        "prefdiff-0.3.0-py3-none-any.whl": {
+          "sha256": "62ed13b755465dd83058f79530c4be6c25ffaa4039589777037be4bd26ebaaad",
+          "bytes": 9171915
+        },
+        "prefdiff-0.3.0.tar.gz": {
+          "sha256": "40eeb7bec87547aecaa52162f21357da1a597c71a37831f150a5cd4300173bd4",
+          "bytes": 10686258
+        }
+      },
+      "twine_check": "passed",
+      "archive_scope": "passed",
+      "source_commit": "91046f0daeff0a2691b442950c3db1e291844daf",
+      "clean_python": "3.11",
+      "installed_version": "0.3.0",
+      "installed_catalog_entries": 52344,
+      "installed_orca_old_matches": 1,
+      "pip_check": "passed",
+      "duckdb_installed": false,
+      "pypi_install": "not run: PYPI_TOKEN absent; package endpoint returned 404"
+    }
+  }
+}
