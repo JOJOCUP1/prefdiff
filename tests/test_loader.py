@@ -278,3 +278,56 @@ def test_input_paths_collect_actual_local_and_hub_cache_files(tmp_path, monkeypa
     list(iter_records(path, MAPPING, input_paths=inputs))
     list(iter_records("owner/dataset", MAPPING, revision=REVISION, files=["train.jsonl"], input_paths=inputs))
     assert inputs == [path.resolve(), path.resolve()]
+
+
+CHATML_MAPPING = ColumnMapping("prompt", "chosen", "rejected", "chatml_prompt")
+
+
+def chatml_row(system=None, prompt="Question\nwith detail", chosen=" Good answer\n", rejected="Bad answer"):
+    prefix = f"<|im_start|>system\n{system}<|im_end|>\n" if system is not None else ""
+    return {
+        "prompt": prefix + f"<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n",
+        "chosen": chosen + "<|im_end|>\n",
+        "rejected": rejected + "<|im_end|>\n",
+    }
+
+
+@pytest.mark.parametrize("system", [None, "Follow the instructions.", ""])
+def test_chatml_strips_only_explicit_template_wrappers(tmp_path, system):
+    from prefdiff.identity import identify
+
+    path = write_jsonl(tmp_path / "chatml.jsonl", [chatml_row(system)])
+    record, = iter_records(path, CHATML_MAPPING)
+    reference = Record("Question\nwith detail", " Good answer\n", "Bad answer", str(path.resolve()), 0)
+    assert record == reference
+    assert identify(record) == identify(reference)
+
+
+def test_chatml_mapping_selects_three_text_columns(tmp_path):
+    path = tmp_path / "mapping.json"
+    path.write_text('{"prompt":"prompt","chosen":"chosen","rejected":"rejected","extraction":"chatml_prompt"}')
+    assert load_mapping(path) == CHATML_MAPPING
+    assert CHATML_MAPPING.columns == ["prompt", "chosen", "rejected"]
+
+
+@pytest.mark.parametrize("field,value", [
+    ("prompt", "Question"),
+    ("prompt", "<|im_start|>system\nUnterminated"),
+    ("prompt", "<|im_start|>user\nQuestion<|im_end|>\n"),
+    ("prompt", "<|im_start|>user\nFirst<|im_end|>\n<|im_start|>user\nSecond<|im_end|>\n<|im_start|>assistant\n"),
+    ("prompt", "<|im_start|>user\nA literal <|im_start|> delimiter<|im_end|>\n<|im_start|>assistant\n"),
+    ("chosen", "Answer without terminator"),
+    ("chosen", "<|im_start|>assistant\nAnswer<|im_end|>\n"),
+    ("rejected", "A literal <|im_end|> delimiter<|im_end|>\n"),
+])
+def test_malformed_chatml_is_unparseable_without_guessing(tmp_path, field, value):
+    row = chatml_row()
+    row[field] = value
+    path = write_jsonl(tmp_path / "chatml.jsonl", [row, chatml_row()])
+    issues = []
+    records = list(iter_records(path, CHATML_MAPPING, unparseable=issues))
+    assert [record.row_index for record in records] == [1]
+    assert len(issues) == 1
+    assert issues[0].row_index == 0
+    assert issues[0].source == str(path.resolve())
+    assert issues[0].reason

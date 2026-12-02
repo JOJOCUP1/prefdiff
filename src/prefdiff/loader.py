@@ -26,11 +26,11 @@ class ColumnMapping:
     extraction: str = "text"
 
     def __post_init__(self) -> None:
-        if self.extraction not in {"text", "chat_last_turn"}:
-            raise ValueError("extraction must be text or chat_last_turn")
+        if self.extraction not in {"text", "chat_last_turn", "chatml_prompt"}:
+            raise ValueError("extraction must be text, chat_last_turn or chatml_prompt")
         if self.extraction == "chat_last_turn" and self.prompt is not None:
             raise ValueError("chat_last_turn derives its prompt; omit the prompt column")
-        names = (self.prompt, self.chosen, self.rejected) if self.extraction == "text" else (self.chosen, self.rejected)
+        names = (self.chosen, self.rejected) if self.extraction == "chat_last_turn" else (self.prompt, self.chosen, self.rejected)
         if any(not isinstance(name, str) or not name.strip() for name in names):
             raise ValueError("Mapped column names must be nonempty strings")
         if len(set(names)) != len(names):
@@ -57,7 +57,7 @@ def load_mapping(path: str | Path) -> ColumnMapping:
     if not isinstance(values, dict):
         raise ValueError("Column mapping must be a JSON object")
     required = {"chosen", "rejected"}
-    if values.get("extraction", "text") == "text":
+    if values.get("extraction", "text") != "chat_last_turn":
         required.add("prompt")
     if not required <= values.keys() or not values.keys() <= required | {"extraction"}:
         raise ValueError("Column mapping must contain the selected preference columns and optional extraction")
@@ -77,6 +77,36 @@ def _chat_turn(value: object, column: str) -> tuple[str, str]:
     if not user_messages:
         raise ValueError(f"column {column!r}: no user message before final assistant turn")
     return user_messages[-1]["content"], value[-1]["content"]
+
+
+def _chatml_content(value: str) -> str:
+    if "<|im_start|>" in value or "<|im_end|>" in value:
+        raise ValueError("reserved ChatML delimiter inside message content")
+    return value
+
+
+def _chatml_prompt(value: str) -> str:
+    """Read the single-user ChatML template used by mlabonne's Intel copy."""
+    ending = "<|im_end|>\n"
+    if value.startswith("<|im_start|>system\n"):
+        system, separator, value = value[len("<|im_start|>system\n"):].partition(ending)
+        if not separator:
+            raise ValueError("ChatML system message is missing its terminator")
+        _chatml_content(system)
+    prefix = "<|im_start|>user\n"
+    if not value.startswith(prefix):
+        raise ValueError("ChatML prompt must contain a user message after the optional system")
+    prompt, separator, suffix = value[len(prefix):].partition(ending)
+    if not separator or suffix != "<|im_start|>assistant\n":
+        raise ValueError("ChatML prompt must end after one user message and the assistant prefix")
+    return _chatml_content(prompt)
+
+
+def _chatml_answer(value: str) -> str:
+    ending = "<|im_end|>\n"
+    if not value.endswith(ending):
+        raise ValueError("ChatML answer must end with the exact message terminator")
+    return _chatml_content(value[:-len(ending)])
 
 
 def _record(row: object, mapping: ColumnMapping, source: str, index: int) -> Record:
@@ -99,6 +129,8 @@ def _record(row: object, mapping: ColumnMapping, source: str, index: int) -> Rec
         if not isinstance(value, str):
             raise ValueError(f"column {column!r} must be a string")
         values.append(value)
+    if mapping.extraction == "chatml_prompt":
+        values = [_chatml_prompt(values[0]), _chatml_answer(values[1]), _chatml_answer(values[2])]
     return Record(*values, source=source, row_index=index)
 
 
