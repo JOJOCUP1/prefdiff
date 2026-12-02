@@ -214,10 +214,24 @@ def render_html(
     *,
     downstream: DownstreamResult | None = None,
     unparseable: Mapping[str, Sequence[UnparseableRow]] | None = None,
+    reversed_limit: int | None = None,
 ) -> str:
+    if reversed_limit is not None and (not isinstance(reversed_limit, int) or reversed_limit < 0):
+        raise ValueError("Reversed-pair limit must be a nonnegative integer")
     summary = build_summary(comparison, downstream=downstream, unparseable=unparseable)
     issues = _issues(downstream, unparseable)
     issue_count = sum(len(rows) for rows in issues.values())
+    reversed_findings = sorted(
+        (finding for finding in comparison.findings if finding.classification == "reversed"),
+        key=lambda finding: finding.key,
+    )
+    shown_findings = reversed_findings[:reversed_limit]
+    sample_note = (
+        f'<p><strong>Sample report: showing the first {len(shown_findings):,} of '
+        f'{len(reversed_findings):,} reversed pairs in pair-key order.</strong> '
+        'Summary counts and the ambiguity/unparseable sections cover the full comparison.</p>'
+        if reversed_limit is not None else ""
+    )
     parts = [
         '<!doctype html><html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -226,6 +240,7 @@ def render_html(
         f'<style>{STYLE}</style></head><body><main>',
         '<header><h1>Preference comparison</h1>',
         '<p>Exact preference reversals between two dataset revisions.</p>',
+        sample_note,
         '<p class="muted">Matching uses Unicode NFC and whitespace normalization. Source row indexes are zero-based. '
         'Each prompt is shown once, from the old revision. Text is preserved as loaded.</p>',
         '<nav aria-label="Report sections"><a href="#reversed">Reversed pairs</a>'
@@ -251,10 +266,9 @@ def render_html(
             'Old orientation means the mix retains the preference from the old revision.</p></div>',
         ]
     parts += ['</div><section id="reversed"><h2>Reversed pairs</h2>']
-    reversed_findings = [f for f in comparison.findings if f.classification == "reversed"]
     if not reversed_findings:
         parts.append('<p>No reversed pairs.</p>')
-    for number, finding in enumerate(reversed_findings, 1):
+    for number, finding in enumerate(shown_findings, 1):
         parts.append(_reversed_html(finding, number, downstream))
     parts.append('</section><section id="ambiguous"><h2>Ambiguous pairs</h2>')
     ambiguous_findings = [f for f in comparison.findings if f.classification == "ambiguous"]
@@ -303,8 +317,11 @@ def write_reports(
     html_path: str | Path | None = None,
     downstream: DownstreamResult | None = None,
     unparseable: Mapping[str, Sequence[UnparseableRow]] | None = None,
+    reversed_limit: int | None = None,
 ) -> dict:
     """Write selected reports from the same comparison and return its summary."""
+    if reversed_limit is not None and (not isinstance(reversed_limit, int) or reversed_limit < 0):
+        raise ValueError("Reversed-pair limit must be a nonnegative integer")
     paths = [Path(path).resolve() for path in (json_path, csv_path, html_path) if path is not None]
     if len(paths) != len(set(paths)):
         raise ValueError("Report output paths must be distinct")
@@ -315,7 +332,7 @@ def write_reports(
     if csv_path is not None:
         outputs.append((Path(csv_path), render_csv(comparison, downstream=downstream)))
     if html_path is not None:
-        outputs.append((Path(html_path), render_html(comparison, downstream=downstream, unparseable=unparseable)))
+        outputs.append((Path(html_path), render_html(comparison, downstream=downstream, unparseable=unparseable, reversed_limit=reversed_limit)))
     for path, content in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", encoding="utf-8", newline="") as handle:

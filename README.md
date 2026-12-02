@@ -2,7 +2,7 @@
 
 Find examples whose chosen and rejected answers swapped between two preference dataset revisions, even when row order or IDs changed. Check whether a downstream mix contains those pairs, then share a readable report with exact source coordinates. Runs locally with Python 3.11. No model calls, server, or database service.
 
-The real [HTML report](examples/report.html), [CSV findings](examples/report.csv), and [JSON summary](examples/report.json) compare the pinned Intel and Argilla datasets and check the pinned llmat mixture. Download the HTML and open it locally; all text and styling are included in the file.
+The [sample HTML report](examples/report.html) shows the first 50 reversed pairs from the pinned Intel/Argilla comparison, with the full comparison and llmat summary counts. The small [JSON summary](examples/report.json) is also committed. Full HTML, CSV, and row-level audit files belong under the ignored `outputs/` directory. Download the sample HTML and open it locally; all text and styling are included in the file.
 
 ## Install and try it
 
@@ -19,6 +19,8 @@ On macOS/Linux, activate with `source .venv/bin/activate`. For the measured depe
 The small example prints one reversal and one unchanged pair. `prefdiff compare --help` lists all options. `--json` writes the summary and unparseable coordinates; `--csv` writes one row per finding with reasons, informational notes, old/new coordinates, and downstream status/coordinates; `--html` writes the self-contained report. The HTML shows each reversed prompt once and the old/new chosen and rejected answers side by side, with downstream badges and a separate ambiguity/unparseable section. Long texts use plain `<details>` elements without truncating the content. No JavaScript or external resources are used.
 
 The existing `--findings-json findings.json` option still saves all classifications and original source text. Output paths must be distinct and cannot overwrite any input or mapping, including symlink/hardlink aliases and downloaded cache files. Existing unrelated output files are replaced. Malformed rows are reported with coordinates and excluded from matching; file-level failures, such as a missing mapped Parquet column, stop the command.
+
+`--html-limit 50` displays the first 50 reversed pairs in deterministic key order while retaining the full summary and exception sections. It requires `--html` and does not limit CSV, JSON, or detection. Omit it for a full HTML report.
 
 ## Inputs and matching
 
@@ -109,15 +111,15 @@ On all 54,176 rows of the pinned `llmat/dpo-orpo-mix-50k`:
 | `not_present` | 1,759 |
 | `ambiguous` | 0 |
 
-There were zero unparseable mix rows. All 207 exact matches use the cleaned orientation. A duplicate matching key is ambiguous even if every copy has the same orientation. `not_present` means the extracted identity was not found among parsed rows; it does not rule out edited or differently contextualized versions. See [eval/DOWNSTREAM.md](eval/DOWNSTREAM.md) for five examples with coordinates and [eval/downstream_metrics.json](eval/downstream_metrics.json) for every reversed pair's result.
+There were zero unparseable mix rows. All 207 exact matches use the cleaned orientation. A duplicate matching key is ambiguous even if every copy has the same orientation. `not_present` means the extracted identity was not found among parsed rows; it does not rule out edited or differently contextualized versions. See [eval/DOWNSTREAM.md](eval/DOWNSTREAM.md) and the compact [eval/downstream_metrics.json](eval/downstream_metrics.json) for counts and coordinate examples. Full per-key results are written to the ignored output directory.
 
 Reproduce the downstream evaluation:
 
 ```powershell
-python -m eval.downstream --manifest examples/manifest.json --cache-dir .cache/huggingface --output eval
+python -m eval.downstream --manifest examples/manifest.json --cache-dir .cache/huggingface --output outputs/downstream
 ```
 
-Regenerate all three real reports:
+Generate all three full reports without adding them to Git:
 
 ```powershell
 prefdiff compare Intel/orca_dpo_pairs argilla/distilabel-intel-orca-dpo-pairs `
@@ -128,10 +130,10 @@ prefdiff compare Intel/orca_dpo_pairs argilla/distilabel-intel-orca-dpo-pairs `
   --downstream llmat/dpo-orpo-mix-50k --downstream-mapping examples/downstream.mapping.json `
   --downstream-revision d1eec72c709d5b1cde9ca47aae6b39934f8dab01 `
   --downstream-file data/train-00000-of-00001.parquet --cache-dir .cache/huggingface `
-  --json examples/report.json --csv examples/report.csv --html examples/report.html
+  --json outputs/full/report.json --csv outputs/full/report.csv --html outputs/full/report.html
 ```
 
-The line continuations above are PowerShell syntax. Join the lines or use your shell's continuation syntax elsewhere.
+The line continuations above are PowerShell syntax. Join the lines or use your shell's continuation syntax elsewhere. To refresh the committed sample, use the same input options with `--html examples/report.html --html-limit 50` instead of the full-output flags. Earlier full reports remain in Git history; removal from the current checkout uses normal commits, without rewriting history.
 
 ## Limits
 
@@ -152,5 +154,6 @@ src/prefdiff/   loader, identity, compare, downstream, report, CLI
 eval/          answer-key audit, downstream evaluation, timings and coordinates
 baseline/      independent DuckDB SQL and runner
 tests/         small fixtures and parity checks
-examples/      sample rows, column mappings, pinned manifest and real reports
+examples/      sample rows, column mappings, pinned manifest and 50-pair report
+outputs/       ignored full reports and detailed audit outputs
 ```

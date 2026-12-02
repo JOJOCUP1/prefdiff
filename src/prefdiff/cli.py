@@ -57,9 +57,12 @@ def compare_command(
     summary_json: Annotated[Path | None, typer.Option("--json", help="Write the summary and unparseable coordinates as JSON.")] = None,
     csv_path: Annotated[Path | None, typer.Option("--csv", help="Write one CSV row per finding.")] = None,
     html_path: Annotated[Path | None, typer.Option("--html", help="Write a self-contained HTML report.")] = None,
+    html_limit: Annotated[int | None, typer.Option("--html-limit", min=0, help="Show only this many reversed pairs in HTML; keep full summary counts.")] = None,
 ) -> None:
     """Print a JSON summary. Duplicate pair keys and equal answers remain ambiguous."""
     try:
+        if html_limit is not None and html_path is None:
+            raise ValueError("--html-limit requires --html")
         if downstream is not None and downstream_mapping is None:
             raise ValueError("--downstream requires --downstream-mapping")
         if downstream is None and any(value is not None for value in (downstream_mapping, downstream_revision, downstream_file)):
@@ -88,6 +91,7 @@ def compare_command(
             html_path=html_path,
             downstream=downstream_result,
             unparseable={"old": old_issues, "new": new_issues},
+            reversed_limit=html_limit,
         )
         if findings_json is not None:
             findings_json.parent.mkdir(parents=True, exist_ok=True)

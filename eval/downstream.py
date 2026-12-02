@@ -82,7 +82,7 @@ def markdown(result: dict) -> str:
         lines.extend(["", "All coordinates are retained in `downstream_metrics.json`."])
     else:
         lines.append("No downstream rows were unparseable under this extraction rule.")
-    lines.extend(["", "## Reproduce", "", "```powershell", "python -m eval.downstream --manifest examples/manifest.json --cache-dir .cache/huggingface --output eval", "```", "",
+    lines.extend(["", "## Reproduce", "", "```powershell", "python -m eval.downstream --manifest examples/manifest.json --cache-dir .cache/huggingface --output outputs/downstream", "```", "",
                   "The command verifies all three pinned files, runs the comparison without answer-key columns, checks every reversed key in the mix, and writes `DOWNSTREAM.md` and `downstream_metrics.json`. The JSON includes every reversed key's status and downstream coordinates, plus all parse failures.", ""])
     return "\n".join(lines)
 
@@ -91,7 +91,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=Path("examples/manifest.json"))
     parser.add_argument("--cache-dir", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("eval"))
+    parser.add_argument("--output", type=Path, default=Path("outputs/downstream"))
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     issues = {name: [] for name in ("old", "new", "downstream")}

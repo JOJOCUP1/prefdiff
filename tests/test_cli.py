@@ -144,3 +144,26 @@ def test_downstream_options_require_source(inputs):
     assert result.exit_code == 1
     assert "require --downstream" in result.output
 
+
+def test_html_limit_keeps_full_summary(inputs, tmp_path):
+    with inputs["old"].open("a") as handle:
+        handle.write('{"prompt":"second","chosen":"c","rejected":"d"}\n')
+    with inputs["new"].open("a") as handle:
+        handle.write('{"prompt":"second","chosen":"d","rejected":"c"}\n')
+    output = tmp_path / "sample.html"
+    result = CliRunner().invoke(app, arguments(inputs) + ["--html", str(output), "--html-limit", "1"])
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout)["counts"]["reversed"] == 2
+    assert output.read_text(encoding="utf-8").count('<article class="pair"') == 1
+
+
+def test_html_limit_requires_report_path(inputs):
+    result = CliRunner().invoke(app, arguments(inputs) + ["--html-limit", "50"])
+    assert result.exit_code == 1
+    assert "requires --html" in result.output
+
+
+def test_html_limit_cannot_be_negative(inputs, tmp_path):
+    result = CliRunner().invoke(app, arguments(inputs) + ["--html", str(tmp_path / "sample.html"), "--html-limit", "-1"])
+    assert result.exit_code == 2
+

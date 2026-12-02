@@ -153,3 +153,52 @@ def test_report_paths_must_be_distinct(tmp_path, comparison):
     with pytest.raises(ValueError, match="must be distinct"):
         write_reports(comparison, json_path=path, html_path=path)
     assert not path.exists()
+
+
+def test_html_sample_keeps_full_summary_and_exceptions(tmp_path):
+    old = [row(f"prompt {index}", index=index) for index in range(60)]
+    new = [replace(record, chosen=record.rejected, rejected=record.chosen) for record in old]
+    old.append(row("equal answers", "same", "same", index=60))
+    new.append(old[-1])
+    comparison = compare_records(old, new)
+    downstream = check_downstream(comparison, [])
+    issue = UnparseableRow("mix.jsonl", 100, "missing assistant")
+    paths = {name: tmp_path / f"report.{name}" for name in ("json", "csv", "html")}
+    summary = write_reports(
+        comparison, json_path=paths["json"], csv_path=paths["csv"], html_path=paths["html"],
+        downstream=downstream, unparseable={"old": [issue]}, reversed_limit=50,
+    )
+    html = paths["html"].read_text(encoding="utf-8")
+    assert html.count('class="pair"') == 50
+    assert "first 50 of 60 reversed pairs in pair-key order" in html
+    assert "Summary counts and the ambiguity/unparseable sections cover the full comparison" in html
+    assert '<th scope="row">Reversed</th><td class="count">60</td>' in html
+    assert '<th scope="row">Not present in parsed mix</th><td class="count">60</td>' in html
+    assert html.count('class="exception"') == 1
+    assert "missing assistant" in html
+    reversed_keys = [finding.key for finding in comparison.findings if finding.classification == "reversed"]
+    for key in reversed_keys[:50]:
+        assert f'id="pair-{key}"' in html
+    for key in reversed_keys[50:]:
+        assert f'id="pair-{key}"' not in html
+    assert summary["counts"]["reversed"] == 60
+    assert json.loads(paths["json"].read_text()) == summary
+    with paths["csv"].open(encoding="utf-8", newline="") as handle:
+        assert len(list(csv.DictReader(handle))) == 61
+
+
+def test_zero_limit_shows_summary_without_claiming_no_reversals(comparison):
+    html = render_html(comparison, reversed_limit=0)
+    assert 'class="pair"' not in html
+    assert "first 0 of 1 reversed pairs" in html
+    assert "No reversed pairs." not in html
+
+
+@pytest.mark.parametrize("limit", [-1, 1.5])
+def test_invalid_html_limit_does_not_write_outputs(tmp_path, comparison, limit):
+    with pytest.raises(ValueError, match="nonnegative integer"):
+        render_html(comparison, reversed_limit=limit)
+    path = tmp_path / "summary.json"
+    with pytest.raises(ValueError, match="nonnegative integer"):
+        write_reports(comparison, json_path=path, reversed_limit=limit)
+    assert not path.exists()
