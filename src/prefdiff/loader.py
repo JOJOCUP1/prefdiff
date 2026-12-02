@@ -26,8 +26,8 @@ class ColumnMapping:
     extraction: str = "text"
 
     def __post_init__(self) -> None:
-        if self.extraction not in {"text", "chat_last_turn", "chatml_prompt"}:
-            raise ValueError("extraction must be text, chat_last_turn or chatml_prompt")
+        if self.extraction not in {"text", "chat_last_turn", "chatml_prompt", "chatml_messages", "text_end_tokens"}:
+            raise ValueError("extraction must be text, chat_last_turn, chatml_prompt, chatml_messages or text_end_tokens")
         if self.extraction == "chat_last_turn" and self.prompt is not None:
             raise ValueError("chat_last_turn derives its prompt; omit the prompt column")
         names = (self.chosen, self.rejected) if self.extraction == "chat_last_turn" else (self.prompt, self.chosen, self.rejected)
@@ -109,6 +109,34 @@ def _chatml_answer(value: str) -> str:
     return _chatml_content(value[:-len(ending)])
 
 
+def _strip_end_token(value: str, ending: str) -> str:
+    if not value.endswith(ending):
+        raise ValueError(f"text_end_tokens requires the exact {ending!r} suffix")
+    content = value[:-len(ending)]
+    if any(token in content for token in ("<|endoftext|>", "<|im_start|>", "<|im_end|>")):
+        raise ValueError("reserved end token inside text content")
+    return content
+
+
+def _end_token_prompt(value: str) -> str:
+    ending = "<|endoftext|>"
+    if not value.endswith(ending):
+        raise ValueError("text_end_tokens prompt must end with <|endoftext|>")
+    parts = value[:-len(ending)].split(ending)
+    if len(parts) not in {1, 2}:
+        raise ValueError("text_end_tokens prompt allows one question and an optional system prefix")
+    for part in parts:
+        _chatml_content(part)
+    return parts[-1]
+
+
+def _chatml_message(value: str, role: str) -> str:
+    prefix, ending = f"<|im_start|>{role}\n", "<|im_end|>\n"
+    if not value.startswith(prefix) or not value.endswith(ending):
+        raise ValueError(f"chatml_messages requires one complete {role} message")
+    return _chatml_content(value[len(prefix):-len(ending)])
+
+
 def _record(row: object, mapping: ColumnMapping, source: str, index: int) -> Record:
     if not isinstance(row, dict):
         raise ValueError("expected an object")
@@ -131,6 +159,13 @@ def _record(row: object, mapping: ColumnMapping, source: str, index: int) -> Rec
         values.append(value)
     if mapping.extraction == "chatml_prompt":
         values = [_chatml_prompt(values[0]), _chatml_answer(values[1]), _chatml_answer(values[2])]
+    elif mapping.extraction == "chatml_messages":
+        values = [_chatml_prompt(values[0] + "<|im_start|>assistant\n"), _chatml_message(values[1], "assistant"),
+                  _chatml_message(values[2], "assistant")]
+    elif mapping.extraction == "text_end_tokens":
+        values = [_end_token_prompt(values[0]),
+                  _strip_end_token(values[1], "<|im_end|>\n"),
+                  _strip_end_token(values[2], "<|im_end|>\n")]
     return Record(*values, source=source, row_index=index)
 
 
