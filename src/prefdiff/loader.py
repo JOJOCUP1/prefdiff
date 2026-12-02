@@ -20,46 +20,104 @@ class Record:
 
 @dataclass(frozen=True)
 class ColumnMapping:
-    prompt: str
+    prompt: str | None
     chosen: str
     rejected: str
+    extraction: str = "text"
 
     def __post_init__(self) -> None:
-        names = (self.prompt, self.chosen, self.rejected)
+        if self.extraction not in {"text", "chat_last_turn"}:
+            raise ValueError("extraction must be text or chat_last_turn")
+        if self.extraction == "chat_last_turn" and self.prompt is not None:
+            raise ValueError("chat_last_turn derives its prompt; omit the prompt column")
+        names = (self.prompt, self.chosen, self.rejected) if self.extraction == "text" else (self.chosen, self.rejected)
         if any(not isinstance(name, str) or not name.strip() for name in names):
             raise ValueError("Mapped column names must be nonempty strings")
-        if len(set(names)) != 3:
-            raise ValueError("Map prompt, chosen and rejected to distinct columns")
+        if len(set(names)) != len(names):
+            raise ValueError("Map preference fields to distinct columns")
 
     @property
     def columns(self) -> list[str]:
+        if self.extraction == "chat_last_turn":
+            return [self.chosen, self.rejected]
         return [self.prompt, self.chosen, self.rejected]
 
 
+@dataclass(frozen=True)
+class UnparseableRow:
+    source: str
+    row_index: int
+    reason: str
+
+
 def load_mapping(path: str | Path) -> ColumnMapping:
-    """Load a JSON object with exactly prompt, chosen and rejected keys."""
+    """Load flat text columns or an explicit chat last-turn extraction."""
     with Path(path).open(encoding="utf-8-sig") as handle:
         values = json.load(handle)
-    if not isinstance(values, dict) or set(values) != {"prompt", "chosen", "rejected"}:
-        raise ValueError("Column mapping must contain exactly prompt, chosen and rejected")
+    if not isinstance(values, dict):
+        raise ValueError("Column mapping must be a JSON object")
+    required = {"chosen", "rejected"}
+    if values.get("extraction", "text") == "text":
+        required.add("prompt")
+    if not required <= values.keys() or not values.keys() <= required | {"extraction"}:
+        raise ValueError("Column mapping must contain the selected preference columns and optional extraction")
+    values.setdefault("prompt", None)
     return ColumnMapping(**values)
+
+
+def _chat_turn(value: object, column: str) -> tuple[str, str]:
+    if not isinstance(value, list) or not value:
+        raise ValueError(f"column {column!r} must be a nonempty message array")
+    for index, message in enumerate(value):
+        if not isinstance(message, dict) or not isinstance(message.get("role"), str) or not isinstance(message.get("content"), str):
+            raise ValueError(f"column {column!r}, message {index}: role and content must be strings")
+    if value[-1]["role"] != "assistant":
+        raise ValueError(f"column {column!r}: final message must be an assistant turn")
+    user_messages = [message for message in value[:-1] if message["role"] == "user"]
+    if not user_messages:
+        raise ValueError(f"column {column!r}: no user message before final assistant turn")
+    return user_messages[-1]["content"], value[-1]["content"]
 
 
 def _record(row: object, mapping: ColumnMapping, source: str, index: int) -> Record:
     if not isinstance(row, dict):
-        raise ValueError(f"{source}, row {index}: expected an object")
-    values = []
+        raise ValueError("expected an object")
     for column in mapping.columns:
         if column not in row:
-            raise ValueError(f"{source}, row {index}: missing column {column!r}")
+            raise ValueError(f"missing column {column!r}")
+    if mapping.extraction == "chat_last_turn":
+        from .identity import normalize
+
+        chosen_prompt, chosen = _chat_turn(row[mapping.chosen], mapping.chosen)
+        rejected_prompt, rejected = _chat_turn(row[mapping.rejected], mapping.rejected)
+        if normalize(chosen_prompt) != normalize(rejected_prompt):
+            raise ValueError("chosen and rejected final user prompts differ after normalization")
+        return Record(chosen_prompt, chosen, rejected, source, index)
+    values = []
+    for column in mapping.columns:
         value = row[column]
         if not isinstance(value, str):
-            raise ValueError(f"{source}, row {index}: column {column!r} must be a string")
+            raise ValueError(f"column {column!r} must be a string")
         values.append(value)
     return Record(*values, source=source, row_index=index)
 
 
-def _read_file(path: Path, mapping: ColumnMapping, source: str) -> Iterator[Record]:
+def _invalid(source: str, index: int, reason: str, unparseable: list[UnparseableRow] | None) -> None:
+    if unparseable is None:
+        raise ValueError(f"{source}, row {index}: {reason}")
+    unparseable.append(UnparseableRow(source, index, reason))
+
+
+def _parse_row(row: object, mapping: ColumnMapping, source: str, index: int, unparseable: list[UnparseableRow] | None) -> Iterator[Record]:
+    try:
+        record = _record(row, mapping, source, index)
+    except ValueError as error:
+        _invalid(source, index, str(error), unparseable)
+    else:
+        yield record
+
+
+def _read_file(path: Path, mapping: ColumnMapping, source: str, unparseable: list[UnparseableRow] | None) -> Iterator[Record]:
     if path.suffix.lower() == ".jsonl":
         with path.open(encoding="utf-8-sig") as handle:
             for index, line in enumerate(handle):
@@ -68,8 +126,9 @@ def _read_file(path: Path, mapping: ColumnMapping, source: str) -> Iterator[Reco
                 try:
                     row = json.loads(line)
                 except json.JSONDecodeError as error:
-                    raise ValueError(f"{source}, row {index}: invalid JSON: {error.msg}") from error
-                yield _record(row, mapping, source, index)
+                    _invalid(source, index, f"invalid JSON: {error.msg}", unparseable)
+                    continue
+                yield from _parse_row(row, mapping, source, index, unparseable)
     elif path.suffix.lower() == ".parquet":
         import pyarrow.parquet as pq
 
@@ -80,7 +139,7 @@ def _read_file(path: Path, mapping: ColumnMapping, source: str) -> Iterator[Reco
             index = 0
             for batch in parquet.iter_batches(columns=mapping.columns, batch_size=4096):
                 for row in batch.to_pylist():
-                    yield _record(row, mapping, source, index)
+                    yield from _parse_row(row, mapping, source, index, unparseable)
                     index += 1
     else:
         raise ValueError(f"Unsupported file format for {source}; use .jsonl or .parquet")
@@ -126,18 +185,23 @@ def iter_records(
     revision: str | None = None,
     files: list[str] | None = None,
     cache_dir: str | Path | None = None,
+    unparseable: list[UnparseableRow] | None = None,
+    input_paths: list[Path] | None = None,
 ) -> Iterator[Record]:
     """Read a local file or a Hub dataset pinned to a full commit hash.
 
     Hub datasets with more than one data file require an explicit file list.
     Row indexes are zero-based, per file; JSONL indexes count physical lines.
-    Only the three mapped columns are consumed. Parquet reads project them.
+    Only mapped columns are consumed. Parquet reads project them. A supplied
+    unparseable collector records bad rows instead of raising for each one.
     """
     path = Path(source)
     if path.is_file():
         if files is not None:
             raise ValueError("files is only supported for Hugging Face datasets")
-        yield from _read_file(path, mapping, str(path.resolve()))
+        if input_paths is not None:
+            input_paths.append(path.resolve())
+        yield from _read_file(path, mapping, str(path.resolve()), unparseable)
         return
     if isinstance(source, Path) or path.suffix.lower() in {".jsonl", ".parquet"} or path.is_absolute():
         raise FileNotFoundError(f"Dataset file not found: {source}")
@@ -159,4 +223,6 @@ def iter_records(
             cache_dir=cache_dir,
         )
         coordinate = f"hf://datasets/{repo}@{revision}/{file}"
-        yield from _read_file(Path(downloaded), mapping, coordinate)
+        if input_paths is not None:
+            input_paths.append(Path(downloaded).resolve())
+        yield from _read_file(Path(downloaded), mapping, coordinate, unparseable)

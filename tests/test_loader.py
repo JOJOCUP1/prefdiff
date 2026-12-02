@@ -6,7 +6,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from prefdiff.loader import ColumnMapping, Record, iter_records, load_mapping
+from prefdiff.loader import ColumnMapping, Record, UnparseableRow, iter_records, load_mapping
 
 
 MAPPING = ColumnMapping("question", "winner", "loser")
@@ -164,3 +164,117 @@ def test_hub_rejects_invalid_explicit_files(files):
 def test_missing_local_file(tmp_path):
     with pytest.raises(FileNotFoundError):
         list(iter_records(tmp_path / "missing.jsonl", MAPPING))
+
+
+CHAT_MAPPING = ColumnMapping(None, "chosen", "rejected", "chat_last_turn")
+
+
+def messages(prompt="Latest question", answer="Answer"):
+    return [{"role": "system", "content": "System"},
+            {"role": "user", "content": "Earlier question"},
+            {"role": "assistant", "content": "Earlier answer"},
+            {"role": "user", "content": prompt},
+            {"role": "assistant", "content": answer}]
+
+
+def chat_row():
+    return {"prompt": "Ignored scalar prompt", "chosen": messages(answer="Good"), "rejected": messages(answer="Bad")}
+
+
+def test_chat_mapping_derives_prompt_without_selecting_scalar_column(tmp_path):
+    path = tmp_path / "mapping.json"
+    path.write_text('{"chosen":"chosen","rejected":"rejected","extraction":"chat_last_turn"}')
+    assert load_mapping(path) == CHAT_MAPPING
+    assert CHAT_MAPPING.columns == ["chosen", "rejected"]
+
+
+@pytest.mark.parametrize("mapping", [
+    {"prompt": "prompt", "chosen": "chosen", "rejected": "rejected", "extraction": "chat_last_turn"},
+    {"chosen": "chosen", "rejected": "rejected", "extraction": "guess"},
+    {"chosen": "chosen", "rejected": "chosen", "extraction": "chat_last_turn"},
+])
+def test_bad_extraction_mapping_rejected(tmp_path, mapping):
+    path = tmp_path / "mapping.json"
+    path.write_text(json.dumps(mapping))
+    with pytest.raises(ValueError):
+        load_mapping(path)
+
+
+def test_chat_extracts_last_user_and_final_assistant(tmp_path):
+    path = write_jsonl(tmp_path / "chat.jsonl", [chat_row()])
+    record, = iter_records(path, CHAT_MAPPING)
+    assert record == Record("Latest question", "Good", "Bad", str(path.resolve()), 0)
+
+
+def test_chat_prompts_must_agree_after_normalization(tmp_path):
+    row = {"chosen": messages("Cafe\u0301\nquestion", "Good"), "rejected": messages("Caf\u00e9 question", "Bad")}
+    path = write_jsonl(tmp_path / "chat.jsonl", [row])
+    record, = iter_records(path, CHAT_MAPPING)
+    assert record.prompt == "Cafe\u0301\nquestion"
+
+
+@pytest.mark.parametrize("bad", [
+    None, [], "answer", [{"role": "assistant", "content": "No user"}],
+    [{"role": "user", "content": "No assistant"}],
+    [{"role": "user", "content": "q"}, {"role": "assistant", "content": None}],
+    [{"role": "user", "content": "q"}, {"role": 2, "content": "a"}],
+    ["not a message"],
+])
+def test_invalid_chat_rows_are_reported_with_coordinates(tmp_path, bad):
+    invalid = chat_row()
+    invalid["chosen"] = bad
+    path = write_jsonl(tmp_path / "chat.jsonl", [invalid, chat_row()])
+    issues = []
+    records = list(iter_records(path, CHAT_MAPPING, unparseable=issues))
+    assert [record.row_index for record in records] == [1]
+    assert len(issues) == 1
+    assert issues[0].source == str(path.resolve())
+    assert issues[0].row_index == 0
+    assert issues[0].reason
+
+
+def test_chat_mismatched_prompts_are_not_guessed(tmp_path):
+    row = chat_row()
+    row["rejected"] = messages("Different question", "Bad")
+    path = write_jsonl(tmp_path / "chat.jsonl", [row])
+    issues = []
+    assert list(iter_records(path, CHAT_MAPPING, unparseable=issues)) == []
+    assert "prompts differ" in issues[0].reason
+
+
+def test_unparseable_json_lines_and_flat_rows_keep_offsets(tmp_path):
+    path = tmp_path / "rows.jsonl"
+    path.write_text("\n{bad\n" + json.dumps(dict(ROW, winner=None)) + "\n" + json.dumps(ROW))
+    issues = []
+    records = list(iter_records(path, MAPPING, unparseable=issues))
+    assert [row.row_index for row in records] == [3]
+    assert [issue.row_index for issue in issues] == [1, 2]
+
+
+def test_chat_parquet_projection_and_unparseable_offsets(tmp_path, monkeypatch):
+    path = tmp_path / "chat.parquet"
+    invalid = chat_row()
+    invalid["chosen"] = None
+    pq.write_table(pa.Table.from_pylist([invalid, chat_row()]), path)
+    calls = []
+    original = pq.ParquetFile.iter_batches
+
+    def tracked(self, *args, **kwargs):
+        calls.append(kwargs["columns"])
+        return original(self, *args, **kwargs)
+
+    monkeypatch.setattr(pq.ParquetFile, "iter_batches", tracked)
+    issues = []
+    record, = iter_records(path, CHAT_MAPPING, unparseable=issues)
+    assert calls == [["chosen", "rejected"]]
+    assert record.row_index == 1
+    assert issues[0].row_index == 0
+
+
+def test_input_paths_collect_actual_local_and_hub_cache_files(tmp_path, monkeypatch):
+    path = write_jsonl(tmp_path / "train.jsonl", [ROW])
+    monkeypatch.setattr(huggingface_hub, "hf_hub_download", lambda **kwargs: str(path))
+    inputs = []
+    list(iter_records(path, MAPPING, input_paths=inputs))
+    list(iter_records("owner/dataset", MAPPING, revision=REVISION, files=["train.jsonl"], input_paths=inputs))
+    assert inputs == [path.resolve(), path.resolve()]
