@@ -1,23 +1,34 @@
 # prefdiff
 
-**22 of 43 audited datasets still carry at least one superseded version of a known fix.**
+**Five preference datasets retain at least 100 old-version rows from published preference changes. Three evaluation copies separately retain answers with published corrections.**
 
-A bounded snapshot of 127 search candidates, not a Hub-wide prevalence estimate. Reference sources are excluded from the headline; one positive dataset has only source-specific removal overlaps. Test fixtures and evaluation copies may intentionally retain an older version. These are exact source-relative matches, not independent quality judgments. Duplicate matches abstain and unsupported rows are reported. The short table excludes Sharath because most of its rows cannot be parsed. [Full table, zeros, exclusions and pins](eval/HUB_AUDIT.md).
+These are exact matches at pinned revisions in a bounded audit. They describe stored rows, not independent answer-quality judgments, actual model training or Hub-wide prevalence.
 
-| Dataset | Old-version rows | Fixed-version rows | Old change types |
-| --- | ---: | ---: | --- |
-| [jan-hq/bagel_dpo_binarized](https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/tree/ff445c9e75e127d5867a54258cadfcfbd87a9da2) | 3,679 | 3 | chosen_changed: 1,534, edited: 9, reversed: 2,136 |
-| [GenRM/orca_dpo_pairs-Intel](https://huggingface.co/datasets/GenRM/orca_dpo_pairs-Intel/tree/9d93ece2a32381ab77221df98c24f3d474a03b75) | 1,966 | 0 | reversed: 1,966 |
-| [HuggingFaceH4/orca_dpo_pairs](https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/tree/31c9da6c8e51cf13a141ca1baa5f9f34470f0057) | 1,966 | 0 | reversed: 1,966 |
-| [Zangs3011/intel_orca_dpo_pairs_ChatML_format](https://huggingface.co/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format/tree/74d9b8be1f8bd6211518a8c96b033e27d35577d5) | 1,966 | 0 | reversed: 1,966 |
-| [mlabonne/chatml_dpo_pairs](https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/tree/83b4615b4141d3f1b3e68de21f62994d9cfd7e12) | 1,966 | 0 | reversed: 1,966 |
-| [bunkalab/topic_based_chatml_dpo_pairs](https://huggingface.co/datasets/bunkalab/topic_based_chatml_dpo_pairs/tree/32ba79ccef5ffbd4eac5c7302077a62f5e030638) | 139 | 0 | reversed: 139 |
-| [meta-math/GSM8K_zh](https://huggingface.co/datasets/meta-math/GSM8K_zh/tree/4a5009abc37cbb2d3fd1a745f80e5ea1405ba9aa) | 120 | 0 | corrected: 10, removed: 110 |
-| [swulling/gsm8k_chinese](https://huggingface.co/datasets/swulling/gsm8k_chinese/tree/961c39528fe28d424672b44e768d72d5bf089ca2) | 120 | 0 | corrected: 10, removed: 110 |
-| [HuggingFaceH4/testing_alpaca_small](https://huggingface.co/datasets/HuggingFaceH4/testing_alpaca_small/tree/71a80d4ba17d70406a891b03e89f609ef0024b38) | 105 | 0 | edited: 105 |
-| [argilla/ultrafeedback-binarized-preferences-cleaned-kto](https://huggingface.co/datasets/argilla/ultrafeedback-binarized-preferences-cleaned-kto/tree/809993879c4c389f965bb9e2b37968c3aceffe4f) | 105 | 1,423 | chosen_changed: 70, edited: 35 |
+## Tier 1: substantial preference changes
 
-The GSM8K_zh and gsm8k_chinese matches use retained English question/answer fields, not their Chinese translations. KTO counts describe positive completions, not full pair reversals.
+Count only distinct, unambiguous old-version rows from **reversals, chosen-answer changes or answer corrections**. The threshold is 100 rows per dataset. Exclude controls, test fixtures, KTO, all Alpaca `edited` matches and all removals. Keep the existing headline exclusion for incomplete parsing.
+
+| Dataset | Qualifying old-version rows | Change types |
+| --- | ---: | --- |
+| [jan-hq/bagel_dpo_binarized](https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/tree/ff445c9e75e127d5867a54258cadfcfbd87a9da2) | 3,670 | chosen_changed: 1,534, reversed: 2,136 |
+| [HuggingFaceH4/orca_dpo_pairs](https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/tree/31c9da6c8e51cf13a141ca1baa5f9f34470f0057) | 1,966 | reversed: 1,966 |
+| [Zangs3011/intel_orca_dpo_pairs_ChatML_format](https://huggingface.co/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format/tree/74d9b8be1f8bd6211518a8c96b033e27d35577d5) | 1,966 | reversed: 1,966 |
+| [mlabonne/chatml_dpo_pairs](https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/tree/83b4615b4141d3f1b3e68de21f62994d9cfd7e12) | 1,966 | reversed: 1,966 |
+| [bunkalab/topic_based_chatml_dpo_pairs](https://huggingface.co/datasets/bunkalab/topic_based_chatml_dpo_pairs/tree/32ba79ccef5ffbd4eac5c7302077a62f5e030638) | 139 | reversed: 139 |
+
+Bagel's nine Alpaca edits are excluded, reducing its count from 3,679 to **3,670**. GenRM is excluded as the documented byte-identical Intel copy control; Sharath is excluded because 11,859 rows cannot be parsed. Bunkalab's 34 duplicate keys still abstain. Counts include all audited splits, including test rows; overlapping copies are not independent sets of corrections.
+
+## Tier 2: evaluation copies with published answer corrections
+
+| Dataset | Old answers with a published correction | Scope |
+| --- | ---: | --- |
+| [CohereLabs/Global-MMLU](https://huggingface.co/datasets/CohereLabs/Global-MMLU/tree/0e619dbeb34206cd48705a1a0ea7fb21cae09993) | 85 | 85 MMLU-Redux label corrections in `en/test` |
+| [meta-math/GSM8K_zh](https://huggingface.co/datasets/meta-math/GSM8K_zh/tree/4a5009abc37cbb2d3fd1a745f80e5ea1405ba9aa) | 10 | 10 GSM8K-Platinum corrections in retained English fields |
+| [swulling/gsm8k_chinese](https://huggingface.co/datasets/swulling/gsm8k_chinese/tree/961c39528fe28d424672b44e768d72d5bf089ca2) | 10 | 10 GSM8K-Platinum corrections in retained English fields |
+
+A translation may keep the original English fields on purpose. These matches do not establish an error in translated text or a need to remove evaluation questions. The 110 Platinum removals present in each GSM8K copy are excluded from this tier.
+
+[Tier rules, every positive dataset and the loose-count breakdown](eval/HUB_TIERS.md). [Full audit, zeros, exclusions, source pins and checksums](eval/HUB_AUDIT.md).
 
 Find preference labels that flipped between dataset revisions and check which downstream datasets retain them.
 
@@ -37,7 +48,7 @@ prefdiff compare examples/old.jsonl examples/new.jsonl \
 
 The package publication status is tracked in [RELEASE.md](RELEASE.md); until publication, install from this checkout with `pip install .`.
 
-| Headline result | Measured value |
+| Reference comparison | Measured value |
 | --- | ---: |
 | Intel to Argilla recorded flips recovered | 1,966 / 1,966 |
 | Precision / recall against recorded changes | 100% / 100% |
@@ -47,7 +58,7 @@ The package publication status is tracked in [RELEASE.md](RELEASE.md); until pub
 | H4 UltraFeedback exact reversals between published revisions | 247 |
 | SQL classification agreement | 100%; SQL was faster |
 
-Each positive downstream still carries the original labels although a re-rated version exists. These are agreements with dataset revisions, not independent judgments of answer quality. Runs locally with Python 3.11+. No model calls, server, or database service.
+Each positive Orca downstream still carries the original labels although a re-rated version exists. These are agreements with dataset revisions, not independent judgments of answer quality. Runs locally with Python 3.11+. No model calls, server, or database service.
 
 The [sample HTML report](https://github.com/JOJOCUP1/prefdiff/blob/main/examples/report.html) shows the first 50 reversed pairs from the pinned Intel/Argilla comparison, with the full comparison and llmat summary counts. The small [JSON summary](examples/report.json) is also committed. Full HTML, CSV, and row-level audit files belong under the ignored `outputs/` directory. Download the sample HTML and open it locally; all text and styling are included in the file.
 
@@ -356,6 +367,28 @@ docs/          action usage and longer write-up
 launch/        unposted launch drafts
 outputs/       ignored full reports and detailed audit outputs
 ```
+
+## Loose inventory count
+
+**22 of 43 audited datasets have at least one old-version match when every registered change type is included.** This historical inventory count is deliberately broader than the two tiers above. Of 127 candidates, 50 were audited (including seven reference controls), 20 were unreadable and 57 were excluded. The denominator of 43 excludes the seven reference controls but includes GenRM; Tier 1 also excludes that documented copy control.
+
+The 22 positives partition as follows; these groups do not overlap:
+
+| Group | Datasets | What contributes |
+| --- | ---: | --- |
+| Tier 1 | 5 | At least 100 qualifying rows with complete parsing |
+| Tier 2 | 3 | Published answer corrections in evaluation copies; GSM8K also retains source removals |
+| Copy control | 1 | GenRM's 1,966 reversals in a byte-identical Intel file |
+| Incomplete parsing | 1 | Sharath's 138 parsed reversals; 11,859 unparseable rows |
+| Test fixture | 1 | `HuggingFaceH4/testing_alpaca_small`: 105 Alpaca edits |
+| KTO | 1 | 70 chosen-answer changes and 35 Alpaca edits in positive completions |
+| Below the 100-row threshold | 4 | 4, 28, 29 and 33 qualifying rows |
+| Alpaca edits only | 5 | 25 matches total, including TRL's 15; output changes are not established corrections |
+| Removal overlap only | 1 | One TruthfulQA question in `vicgalle/alpaca-gpt4` |
+
+Six of the positives have only **1–4 old-version rows**: llmat and Mlabonne's ORPO/DPO mix (one each), the two YYYYYYibo UltraFeedback copies (four each), MMLU-Pro (four), and vicgalle (one). These small overlaps, formatting/wording edits, removals and the fixture are reasons to keep the loose count out of the headline. [Exact dataset names and disjoint accounting](eval/HUB_TIERS.md#loose-inventory-count).
+
+**TRL has 15 cross-registry Alpaca `edited` overlaps:** six punctuation/quotation changes, one added preface, and eight wording/content rewrites. TRL has **zero old UltraFeedback matches**, all **1,981 fixed non-removal matches**, and the same **63,135 normalized preference identities** as the pinned newer H4 revision. Those 15 output overlaps do not establish retained superseded UltraFeedback labels. The scanner and registry are unchanged; all 15 remain visible in the loose inventory. [Review of every match, with coordinates](eval/TRL_EDITS.md).
 
 ## Known changes, doctor and proposals
 

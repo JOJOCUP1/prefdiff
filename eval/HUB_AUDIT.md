@@ -1,6 +1,6 @@
 # Hub audit
 
-22 of 43 audited datasets still carry at least one superseded version of a known fix
+Use the [strict tiered summary](HUB_TIERS.md) for the headline. This page preserves the broader inventory, including weak overlaps, controls and exclusions.
 
 Snapshot: 2026-12-02. Exact hash matches, relative to the cited revisions; not an answer-quality judgment.
 
@@ -9,6 +9,12 @@ Candidates come from logged Hub name searches ranked by downloads and likes, plu
 Old/fixed are distinct row coordinates with unambiguous exact version matches. Change-type totals can overlap on the same row. Duplicates are retained in diagnostics but excluded from these totals. A zero means no registered exact old version found in parseable rows, not proof of quality, provenance or absence from unparseable rows. The unparseable/excluded count includes negatively labeled KTO completions: they do not represent positive answers. Per-fix counts, coordinates, pins and file SHA-256 values are saved in the audit manifest and ignored full-result folder.
 
 Of the positive datasets, 21 have a non-removal old-version match and 1 have only source-specific removal overlaps. Removal overlap does not establish that the target dataset should delete that question. A cleaned source can match a different source's removal registry. Test fixtures and evaluation copies may intentionally retain an older version; the counts do not establish a need to change them. The meta-math/GSM8K_zh and swulling/gsm8k_chinese matches are in retained English question/answer fields, not their separate Chinese translations. KTO matches refer to positive completions and do not establish full pair reversals.
+
+## Loose inventory count
+
+22 of 43 audited datasets still carry at least one superseded version of a known fix
+
+This counts any registered change type. It is not the stricter headline; [the partition of all 22 positives](HUB_TIERS.md#loose-inventory-count) explains edits, tiny overlaps, removals, fixtures and controls.
 
 | Dataset | Status | Rows | Old | Fixed | Unparseable | Ambiguous fixes | Old change types |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |

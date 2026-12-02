@@ -53,7 +53,7 @@ def render(rows, *, complete=False):
     positive = sum(r["summary"]["superseded_rows"] > 0 for r in audited)
     removal_only = sum(r.get("removal_only", False) for r in audited)
     headline = f"{positive} of {len(audited)} audited datasets still carry at least one superseded version of a known fix"
-    lines = ["# Hub audit", "", headline, "", "Snapshot: 2026-12-02. Exact hash matches, relative to the cited revisions; not an answer-quality judgment.", "",
+    lines = ["# Hub audit", "", "Use the [strict tiered summary](HUB_TIERS.md) for the headline. This page preserves the broader inventory, including weak overlaps, controls and exclusions.", "", "Snapshot: 2026-12-02. Exact hash matches, relative to the cited revisions; not an answer-quality judgment.", "",
         "Candidates come from logged Hub name searches ranked by downloads and likes, plus a global download query and previously audited copies. "
         "This is a bounded convenience sample, not a random sample or an estimate of Hub prevalence. "
         "Up to 150 unique repositories are considered. Every selected physical file is read completely; no row sampling. "
@@ -70,6 +70,7 @@ def render(rows, *, complete=False):
         "Test fixtures and evaluation copies may intentionally retain an older version; the counts do not establish a need to change them. "
         "The meta-math/GSM8K_zh and swulling/gsm8k_chinese matches are in retained English question/answer fields, not their separate Chinese translations. "
         "KTO matches refer to positive completions and do not establish full pair reversals.", "",
+        "## Loose inventory count", "", headline, "", "This counts any registered change type. It is not the stricter headline; [the partition of all 22 positives](HUB_TIERS.md#loose-inventory-count) explains edits, tiny overlaps, removals, fixtures and controls.", "",
         "| Dataset | Status | Rows | Old | Fixed | Unparseable | Ambiguous fixes | Old change types |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |"]
     for r in sorted(rows, key=lambda x: (-x.get("summary", {}).get("superseded_rows", 0), x["repo_id"])):
         s = r.get("summary", {})

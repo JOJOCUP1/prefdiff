@@ -1,0 +1,738 @@
+{
+  "audit": "eval/hub_audit.json",
+  "qualifying_change_types": [
+    "chosen_changed",
+    "corrected",
+    "reversed"
+  ],
+  "minimum_rows": 100,
+  "tier_1_policy": "Exclude reference and byte-identical copy controls, fixtures, KTO, edited/removal matches, and incomplete parsing. Count distinct unambiguous old row coordinates across all audited splits.",
+  "tier_2_policy": "Named evaluation copies: count only corrected answers. English fields may be retained deliberately alongside translations.",
+  "loose_count": {
+    "positive": 22,
+    "audited": 43,
+    "groups": {
+      "edited_only": 5,
+      "tier_1": 5,
+      "copy_control": 1,
+      "partial_coverage": 1,
+      "below_threshold": 4,
+      "tier_2": 3,
+      "fixture": 1,
+      "removal_only": 1,
+      "kto": 1
+    },
+    "one_to_four_row_datasets": [
+      "llmat/dpo-orpo-mix-50k",
+      "TIGER-Lab/MMLU-Pro",
+      "vicgalle/alpaca-gpt4",
+      "YYYYYYibo/ultrafeedback_binarized_imp_sam_minpi_2_part_2",
+      "YYYYYYibo/ultrafeedback_binarized_imp_sam_1_minpi_1_part_2",
+      "mlabonne/orpo-dpo-mix-40k"
+    ]
+  },
+  "datasets": [
+    {
+      "repo_id": "jan-hq/bagel_dpo_binarized",
+      "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
+      "reference_control": false,
+      "group": "tier_1",
+      "qualifying_old_rows": 3670,
+      "corrected_old_rows": 0,
+      "all_old_rows": 3679,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "reversed": 2136,
+        "chosen_changed": 1534,
+        "edited": 9
+      },
+      "qualifying_by_file": {
+        "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/test-00000-of-00001.parquet": 188,
+        "hf://datasets/jan-hq/bagel_dpo_binarized@ff445c9e75e127d5867a54258cadfcfbd87a9da2/data/train-00000-of-00001.parquet": 3482
+      }
+    },
+    {
+      "repo_id": "GenRM/orca_dpo_pairs-Intel",
+      "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
+      "reference_control": false,
+      "group": "copy_control",
+      "qualifying_old_rows": 1966,
+      "corrected_old_rows": 0,
+      "all_old_rows": 1966,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "reversed": 1966
+      },
+      "qualifying_by_file": {
+        "hf://datasets/GenRM/orca_dpo_pairs-Intel@9d93ece2a32381ab77221df98c24f3d474a03b75/orca_rlhf.jsonl": 1966
+      }
+    },
+    {
+      "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+      "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
+      "reference_control": false,
+      "group": "tier_1",
+      "qualifying_old_rows": 1966,
+      "corrected_old_rows": 0,
+      "all_old_rows": 1966,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "reversed": 1966
+      },
+      "qualifying_by_file": {
+        "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/test_prefs-00000-of-00001.parquet": 76,
+        "hf://datasets/HuggingFaceH4/orca_dpo_pairs@31c9da6c8e51cf13a141ca1baa5f9f34470f0057/data/train_prefs-00000-of-00001.parquet": 1890
+      }
+    },
+    {
+      "repo_id": "Intel/orca_dpo_pairs",
+      "revision": "624952e3f420ae18d88b31977ee2ea436c833abb",
+      "reference_control": true,
+      "group": "reference_control",
+      "qualifying_old_rows": 1966,
+      "corrected_old_rows": 0,
+      "all_old_rows": 1966,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "reversed": 1966
+      },
+      "qualifying_by_file": {
+        "hf://datasets/Intel/orca_dpo_pairs@624952e3f420ae18d88b31977ee2ea436c833abb/orca_rlhf.jsonl": 1966
+      }
+    },
+    {
+      "repo_id": "Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "revision": "74d9b8be1f8bd6211518a8c96b033e27d35577d5",
+      "reference_control": false,
+      "group": "tier_1",
+      "qualifying_old_rows": 1966,
+      "corrected_old_rows": 0,
+      "all_old_rows": 1966,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "reversed": 1966
+      },
+      "qualifying_by_file": {
+        "hf://datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format@74d9b8be1f8bd6211518a8c96b033e27d35577d5/data/train-00000-of-00001.parquet": 1966
+      }
+    },
+    {
+      "repo_id": "mlabonne/chatml_dpo_pairs",
+      "revision": "83b4615b4141d3f1b3e68de21f62994d9cfd7e12",
+      "reference_control": false,
+      "group": "tier_1",
+      "qualifying_old_rows": 1966,
+      "corrected_old_rows": 0,
+      "all_old_rows": 1966,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "reversed": 1966
+      },
+      "qualifying_by_file": {
+        "hf://datasets/mlabonne/chatml_dpo_pairs@83b4615b4141d3f1b3e68de21f62994d9cfd7e12/data/train-00000-of-00001.parquet": 1966
+      }
+    },
+    {
+      "repo_id": "bunkalab/topic_based_chatml_dpo_pairs",
+      "revision": "32ba79ccef5ffbd4eac5c7302077a62f5e030638",
+      "reference_control": false,
+      "group": "tier_1",
+      "qualifying_old_rows": 139,
+      "corrected_old_rows": 0,
+      "all_old_rows": 139,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "reversed": 139
+      },
+      "qualifying_by_file": {
+        "hf://datasets/bunkalab/topic_based_chatml_dpo_pairs@32ba79ccef5ffbd4eac5c7302077a62f5e030638/final_dpo_data.csv.zip": 139
+      }
+    },
+    {
+      "repo_id": "Sharathhebbar24/orca_dpo_pairs",
+      "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",
+      "reference_control": false,
+      "group": "partial_coverage",
+      "qualifying_old_rows": 138,
+      "corrected_old_rows": 0,
+      "all_old_rows": 138,
+      "unparseable_rows": 11859,
+      "old_by_change_type": {
+        "reversed": 138
+      },
+      "qualifying_by_file": {
+        "hf://datasets/Sharathhebbar24/orca_dpo_pairs@25647d49d7111b2b57393cf56ce18ceabf613f1c/data/train-00000-of-00001.parquet": 138
+      }
+    },
+    {
+      "repo_id": "CohereLabs/Global-MMLU",
+      "revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+      "reference_control": false,
+      "group": "tier_2",
+      "qualifying_old_rows": 85,
+      "corrected_old_rows": 85,
+      "all_old_rows": 85,
+      "unparseable_rows": 3631,
+      "old_by_change_type": {
+        "corrected": 85
+      },
+      "qualifying_by_file": {
+        "hf://datasets/CohereLabs/Global-MMLU@0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet": 85
+      }
+    },
+    {
+      "repo_id": "argilla/ultrafeedback-binarized-preferences-cleaned-kto",
+      "revision": "809993879c4c389f965bb9e2b37968c3aceffe4f",
+      "reference_control": false,
+      "group": "kto",
+      "qualifying_old_rows": 70,
+      "corrected_old_rows": 0,
+      "all_old_rows": 105,
+      "unparseable_rows": 37058,
+      "old_by_change_type": {
+        "chosen_changed": 70,
+        "edited": 35
+      },
+      "qualifying_by_file": {
+        "hf://datasets/argilla/ultrafeedback-binarized-preferences-cleaned-kto@809993879c4c389f965bb9e2b37968c3aceffe4f/data/train-00000-of-00002.parquet": 62,
+        "hf://datasets/argilla/ultrafeedback-binarized-preferences-cleaned-kto@809993879c4c389f965bb9e2b37968c3aceffe4f/data/train-00001-of-00002.parquet": 8
+      }
+    },
+    {
+      "repo_id": "ai2-adapt-dev/ultrafeedback-small",
+      "revision": "c8adcf5326af483648a4bb65e404c752aa02fbda",
+      "reference_control": false,
+      "group": "below_threshold",
+      "qualifying_old_rows": 33,
+      "corrected_old_rows": 0,
+      "all_old_rows": 33,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "chosen_changed": 28,
+        "reversed": 5
+      },
+      "qualifying_by_file": {
+        "hf://datasets/ai2-adapt-dev/ultrafeedback-small@c8adcf5326af483648a4bb65e404c752aa02fbda/data/train-00000-of-00001.parquet": 33
+      }
+    },
+    {
+      "repo_id": "argilla/ultrafeedback-binarized-preferences-cleaned",
+      "revision": "770076f077c4c5e298498fa32f804857f46d5134",
+      "reference_control": false,
+      "group": "below_threshold",
+      "qualifying_old_rows": 29,
+      "corrected_old_rows": 0,
+      "all_old_rows": 43,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "chosen_changed": 27,
+        "reversed": 2,
+        "edited": 14
+      },
+      "qualifying_by_file": {
+        "hf://datasets/argilla/ultrafeedback-binarized-preferences-cleaned@770076f077c4c5e298498fa32f804857f46d5134/data/train-00000-of-00001.parquet": 29
+      }
+    },
+    {
+      "repo_id": "RLHFlow/UltraFeedback-preference-standard",
+      "revision": "caad75bface3d66c59a14e1d40147a8608a383b0",
+      "reference_control": false,
+      "group": "below_threshold",
+      "qualifying_old_rows": 28,
+      "corrected_old_rows": 0,
+      "all_old_rows": 43,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "chosen_changed": 18,
+        "reversed": 10,
+        "edited": 15
+      },
+      "qualifying_by_file": {
+        "hf://datasets/RLHFlow/UltraFeedback-preference-standard@caad75bface3d66c59a14e1d40147a8608a383b0/data/train-00000-of-00003-e82ff6ed69653c1c.parquet": 5,
+        "hf://datasets/RLHFlow/UltraFeedback-preference-standard@caad75bface3d66c59a14e1d40147a8608a383b0/data/train-00001-of-00003-0196dad938ced3c9.parquet": 23
+      }
+    },
+    {
+      "repo_id": "meta-math/GSM8K_zh",
+      "revision": "4a5009abc37cbb2d3fd1a745f80e5ea1405ba9aa",
+      "reference_control": false,
+      "group": "tier_2",
+      "qualifying_old_rows": 10,
+      "corrected_old_rows": 10,
+      "all_old_rows": 120,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "removed": 110,
+        "corrected": 10
+      },
+      "qualifying_by_file": {
+        "hf://datasets/meta-math/GSM8K_zh@4a5009abc37cbb2d3fd1a745f80e5ea1405ba9aa/GSM8K_zh.json": 10
+      }
+    },
+    {
+      "repo_id": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "reference_control": true,
+      "group": "reference_control",
+      "qualifying_old_rows": 10,
+      "corrected_old_rows": 10,
+      "all_old_rows": 120,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "removed": 110,
+        "corrected": 10
+      },
+      "qualifying_by_file": {
+        "hf://datasets/openai/gsm8k@740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet": 10
+      }
+    },
+    {
+      "repo_id": "swulling/gsm8k_chinese",
+      "revision": "961c39528fe28d424672b44e768d72d5bf089ca2",
+      "reference_control": false,
+      "group": "tier_2",
+      "qualifying_old_rows": 10,
+      "corrected_old_rows": 10,
+      "all_old_rows": 120,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "removed": 110,
+        "corrected": 10
+      },
+      "qualifying_by_file": {
+        "hf://datasets/swulling/gsm8k_chinese@961c39528fe28d424672b44e768d72d5bf089ca2/data/test-00000-of-00001.parquet": 10
+      }
+    },
+    {
+      "repo_id": "TIGER-Lab/MMLU-Pro",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "reference_control": false,
+      "group": "below_threshold",
+      "qualifying_old_rows": 4,
+      "corrected_old_rows": 4,
+      "all_old_rows": 4,
+      "unparseable_rows": 15,
+      "old_by_change_type": {
+        "corrected": 4
+      },
+      "qualifying_by_file": {
+        "hf://datasets/TIGER-Lab/MMLU-Pro@b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet": 4
+      }
+    },
+    {
+      "repo_id": "BramVanroy/orca_dpo_pairs_dutch_cleaned",
+      "revision": "db8e908179049ae0c63fb7ff8d5f69303d75be21",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 10519,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "CohereLabs/Global-MMLU-Lite",
+      "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 46,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "HuggingFaceH4/testing_alpaca_small",
+      "revision": "71a80d4ba17d70406a891b03e89f609ef0024b38",
+      "reference_control": false,
+      "group": "fixture",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 105,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "edited": 105
+      },
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "HumanLLMs/Human-Like-DPO-Dataset",
+      "revision": "2d9ace4b067dee4a1a0370cefd495e2d486c00c9",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "LazyAGI/GSM8K_Deepseek_R1_Distill-Data-7148",
+      "revision": "341a057943d30d240aa4155cd1969ad376f2ca79",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "N8Programs/gsm8k-r1",
+      "revision": "ee3db444a4ab582aa9b9cd78d358844e351ed032",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 423,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "YYYYYYibo/ultrafeedback_binarized_imp_sam_1_minpi_1_part_2",
+      "revision": "bea04704dd5067e8dd9498b12c9686d96bc07cc0",
+      "reference_control": false,
+      "group": "edited_only",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 4,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "edited": 4
+      },
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "YYYYYYibo/ultrafeedback_binarized_imp_sam_minpi_2_part_2",
+      "revision": "3a00dfa98d520f2e97eb494cd13110afe659ccdf",
+      "reference_control": false,
+      "group": "edited_only",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 4,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "edited": 4
+      },
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "arcee-ai/distilabel-intel-orca-dpo-pairs-binarized",
+      "revision": "97027b1fbe42f3f047fdb1c252d5fd1cf10e4f4a",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "argilla/distilabel-capybara-dpo-7k-binarized",
+      "revision": "801d1307f5c886088678a2353dedfa7b3ce1cf94",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "argilla/distilabel-intel-orca-dpo-pairs",
+      "revision": "0b10ec0df32c919f95126b203c8f5962b6875896",
+      "reference_control": true,
+      "group": "reference_control",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "argilla/dpo-mix-7k",
+      "revision": "f8869fc91bde5c71a104667292addcbbfd15985d",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+      "revision": "356bb069eee815daa6e23e9a282eeefe1490ad44",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "edinburgh-dawg/mmlu-redux-2.0",
+      "revision": "372ea425445d51e1ba1188c56e5e893f8138621f",
+      "reference_control": true,
+      "group": "reference_control",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 27,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "gijl/style-dpo",
+      "revision": "c026509b3d8ee199a0aa5ffcf77da03b1273c26e",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 1239,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "gretelai/gretel-math-gsm8k-v1",
+      "revision": "15e8c291e602ecc8b560652b986a1f654b8be540",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "iamtarun/python_code_instructions_18k_alpaca",
+      "revision": "7cae181e29701a8663a07a3ea43c8e105b663ba1",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "ise-uiuc/Magicoder-Evol-Instruct-110K",
+      "revision": "b0079beaa0361d82412520b873715bee59cc7dd4",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "kuotient/orca-math-korean-dpo-pairs",
+      "revision": "d2d04ff51a52c4aa74563982888279dfb4d5a317",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "lavita/AlpaCare-MedInstruct-52k",
+      "revision": "fad8593f748de481046e54f39400d5282f695280",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "li-lab/MMLU-ProX",
+      "revision": "8e6106a6c6ce1c5027e66cc338143cf997b2aa09",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "likaixin/InstructCoder",
+      "revision": "6a778a720284d6520b56bd03d5c3070930d41071",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "llmat/dpo-orpo-mix-50k",
+      "revision": "d1eec72c709d5b1cde9ca47aae6b39934f8dab01",
+      "reference_control": false,
+      "group": "edited_only",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 1,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "edited": 1
+      },
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "madrylab/gsm8k-platinum",
+      "revision": "e762492455a1cf7967de89f05b6bef72fc713b66",
+      "reference_control": true,
+      "group": "reference_control",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "mhenrichsen/alpaca_2k_test",
+      "revision": "d05c1cb585e462b16532a44314aa4859cb7450c6",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "mlabonne/orpo-dpo-mix-40k",
+      "revision": "0f72511202b8f093e9be60e1683d84b046062e36",
+      "reference_control": false,
+      "group": "edited_only",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 1,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "edited": 1
+      },
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "multilingual/orca_dpo_pairs",
+      "revision": "d55a8e47c4fef8d219401fa7d117407d889f953b",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 3,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "tatsu-lab/alpaca",
+      "revision": "dce01c9b08f87459cf36a430d809084718273017",
+      "reference_control": true,
+      "group": "reference_control",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 47399,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "removed": 1,
+        "edited": 47399
+      },
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "trl-lib/ultrafeedback_binarized",
+      "revision": "47124cb5778f5d50de1c7676a412828f3ea7c555",
+      "reference_control": false,
+      "group": "edited_only",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 15,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "edited": 15
+      },
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "vicgalle/alpaca-gpt4",
+      "revision": "f7e3ded725cb81e8e564e32feb12860f376f2b51",
+      "reference_control": false,
+      "group": "removal_only",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 1,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "removed": 1
+      },
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "when2rl/distilabel-intel-orca-dpo-pairs_cleaned_reformatted",
+      "revision": "0235b7d25db40ab7393bd462ed1ac6df7e0e4d03",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "whynlp/gsm8k-aug",
+      "revision": "62440e946e84a628b900b1777447cb06e31cad94",
+      "reference_control": false,
+      "group": "zero",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 0,
+      "unparseable_rows": 0,
+      "old_by_change_type": {},
+      "qualifying_by_file": {}
+    },
+    {
+      "repo_id": "yahma/alpaca-cleaned",
+      "revision": "12567cabf869d7c92e573c7c783905fc160e9639",
+      "reference_control": true,
+      "group": "reference_control",
+      "qualifying_old_rows": 0,
+      "corrected_old_rows": 0,
+      "all_old_rows": 1,
+      "unparseable_rows": 0,
+      "old_by_change_type": {
+        "removed": 1
+      },
+      "qualifying_by_file": {}
+    }
+  ]
+}
