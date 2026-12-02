@@ -1,0 +1,6873 @@
+{
+  "configuration": {
+    "rows": 500,
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "rates": [
+      0.01,
+      0.1,
+      0.3
+    ],
+    "thresholds": [
+      0.8,
+      0.9,
+      0.95
+    ],
+    "default_threshold": 0.9,
+    "scenarios": [
+      "swaps",
+      "shuffled_swaps",
+      "id_changed_swaps",
+      "normalized_swaps",
+      "duplicate_key_swaps",
+      "repeated_prompt_swaps",
+      "edited_answers",
+      "edited_and_swapped",
+      "removed_added",
+      "shuffled_unchanged",
+      "id_changed_unchanged",
+      "normalized_unchanged"
+    ],
+    "challenges": [
+      "short_edit_swaps",
+      "both_answers_edited_swaps",
+      "ambiguous_edit_swaps",
+      "near_replacements"
+    ]
+  },
+  "trials": 432,
+  "by_threshold": [
+    {
+      "threshold": 0.8,
+      "combined": {
+        "exact": {
+          "true_positives": 3075,
+          "false_positives": 0,
+          "false_negatives": 3075,
+          "predictions": 3075,
+          "truth": 6150,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "fuzzy_all": {
+          "true_positives": 4305,
+          "false_positives": 615,
+          "false_negatives": 1845,
+          "predictions": 4920,
+          "truth": 6150,
+          "precision": 0.875,
+          "recall": 0.7
+        },
+        "edited_and_reversed": {
+          "true_positives": 1230,
+          "false_positives": 615,
+          "false_negatives": 1230,
+          "predictions": 1845,
+          "truth": 2460,
+          "precision": 0.6666666666666666,
+          "recall": 0.5
+        },
+        "edited_same": {
+          "true_positives": 615,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "predictions": 615,
+          "truth": 615,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "ambiguous_candidate_findings": 1845,
+        "exact_ambiguous_keys": 615
+      },
+      "original": {
+        "exact": {
+          "true_positives": 3075,
+          "false_positives": 0,
+          "false_negatives": 1230,
+          "predictions": 3075,
+          "truth": 4305,
+          "precision": 1.0,
+          "recall": 0.7142857142857143
+        },
+        "fuzzy_all": {
+          "true_positives": 3690,
+          "false_positives": 0,
+          "false_negatives": 615,
+          "predictions": 3690,
+          "truth": 4305,
+          "precision": 1.0,
+          "recall": 0.8571428571428571
+        },
+        "edited_and_reversed": {
+          "true_positives": 615,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "predictions": 615,
+          "truth": 615,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "edited_same": {
+          "true_positives": 615,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "predictions": 615,
+          "truth": 615,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "ambiguous_candidate_findings": 0,
+        "exact_ambiguous_keys": 615
+      },
+      "challenge": {
+        "exact": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 1845,
+          "predictions": 0,
+          "truth": 1845,
+          "precision": null,
+          "recall": 0.0
+        },
+        "fuzzy_all": {
+          "true_positives": 615,
+          "false_positives": 615,
+          "false_negatives": 1230,
+          "predictions": 1230,
+          "truth": 1845,
+          "precision": 0.5,
+          "recall": 0.3333333333333333
+        },
+        "edited_and_reversed": {
+          "true_positives": 615,
+          "false_positives": 615,
+          "false_negatives": 1230,
+          "predictions": 1230,
+          "truth": 1845,
+          "precision": 0.5,
+          "recall": 0.3333333333333333
+        },
+        "edited_same": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "predictions": 0,
+          "truth": 0,
+          "precision": null,
+          "recall": null
+        },
+        "ambiguous_candidate_findings": 1845,
+        "exact_ambiguous_keys": 0
+      }
+    },
+    {
+      "threshold": 0.9,
+      "combined": {
+        "exact": {
+          "true_positives": 3075,
+          "false_positives": 0,
+          "false_negatives": 3075,
+          "predictions": 3075,
+          "truth": 6150,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "fuzzy_all": {
+          "true_positives": 3690,
+          "false_positives": 615,
+          "false_negatives": 2460,
+          "predictions": 4305,
+          "truth": 6150,
+          "precision": 0.8571428571428571,
+          "recall": 0.6
+        },
+        "edited_and_reversed": {
+          "true_positives": 615,
+          "false_positives": 615,
+          "false_negatives": 1845,
+          "predictions": 1230,
+          "truth": 2460,
+          "precision": 0.5,
+          "recall": 0.25
+        },
+        "edited_same": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 615,
+          "predictions": 0,
+          "truth": 615,
+          "precision": null,
+          "recall": 0.0
+        },
+        "ambiguous_candidate_findings": 1845,
+        "exact_ambiguous_keys": 615
+      },
+      "original": {
+        "exact": {
+          "true_positives": 3075,
+          "false_positives": 0,
+          "false_negatives": 1230,
+          "predictions": 3075,
+          "truth": 4305,
+          "precision": 1.0,
+          "recall": 0.7142857142857143
+        },
+        "fuzzy_all": {
+          "true_positives": 3075,
+          "false_positives": 0,
+          "false_negatives": 1230,
+          "predictions": 3075,
+          "truth": 4305,
+          "precision": 1.0,
+          "recall": 0.7142857142857143
+        },
+        "edited_and_reversed": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 615,
+          "predictions": 0,
+          "truth": 615,
+          "precision": null,
+          "recall": 0.0
+        },
+        "edited_same": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 615,
+          "predictions": 0,
+          "truth": 615,
+          "precision": null,
+          "recall": 0.0
+        },
+        "ambiguous_candidate_findings": 0,
+        "exact_ambiguous_keys": 615
+      },
+      "challenge": {
+        "exact": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 1845,
+          "predictions": 0,
+          "truth": 1845,
+          "precision": null,
+          "recall": 0.0
+        },
+        "fuzzy_all": {
+          "true_positives": 615,
+          "false_positives": 615,
+          "false_negatives": 1230,
+          "predictions": 1230,
+          "truth": 1845,
+          "precision": 0.5,
+          "recall": 0.3333333333333333
+        },
+        "edited_and_reversed": {
+          "true_positives": 615,
+          "false_positives": 615,
+          "false_negatives": 1230,
+          "predictions": 1230,
+          "truth": 1845,
+          "precision": 0.5,
+          "recall": 0.3333333333333333
+        },
+        "edited_same": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "predictions": 0,
+          "truth": 0,
+          "precision": null,
+          "recall": null
+        },
+        "ambiguous_candidate_findings": 1845,
+        "exact_ambiguous_keys": 0
+      }
+    },
+    {
+      "threshold": 0.95,
+      "combined": {
+        "exact": {
+          "true_positives": 3075,
+          "false_positives": 0,
+          "false_negatives": 3075,
+          "predictions": 3075,
+          "truth": 6150,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "fuzzy_all": {
+          "true_positives": 3690,
+          "false_positives": 615,
+          "false_negatives": 2460,
+          "predictions": 4305,
+          "truth": 6150,
+          "precision": 0.8571428571428571,
+          "recall": 0.6
+        },
+        "edited_and_reversed": {
+          "true_positives": 615,
+          "false_positives": 615,
+          "false_negatives": 1845,
+          "predictions": 1230,
+          "truth": 2460,
+          "precision": 0.5,
+          "recall": 0.25
+        },
+        "edited_same": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 615,
+          "predictions": 0,
+          "truth": 615,
+          "precision": null,
+          "recall": 0.0
+        },
+        "ambiguous_candidate_findings": 1845,
+        "exact_ambiguous_keys": 615
+      },
+      "original": {
+        "exact": {
+          "true_positives": 3075,
+          "false_positives": 0,
+          "false_negatives": 1230,
+          "predictions": 3075,
+          "truth": 4305,
+          "precision": 1.0,
+          "recall": 0.7142857142857143
+        },
+        "fuzzy_all": {
+          "true_positives": 3075,
+          "false_positives": 0,
+          "false_negatives": 1230,
+          "predictions": 3075,
+          "truth": 4305,
+          "precision": 1.0,
+          "recall": 0.7142857142857143
+        },
+        "edited_and_reversed": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 615,
+          "predictions": 0,
+          "truth": 615,
+          "precision": null,
+          "recall": 0.0
+        },
+        "edited_same": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 615,
+          "predictions": 0,
+          "truth": 615,
+          "precision": null,
+          "recall": 0.0
+        },
+        "ambiguous_candidate_findings": 0,
+        "exact_ambiguous_keys": 615
+      },
+      "challenge": {
+        "exact": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 1845,
+          "predictions": 0,
+          "truth": 1845,
+          "precision": null,
+          "recall": 0.0
+        },
+        "fuzzy_all": {
+          "true_positives": 615,
+          "false_positives": 615,
+          "false_negatives": 1230,
+          "predictions": 1230,
+          "truth": 1845,
+          "precision": 0.5,
+          "recall": 0.3333333333333333
+        },
+        "edited_and_reversed": {
+          "true_positives": 615,
+          "false_positives": 615,
+          "false_negatives": 1230,
+          "predictions": 1230,
+          "truth": 1845,
+          "precision": 0.5,
+          "recall": 0.3333333333333333
+        },
+        "edited_same": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "predictions": 0,
+          "truth": 0,
+          "precision": null,
+          "recall": null
+        },
+        "ambiguous_candidate_findings": 1845,
+        "exact_ambiguous_keys": 0
+      }
+    }
+  ],
+  "by_scenario_rate": [
+    {
+      "scenario": "swaps",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "swaps",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "swaps",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "swaps",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "swaps",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "swaps",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "swaps",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "swaps",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "swaps",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_swaps",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_swaps",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_swaps",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_swaps",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_swaps",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_swaps",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_swaps",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_swaps",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_swaps",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_swaps",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_swaps",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_swaps",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_swaps",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_swaps",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_swaps",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_swaps",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_swaps",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_swaps",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_swaps",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_swaps",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_swaps",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_swaps",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_swaps",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_swaps",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_swaps",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_swaps",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_swaps",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "duplicate_key_swaps",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 15
+    },
+    {
+      "scenario": "duplicate_key_swaps",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 15
+    },
+    {
+      "scenario": "duplicate_key_swaps",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 15
+    },
+    {
+      "scenario": "duplicate_key_swaps",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 150
+    },
+    {
+      "scenario": "duplicate_key_swaps",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 150
+    },
+    {
+      "scenario": "duplicate_key_swaps",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 150
+    },
+    {
+      "scenario": "duplicate_key_swaps",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 450
+    },
+    {
+      "scenario": "duplicate_key_swaps",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 450
+    },
+    {
+      "scenario": "duplicate_key_swaps",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 450
+    },
+    {
+      "scenario": "repeated_prompt_swaps",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "repeated_prompt_swaps",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "repeated_prompt_swaps",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "repeated_prompt_swaps",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "repeated_prompt_swaps",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "repeated_prompt_swaps",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "repeated_prompt_swaps",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "repeated_prompt_swaps",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "repeated_prompt_swaps",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_answers",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_answers",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_answers",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_answers",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_answers",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_answers",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_answers",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_answers",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_answers",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_and_swapped",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_and_swapped",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_and_swapped",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_and_swapped",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_and_swapped",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_and_swapped",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_and_swapped",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_and_swapped",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "edited_and_swapped",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "removed_added",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "removed_added",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "removed_added",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "removed_added",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "removed_added",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "removed_added",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "removed_added",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "removed_added",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "removed_added",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_unchanged",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_unchanged",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_unchanged",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_unchanged",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_unchanged",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_unchanged",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_unchanged",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_unchanged",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "shuffled_unchanged",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_unchanged",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_unchanged",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_unchanged",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_unchanged",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_unchanged",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_unchanged",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_unchanged",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_unchanged",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "id_changed_unchanged",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_unchanged",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_unchanged",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_unchanged",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_unchanged",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_unchanged",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_unchanged",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_unchanged",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_unchanged",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "normalized_unchanged",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "short_edit_swaps",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "short_edit_swaps",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "short_edit_swaps",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "short_edit_swaps",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "short_edit_swaps",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "short_edit_swaps",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 150,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 150,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "short_edit_swaps",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "short_edit_swaps",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "short_edit_swaps",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 450,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 450,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "both_answers_edited_swaps",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "both_answers_edited_swaps",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "both_answers_edited_swaps",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "both_answers_edited_swaps",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "both_answers_edited_swaps",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "both_answers_edited_swaps",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "both_answers_edited_swaps",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "both_answers_edited_swaps",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "both_answers_edited_swaps",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "ambiguous_edit_swaps",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 45,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "ambiguous_edit_swaps",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 45,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "ambiguous_edit_swaps",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "predictions": 0,
+        "truth": 15,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 45,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "ambiguous_edit_swaps",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 450,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "ambiguous_edit_swaps",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 450,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "ambiguous_edit_swaps",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 150,
+        "predictions": 0,
+        "truth": 150,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 450,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "ambiguous_edit_swaps",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 1350,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "ambiguous_edit_swaps",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 1350,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "ambiguous_edit_swaps",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 450,
+        "predictions": 0,
+        "truth": 450,
+        "precision": null,
+        "recall": 0.0
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 1350,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "near_replacements",
+      "rate": 0.01,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 15,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 15,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "near_replacements",
+      "rate": 0.01,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 15,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 15,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "near_replacements",
+      "rate": 0.01,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 15,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 15,
+        "false_negatives": 0,
+        "predictions": 15,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "near_replacements",
+      "rate": 0.1,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 150,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 150,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "near_replacements",
+      "rate": 0.1,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 150,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 150,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "near_replacements",
+      "rate": 0.1,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 150,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 150,
+        "false_negatives": 0,
+        "predictions": 150,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "near_replacements",
+      "rate": 0.3,
+      "threshold": 0.8,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 450,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 450,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "near_replacements",
+      "rate": 0.3,
+      "threshold": 0.9,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 450,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 450,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    },
+    {
+      "scenario": "near_replacements",
+      "rate": 0.3,
+      "threshold": 0.95,
+      "trials": 3,
+      "exact": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fuzzy_all": {
+        "true_positives": 0,
+        "false_positives": 450,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_and_reversed": {
+        "true_positives": 0,
+        "false_positives": 450,
+        "false_negatives": 0,
+        "predictions": 450,
+        "truth": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "edited_same": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "predictions": 0,
+        "truth": 0,
+        "precision": null,
+        "recall": null
+      },
+      "ambiguous_candidate_findings": 0,
+      "exact_ambiguous_keys": 0
+    }
+  ],
+  "false_positive_examples_at_default": [
+    {
+      "scenario": "near_replacements",
+      "seed": 11,
+      "rate": 0.01,
+      "threshold": 0.9,
+      "old_coordinate": {
+        "source": "old.jsonl",
+        "row_index": 92
+      },
+      "new_coordinate": {
+        "source": "new.jsonl",
+        "row_index": 92
+      },
+      "old": {
+        "prompt": "For caf\u00e9 review 92, should the reviewer accept this proposal?",
+        "chosen": "Item 92 concerns copper violet orchard sunset river garden silver amber. The reviewer should accept. This is the recorded decision for this specific proposal.",
+        "rejected": "Item 92 concerns copper violet orchard sunset river garden silver amber. The reviewer should reject. This is the recorded decision for this specific proposal."
+      },
+      "new": {
+        "prompt": "For caf\u00e9 review 92, should the reviewer accept this proposal?",
+        "chosen": "Item 92 concerns copper violet orchard sunset river garden silver amber. The reviewer should reject. This is the recorded decision for this specific proposal!",
+        "rejected": "Item 92 concerns copper violet orchard sunset river garden silver amber. The reviewer should accept. This is the recorded decision for this specific proposal."
+      }
+    },
+    {
+      "scenario": "near_replacements",
+      "seed": 11,
+      "rate": 0.01,
+      "threshold": 0.9,
+      "old_coordinate": {
+        "source": "old.jsonl",
+        "row_index": 97
+      },
+      "new_coordinate": {
+        "source": "new.jsonl",
+        "row_index": 97
+      },
+      "old": {
+        "prompt": "For caf\u00e9 review 97, should the reviewer accept this proposal?",
+        "chosen": "Item 97 concerns willow copper pebble harbor violet river marble garden. The reviewer should accept. This is the recorded decision for this specific proposal.",
+        "rejected": "Item 97 concerns willow copper pebble harbor violet river marble garden. The reviewer should reject. This is the recorded decision for this specific proposal."
+      },
+      "new": {
+        "prompt": "For caf\u00e9 review 97, should the reviewer accept this proposal?",
+        "chosen": "Item 97 concerns willow copper pebble harbor violet river marble garden. The reviewer should reject. This is the recorded decision for this specific proposal!",
+        "rejected": "Item 97 concerns willow copper pebble harbor violet river marble garden. The reviewer should accept. This is the recorded decision for this specific proposal."
+      }
+    },
+    {
+      "scenario": "near_replacements",
+      "seed": 11,
+      "rate": 0.01,
+      "threshold": 0.9,
+      "old_coordinate": {
+        "source": "old.jsonl",
+        "row_index": 117
+      },
+      "new_coordinate": {
+        "source": "new.jsonl",
+        "row_index": 117
+      },
+      "old": {
+        "prompt": "For caf\u00e9 review 117, should the reviewer accept this proposal?",
+        "chosen": "Item 117 concerns silver garden maple cedar sunset willow violet meadow. The reviewer should accept. This is the recorded decision for this specific proposal.",
+        "rejected": "Item 117 concerns silver garden maple cedar sunset willow violet meadow. The reviewer should reject. This is the recorded decision for this specific proposal."
+      },
+      "new": {
+        "prompt": "For caf\u00e9 review 117, should the reviewer accept this proposal?",
+        "chosen": "Item 117 concerns silver garden maple cedar sunset willow violet meadow. The reviewer should reject. This is the recorded decision for this specific proposal!",
+        "rejected": "Item 117 concerns silver garden maple cedar sunset willow violet meadow. The reviewer should accept. This is the recorded decision for this specific proposal."
+      }
+    },
+    {
+      "scenario": "near_replacements",
+      "seed": 11,
+      "rate": 0.01,
+      "threshold": 0.9,
+      "old_coordinate": {
+        "source": "old.jsonl",
+        "row_index": 146
+      },
+      "new_coordinate": {
+        "source": "new.jsonl",
+        "row_index": 146
+      },
+      "old": {
+        "prompt": "For caf\u00e9 review 146, should the reviewer accept this proposal?",
+        "chosen": "Item 146 concerns cedar garden violet silver pebble river harbor marble. The reviewer should accept. This is the recorded decision for this specific proposal.",
+        "rejected": "Item 146 concerns cedar garden violet silver pebble river harbor marble. The reviewer should reject. This is the recorded decision for this specific proposal."
+      },
+      "new": {
+        "prompt": "For caf\u00e9 review 146, should the reviewer accept this proposal?",
+        "chosen": "Item 146 concerns cedar garden violet silver pebble river harbor marble. The reviewer should reject. This is the recorded decision for this specific proposal!",
+        "rejected": "Item 146 concerns cedar garden violet silver pebble river harbor marble. The reviewer should accept. This is the recorded decision for this specific proposal."
+      }
+    },
+    {
+      "scenario": "near_replacements",
+      "seed": 11,
+      "rate": 0.01,
+      "threshold": 0.9,
+      "old_coordinate": {
+        "source": "old.jsonl",
+        "row_index": 230
+      },
+      "new_coordinate": {
+        "source": "new.jsonl",
+        "row_index": 230
+      },
+      "old": {
+        "prompt": "For caf\u00e9 review 230, should the reviewer accept this proposal?",
+        "chosen": "Item 230 concerns amber harbor orchard violet sunset river garden maple. The reviewer should accept. This is the recorded decision for this specific proposal.",
+        "rejected": "Item 230 concerns amber harbor orchard violet sunset river garden maple. The reviewer should reject. This is the recorded decision for this specific proposal."
+      },
+      "new": {
+        "prompt": "For caf\u00e9 review 230, should the reviewer accept this proposal?",
+        "chosen": "Item 230 concerns amber harbor orchard violet sunset river garden maple. The reviewer should reject. This is the recorded decision for this specific proposal!",
+        "rejected": "Item 230 concerns amber harbor orchard violet sunset river garden maple. The reviewer should accept. This is the recorded decision for this specific proposal."
+      }
+    }
+  ]
+}
