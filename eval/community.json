@@ -1,0 +1,286 @@
+{
+  "datasets": [
+    {
+      "repo_id": "GenRM/orca_dpo_pairs-Intel",
+      "checked_at": "2026-12-02T02:10:15.630279+00:00",
+      "url": "https://huggingface.co/datasets/GenRM/orca_dpo_pairs-Intel/discussions",
+      "complete": true,
+      "discussions": [],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    },
+    {
+      "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+      "checked_at": "2026-12-02T02:10:16.042308+00:00",
+      "url": "https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/discussions",
+      "complete": true,
+      "discussions": [
+        {
+          "number": 4,
+          "title": "Add dpo tag",
+          "status": "merged",
+          "is_pr": true,
+          "url": "https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/discussions/4",
+          "review_terms": [],
+          "content_sha256": "90ffe2bddf364ccbc9f9d59d019192835ef8e0d431972239125dd650487a7457"
+        },
+        {
+          "number": 3,
+          "title": "Add dpo tag",
+          "status": "closed",
+          "is_pr": true,
+          "url": "https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/discussions/3",
+          "review_terms": [],
+          "content_sha256": "de64efa5cc676461ddbe99c0e9ebb99d4e469fa2a4ef1e5a8a439344c4debb92"
+        },
+        {
+          "number": 2,
+          "title": "[bot] Conversion to Parquet",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/discussions/2",
+          "review_terms": [],
+          "content_sha256": "b4229c3696df01352e28bc0e0f1cf2b37db5bbf43fcac7e6bc3dd4f6e9f8513f"
+        },
+        {
+          "number": 1,
+          "title": "initial model card",
+          "status": "merged",
+          "is_pr": true,
+          "url": "https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/discussions/1",
+          "review_terms": [],
+          "content_sha256": "182acf7bb7ca70cd9b394293ee5b777df092eb7ec7ee0c2b8d8cfe985486b7eb"
+        }
+      ],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    },
+    {
+      "repo_id": "Intel/orca_dpo_pairs",
+      "checked_at": "2026-12-02T02:10:17.006562+00:00",
+      "url": "https://huggingface.co/datasets/Intel/orca_dpo_pairs/discussions",
+      "complete": true,
+      "discussions": [
+        {
+          "number": 5,
+          "title": "Add LICENSE file",
+          "status": "open",
+          "is_pr": true,
+          "url": "https://huggingface.co/datasets/Intel/orca_dpo_pairs/discussions/5",
+          "review_terms": [],
+          "content_sha256": "05267dcbe4be1148285fe7589c60f8150a64ebd7c53992452ed201d7262453e1"
+        },
+        {
+          "number": 4,
+          "title": "Add DPO tag",
+          "status": "open",
+          "is_pr": true,
+          "url": "https://huggingface.co/datasets/Intel/orca_dpo_pairs/discussions/4",
+          "review_terms": [],
+          "content_sha256": "349f70914a118eb0c0e0674c07e243de5666c2245fd534ef905a5ab6094e74ec"
+        },
+        {
+          "number": 3,
+          "title": "Version of GPT4",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/Intel/orca_dpo_pairs/discussions/3",
+          "review_terms": [],
+          "content_sha256": "b0d66d308440596237322f12620b38ac81d3be17641f3a14b1ebc5e22b73c71f"
+        },
+        {
+          "number": 2,
+          "title": "Data generation process",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/Intel/orca_dpo_pairs/discussions/2",
+          "review_terms": [],
+          "content_sha256": "bee9c8e0fd4c7127f0bbb0215eac538229f930e5dfb08ac54b954445b6e54260"
+        },
+        {
+          "number": 1,
+          "title": "Notifications from Datasets Server",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/Intel/orca_dpo_pairs/discussions/1",
+          "review_terms": [],
+          "content_sha256": "1ea7adf3d761b7955db8cdb2db1a4bb06bc0d0c9c703bed4aa602f59e7fd814e"
+        }
+      ],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    },
+    {
+      "repo_id": "Sharathhebbar24/orca_dpo_pairs",
+      "checked_at": "2026-12-02T02:10:18.162406+00:00",
+      "url": "https://huggingface.co/datasets/Sharathhebbar24/orca_dpo_pairs/discussions",
+      "complete": true,
+      "discussions": [
+        {
+          "number": 1,
+          "title": "Librarian Bot: Add dpo tag",
+          "status": "open",
+          "is_pr": true,
+          "url": "https://huggingface.co/datasets/Sharathhebbar24/orca_dpo_pairs/discussions/1",
+          "review_terms": [],
+          "content_sha256": "1163a12578d6e72c387c3276557ddcb054cb2c6b75522c64cf211b4e8ef9248f"
+        }
+      ],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    },
+    {
+      "repo_id": "Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "checked_at": "2026-12-02T02:10:18.575067+00:00",
+      "url": "https://huggingface.co/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format/discussions",
+      "complete": true,
+      "discussions": [
+        {
+          "number": 2,
+          "title": "Librarian Bot: Add language metadata for dataset",
+          "status": "open",
+          "is_pr": true,
+          "url": "https://huggingface.co/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format/discussions/2",
+          "review_terms": [],
+          "content_sha256": "d0266f6790c865bb74dbc05ca8b2237474fb4617b0d6b6e33b68d4af76dfbe9a"
+        },
+        {
+          "number": 1,
+          "title": "[bot] Conversion to Parquet",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format/discussions/1",
+          "review_terms": [],
+          "content_sha256": "4e7783a3b3a7973e03e0b5804c0688640c742586b0a22afce0c6b7281a497ac0"
+        }
+      ],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    },
+    {
+      "repo_id": "argilla/distilabel-intel-orca-dpo-pairs",
+      "checked_at": "2026-12-02T02:10:19.127496+00:00",
+      "url": "https://huggingface.co/datasets/argilla/distilabel-intel-orca-dpo-pairs/discussions",
+      "complete": true,
+      "discussions": [
+        {
+          "number": 3,
+          "title": "[bot] Conversion to Parquet",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/argilla/distilabel-intel-orca-dpo-pairs/discussions/3",
+          "review_terms": [
+            "argilla",
+            "distilabel"
+          ],
+          "content_sha256": "5894612cad3c68d690f3b3aa11571fb0ce0b05c671a63072fe9197512b3c4875"
+        },
+        {
+          "number": 2,
+          "title": "Update license",
+          "status": "open",
+          "is_pr": true,
+          "url": "https://huggingface.co/datasets/argilla/distilabel-intel-orca-dpo-pairs/discussions/2",
+          "review_terms": [],
+          "content_sha256": "5131d53fd9c31be1375e435b7de0f26b4cc135866cb07bd6a7675a6e2f6ece22"
+        },
+        {
+          "number": 1,
+          "title": "chosen 6k DPO pairs bias towards translation?",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/argilla/distilabel-intel-orca-dpo-pairs/discussions/1",
+          "review_terms": [],
+          "content_sha256": "85cd7c1537e7941093536887095267d3b5b8848a4cc1fbacb2bb37fcec702720"
+        }
+      ],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    },
+    {
+      "repo_id": "bunkalab/topic_based_chatml_dpo_pairs",
+      "checked_at": "2026-12-02T02:10:19.904709+00:00",
+      "url": "https://huggingface.co/datasets/bunkalab/topic_based_chatml_dpo_pairs/discussions",
+      "complete": true,
+      "discussions": [
+        {
+          "number": 1,
+          "title": "[bot] Conversion to Parquet",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/bunkalab/topic_based_chatml_dpo_pairs/discussions/1",
+          "review_terms": [],
+          "content_sha256": "733841c61a6a5df71b7868f2a96e3f882deeb90b93c53f13d4f4640ad9978f22"
+        }
+      ],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    },
+    {
+      "repo_id": "jan-hq/bagel_dpo_binarized",
+      "checked_at": "2026-12-02T02:10:20.235433+00:00",
+      "url": "https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/discussions",
+      "complete": true,
+      "discussions": [
+        {
+          "number": 1,
+          "title": "[bot] Conversion to Parquet",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/discussions/1",
+          "review_terms": [],
+          "content_sha256": "fe77fa6494226f69e1d98e917307578e024988d87c5429be0a97bfc79860b9e1"
+        }
+      ],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    },
+    {
+      "repo_id": "llmat/dpo-orpo-mix-50k",
+      "checked_at": "2026-12-02T02:10:20.624780+00:00",
+      "url": "https://huggingface.co/datasets/llmat/dpo-orpo-mix-50k/discussions",
+      "complete": true,
+      "discussions": [
+        {
+          "number": 1,
+          "title": "[bot] Conversion to Parquet",
+          "status": "open",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/llmat/dpo-orpo-mix-50k/discussions/1",
+          "review_terms": [],
+          "content_sha256": "229a352e685bee62bdfe9746714fc38695f0d5c7188812df8380dea440e6c984"
+        }
+      ],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    },
+    {
+      "repo_id": "mlabonne/chatml_dpo_pairs",
+      "checked_at": "2026-12-02T02:10:20.977449+00:00",
+      "url": "https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/discussions",
+      "complete": true,
+      "discussions": [
+        {
+          "number": 2,
+          "title": "Add DPO tag",
+          "status": "merged",
+          "is_pr": true,
+          "url": "https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/discussions/2",
+          "review_terms": [],
+          "content_sha256": "864fcf1234f7cfa184061566f39107ba44c64442d18b8eb72b8485f96e78f6c6"
+        },
+        {
+          "number": 1,
+          "title": "[bot] Conversion to Parquet",
+          "status": "closed",
+          "is_pr": false,
+          "url": "https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/discussions/1",
+          "review_terms": [],
+          "content_sha256": "cd86432ccb5a07f64bca795ff5c12e256e7a4349624dbf1ba9d78a8e99c15253"
+        }
+      ],
+      "same_issue_found": false,
+      "review_note": "Reviewed available discussion titles and full comment bodies; no earlier report of these recorded Orca preference reversals found."
+    }
+  ]
+}

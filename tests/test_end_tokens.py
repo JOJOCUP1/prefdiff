@@ -38,6 +38,16 @@ def test_end_token_prompt_omits_explicit_system_prefix(tmp_path):
     assert record.prompt == "  Question\n"
 
 
+def test_rotated_columns_are_not_repaired(tmp_path):
+    original = row()
+    rotated = {"prompt": original["rejected"], "chosen": original["prompt"], "rejected": original["chosen"]}
+    path = tmp_path / "rotated.jsonl"
+    path.write_text(json.dumps(rotated), encoding="utf-8")
+    issues = []
+    assert list(iter_records(path, MAPPING, unparseable=issues)) == []
+    assert len(issues) == 1 and issues[0].row_index == 0
+
+
 @pytest.mark.parametrize("field,value", [
     ("prompt", "Question"),
     ("prompt", "Question<|endoftext|>\n"),

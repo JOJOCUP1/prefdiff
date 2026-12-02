@@ -4,7 +4,7 @@ title: prefdiff
 abstract: "Local comparison and downstream auditing of preference dataset revisions."
 type: software
 authors:
-  - name: mate
+  - name: Mate Jojua
 repository-code: "https://github.com/JOJOCUP1/prefdiff"
 url: "https://github.com/JOJOCUP1/prefdiff"
 license: MIT

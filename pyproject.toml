@@ -9,7 +9,7 @@ description = "Find exact preference reversals between dataset revisions."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{name = "mate"}]
+authors = [{name = "Mate Jojua"}]
 keywords = ["rlhf", "dpo", "preference-datasets", "dataset-audit", "huggingface"]
 classifiers = [
   "Development Status :: 4 - Beta",

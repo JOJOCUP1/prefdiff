@@ -22,9 +22,11 @@ The package publication status is tracked in [RELEASE.md](RELEASE.md); until pub
 | Precision / recall against recorded changes | 100% / 100% |
 | Mlabonne reformat retaining original labels | 1,966 |
 | Bagel train / test retaining original labels | 1,832 / 94 |
+| H4 Orca train / test retaining original labels | 1,890 / 76 |
+| H4 UltraFeedback exact reversals between published revisions | 247 |
 | SQL classification agreement | 100%; SQL was faster |
 
-These are agreements with dataset revisions, not independent judgments of answer quality. Runs locally with Python 3.11+. No model calls, server, or database service.
+Each positive downstream still carries the original labels although a re-rated version exists. These are agreements with dataset revisions, not independent judgments of answer quality. Runs locally with Python 3.11+. No model calls, server, or database service.
 
 The [sample HTML report](https://github.com/JOJOCUP1/prefdiff/blob/main/examples/report.html) shows the first 50 reversed pairs from the pinned Intel/Argilla comparison, with the full comparison and llmat summary counts. The small [JSON summary](examples/report.json) is also committed. Full HTML, CSV, and row-level audit files belong under the ignored `outputs/` directory. Download the sample HTML and open it locally; all text and styling are included in the file.
 
@@ -240,11 +242,10 @@ The expanded registry audit covers seven selected downstreams. Every file and sp
 | `GenRM/orca_dpo_pairs-Intel` | `train` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
 | `HuggingFaceH4/orca_dpo_pairs` | `train_prefs` | 12,359 | 1,890 | 0 | 76 | 0 | 0 |
 | `HuggingFaceH4/orca_dpo_pairs` | `test_prefs` | 500 | 76 | 0 | 1,890 | 0 | 0 |
-| `Sharathhebbar24/orca_dpo_pairs` | `train` | 12,859 | 138 | 0 | 1,828 | 0 | 11,859 |
 | `Zangs3011/intel_orca_dpo_pairs_ChatML_format` | `train` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
 | `bunkalab/topic_based_chatml_dpo_pairs` | `train` | 2,084 | 139 | 0 | 1,793 | 34 | 0 |
 
-Sharath has 11,859 malformed rows with reassigned fields; its absence count covers only the 1,000 parsed rows. Bunkalab has repeated identities, so 34 registry keys abstain as ambiguous. H4 and Zangs have exact content overlap, without a source recipe in their cards. GenRM is a byte-identical copy control. These counts describe disagreement with Argilla's LLM-based re-rating, not objective errors. See [the full audit](eval/DOWNSTREAM.md#audit) for search bounds, provenance, format diagnostics and reproduction commands.
+Sharath is excluded from the headline comparison because column meanings change after row 999: 11,859 rows cannot be parsed reliably. Its historical partial-coverage counts remain in eval/DOWNSTREAM.md; no column rotation is guessed. Bunkalab has repeated identities, so 34 registry keys abstain as ambiguous. H4 and Zangs have exact content overlap, without a source recipe in their cards. GenRM is a byte-identical copy control. These counts describe disagreement with Argilla's LLM-based re-rating, not objective errors. See [the full audit](eval/DOWNSTREAM.md#audit) for search bounds, provenance, format diagnostics and reproduction commands.
 
 Explicit mappings for additional formats are [end_tokens.mapping.json](examples/end_tokens.mapping.json) (an optional system prefix, a question ending in `<|endoftext|>`, and answer end tokens) and [zangs.mapping.json](examples/zangs.mapping.json) (complete ChatML messages). Malformed framing is unparseable. Bunkalab's zipped CSV is read by the evaluation transport, not by implicit CLI format guessing.
 

@@ -145,3 +145,22 @@ python -m eval.audit_registry --manifest examples/manifest.json --registry regis
 ```
 
 [The compact audit](audit.json) keeps full counts and five coordinate examples; report generation can save all rows under ignored outputs.
+
+## Community review before outreach
+
+Checked open and closed discussions and PR comment bodies on 2026-12-02 via the public Hub API. No earlier report of the same Orca reversal issue was found in the accessible threads. This is a snapshot, not proof that no report exists elsewhere. Recheck immediately before posting. The compact evidence and content hashes are in [community.json](community.json); full fetched text stays in ignored outputs.
+
+| Dataset | Threads reviewed | Same issue found | Community |
+| --- | ---: | --- | --- |
+| `GenRM/orca_dpo_pairs-Intel` | 0 | No | [Threads](https://huggingface.co/datasets/GenRM/orca_dpo_pairs-Intel/discussions) |
+| `HuggingFaceH4/orca_dpo_pairs` | 4 | No | [Threads](https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/discussions) |
+| `Intel/orca_dpo_pairs` | 5 | No | [Threads](https://huggingface.co/datasets/Intel/orca_dpo_pairs/discussions) |
+| `Sharathhebbar24/orca_dpo_pairs` | 1 | No | [Threads](https://huggingface.co/datasets/Sharathhebbar24/orca_dpo_pairs/discussions) |
+| `Zangs3011/intel_orca_dpo_pairs_ChatML_format` | 2 | No | [Threads](https://huggingface.co/datasets/Zangs3011/intel_orca_dpo_pairs_ChatML_format/discussions) |
+| `argilla/distilabel-intel-orca-dpo-pairs` | 3 | No | [Threads](https://huggingface.co/datasets/argilla/distilabel-intel-orca-dpo-pairs/discussions) |
+| `bunkalab/topic_based_chatml_dpo_pairs` | 1 | No | [Threads](https://huggingface.co/datasets/bunkalab/topic_based_chatml_dpo_pairs/discussions) |
+| `jan-hq/bagel_dpo_binarized` | 1 | No | [Threads](https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/discussions) |
+| `llmat/dpo-orpo-mix-50k` | 1 | No | [Threads](https://huggingface.co/datasets/llmat/dpo-orpo-mix-50k/discussions) |
+| `mlabonne/chatml_dpo_pairs` | 2 | No | [Threads](https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/discussions) |
+
+Sharath is excluded from new headline comparisons because 11,859 rows change column semantics; the strict extraction rule is not broadened to rotate those fields. The historical table above is retained unchanged.
