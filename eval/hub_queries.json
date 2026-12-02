@@ -1,0 +1,888 @@
+[
+  {
+    "search": "alpaca",
+    "sort": "downloads",
+    "direction": -1,
+    "limit": 10,
+    "results": [
+      {
+        "repo_id": "tatsu-lab/alpaca",
+        "downloads": 108597,
+        "likes": 1400
+      },
+      {
+        "repo_id": "mlabonne/harmless_alpaca",
+        "downloads": 60504,
+        "likes": 55
+      },
+      {
+        "repo_id": "yahma/alpaca-cleaned",
+        "downloads": 29298,
+        "likes": 908
+      },
+      {
+        "repo_id": "iamtarun/python_code_instructions_18k_alpaca",
+        "downloads": 28798,
+        "likes": 368
+      },
+      {
+        "repo_id": "tatsu-lab/alpaca_eval",
+        "downloads": 24086,
+        "likes": 68
+      },
+      {
+        "repo_id": "HuggingFaceH4/testing_alpaca_small",
+        "downloads": 15446,
+        "likes": 1
+      },
+      {
+        "repo_id": "mhenrichsen/alpaca_2k_test",
+        "downloads": 14930,
+        "likes": 27
+      },
+      {
+        "repo_id": "QingyiSi/Alpaca-CoT",
+        "downloads": 13227,
+        "likes": 807
+      },
+      {
+        "repo_id": "vicgalle/alpaca-gpt4",
+        "downloads": 8043,
+        "likes": 338
+      },
+      {
+        "repo_id": "lavita/AlpaCare-MedInstruct-52k",
+        "downloads": 5243,
+        "likes": 24
+      }
+    ]
+  },
+  {
+    "search": "alpaca",
+    "sort": "likes",
+    "direction": -1,
+    "limit": 5,
+    "results": [
+      {
+        "repo_id": "tatsu-lab/alpaca",
+        "downloads": 108597,
+        "likes": 1400
+      },
+      {
+        "repo_id": "yahma/alpaca-cleaned",
+        "downloads": 29298,
+        "likes": 908
+      },
+      {
+        "repo_id": "QingyiSi/Alpaca-CoT",
+        "downloads": 13227,
+        "likes": 807
+      },
+      {
+        "repo_id": "iamtarun/python_code_instructions_18k_alpaca",
+        "downloads": 28798,
+        "likes": 368
+      },
+      {
+        "repo_id": "vicgalle/alpaca-gpt4",
+        "downloads": 8043,
+        "likes": 338
+      }
+    ]
+  },
+  {
+    "search": "gsm8k",
+    "sort": "downloads",
+    "direction": -1,
+    "limit": 10,
+    "results": [
+      {
+        "repo_id": "openai/gsm8k",
+        "downloads": 1479094,
+        "likes": 2245
+      },
+      {
+        "repo_id": "madrylab/gsm8k-platinum",
+        "downloads": 14412,
+        "likes": 48
+      },
+      {
+        "repo_id": "ellamind/gsm8k-platinum-multilingual",
+        "downloads": 6623,
+        "likes": 1
+      },
+      {
+        "repo_id": "verl-team/gsm8k-v0.4.1",
+        "downloads": 4895,
+        "likes": 0
+      },
+      {
+        "repo_id": "LazyAGI/GSM8K_Deepseek_R1_Distill-Data-7148",
+        "downloads": 3725,
+        "likes": 1
+      },
+      {
+        "repo_id": "whynlp/gsm8k-aug",
+        "downloads": 2492,
+        "likes": 8
+      },
+      {
+        "repo_id": "horus-ai-labs/R1-Dstill-SFT-gsm8k",
+        "downloads": 2132,
+        "likes": 4
+      },
+      {
+        "repo_id": "lorn666/maxrl_smollm2_360m_gsm8k_rollouts_topk32",
+        "downloads": 2058,
+        "likes": 0
+      },
+      {
+        "repo_id": "Mathoctopus/GSM8KInstruct_Parallel",
+        "downloads": 1977,
+        "likes": 11
+      },
+      {
+        "repo_id": "N8Programs/gsm8k-r1",
+        "downloads": 1967,
+        "likes": 1
+      }
+    ]
+  },
+  {
+    "search": "gsm8k",
+    "sort": "likes",
+    "direction": -1,
+    "limit": 5,
+    "results": [
+      {
+        "repo_id": "openai/gsm8k",
+        "downloads": 1479094,
+        "likes": 2245
+      },
+      {
+        "repo_id": "madrylab/gsm8k-platinum",
+        "downloads": 14412,
+        "likes": 48
+      },
+      {
+        "repo_id": "gretelai/gretel-math-gsm8k-v1",
+        "downloads": 1821,
+        "likes": 39
+      },
+      {
+        "repo_id": "swulling/gsm8k_chinese",
+        "downloads": 495,
+        "likes": 30
+      },
+      {
+        "repo_id": "meta-math/GSM8K_zh",
+        "downloads": 930,
+        "likes": 30
+      }
+    ]
+  },
+  {
+    "search": "mmlu",
+    "sort": "downloads",
+    "direction": -1,
+    "limit": 10,
+    "results": [
+      {
+        "repo_id": "cais/mmlu",
+        "downloads": 749908,
+        "likes": 902
+      },
+      {
+        "repo_id": "TIGER-Lab/MMLU-Pro",
+        "downloads": 341776,
+        "likes": 607
+      },
+      {
+        "repo_id": "CohereLabs/Global-MMLU",
+        "downloads": 97963,
+        "likes": 169
+      },
+      {
+        "repo_id": "hails/mmlu_no_train",
+        "downloads": 71295,
+        "likes": 39
+      },
+      {
+        "repo_id": "edinburgh-dawg/mmlu-redux-2.0",
+        "downloads": 58778,
+        "likes": 38
+      },
+      {
+        "repo_id": "CohereLabs/Global-MMLU-Lite",
+        "downloads": 32263,
+        "likes": 46
+      },
+      {
+        "repo_id": "tasksource/mmlu",
+        "downloads": 24081,
+        "likes": 37
+      },
+      {
+        "repo_id": "li-lab/MMLU-ProX",
+        "downloads": 21349,
+        "likes": 20
+      },
+      {
+        "repo_id": "lighteval/mmlu",
+        "downloads": 14643,
+        "likes": 44
+      },
+      {
+        "repo_id": "gililior/mmlu-prox-eval-predictions",
+        "downloads": 13516,
+        "likes": 0
+      }
+    ]
+  },
+  {
+    "search": "mmlu",
+    "sort": "likes",
+    "direction": -1,
+    "limit": 5,
+    "results": [
+      {
+        "repo_id": "cais/mmlu",
+        "downloads": 749908,
+        "likes": 902
+      },
+      {
+        "repo_id": "TIGER-Lab/MMLU-Pro",
+        "downloads": 341776,
+        "likes": 607
+      },
+      {
+        "repo_id": "CohereLabs/Global-MMLU",
+        "downloads": 97963,
+        "likes": 169
+      },
+      {
+        "repo_id": "alibayram/turkish_mmlu",
+        "downloads": 583,
+        "likes": 78
+      },
+      {
+        "repo_id": "lukaemon/mmlu",
+        "downloads": 2044,
+        "likes": 63
+      }
+    ]
+  },
+  {
+    "search": "orca_dpo_pairs",
+    "sort": "downloads",
+    "direction": -1,
+    "limit": 10,
+    "results": [
+      {
+        "repo_id": "arcee-ai/distilabel-intel-orca-dpo-pairs-binarized",
+        "downloads": 10459,
+        "likes": 1
+      },
+      {
+        "repo_id": "argilla/distilabel-intel-orca-dpo-pairs",
+        "downloads": 9893,
+        "likes": 188
+      },
+      {
+        "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+        "downloads": 7456,
+        "likes": 32
+      },
+      {
+        "repo_id": "Intel/orca_dpo_pairs",
+        "downloads": 3233,
+        "likes": 336
+      },
+      {
+        "repo_id": "multilingual/orca_dpo_pairs",
+        "downloads": 514,
+        "likes": 20
+      },
+      {
+        "repo_id": "when2rl/distilabel-intel-orca-dpo-pairs_cleaned_reformatted",
+        "downloads": 287,
+        "likes": 0
+      },
+      {
+        "repo_id": "Ja-ck/Orca-DPO-Pairs-KO",
+        "downloads": 151,
+        "likes": 4
+      },
+      {
+        "repo_id": "BramVanroy/orca_dpo_pairs_dutch_cleaned",
+        "downloads": 122,
+        "likes": 3
+      },
+      {
+        "repo_id": "open-llm-leaderboard-old/details_glenn2__gemma-7b-lora-distilabel-intel-orca-dpo-pairs",
+        "downloads": 114,
+        "likes": 0
+      },
+      {
+        "repo_id": "kuotient/orca-math-korean-dpo-pairs",
+        "downloads": 88,
+        "likes": 12
+      }
+    ]
+  },
+  {
+    "search": "orca_dpo_pairs",
+    "sort": "likes",
+    "direction": -1,
+    "limit": 5,
+    "results": [
+      {
+        "repo_id": "Intel/orca_dpo_pairs",
+        "downloads": 3233,
+        "likes": 336
+      },
+      {
+        "repo_id": "argilla/distilabel-intel-orca-dpo-pairs",
+        "downloads": 9893,
+        "likes": 188
+      },
+      {
+        "repo_id": "5CD-AI/Vietnamese-Intel-orca_dpo_pairs-gg-translated",
+        "downloads": 72,
+        "likes": 36
+      },
+      {
+        "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+        "downloads": 7456,
+        "likes": 32
+      },
+      {
+        "repo_id": "multilingual/orca_dpo_pairs",
+        "downloads": 514,
+        "likes": 20
+      }
+    ]
+  },
+  {
+    "search": "ultrafeedback",
+    "sort": "downloads",
+    "direction": -1,
+    "limit": 10,
+    "results": [
+      {
+        "repo_id": "HuggingFaceH4/ultrafeedback_binarized",
+        "downloads": 27839,
+        "likes": 363
+      },
+      {
+        "repo_id": "openbmb/UltraFeedback",
+        "downloads": 13179,
+        "likes": 450
+      },
+      {
+        "repo_id": "argilla/ultrafeedback-binarized-preferences-cleaned",
+        "downloads": 11779,
+        "likes": 177
+      },
+      {
+        "repo_id": "argilla/ultrafeedback-binarized-preferences-cleaned-kto",
+        "downloads": 6627,
+        "likes": 10
+      },
+      {
+        "repo_id": "ai2-adapt-dev/ultrafeedback-small",
+        "downloads": 6509,
+        "likes": 0
+      },
+      {
+        "repo_id": "trl-lib/ultrafeedback_binarized",
+        "downloads": 6265,
+        "likes": 29
+      },
+      {
+        "repo_id": "YYYYYYibo/ultrafeedback_binarized_imp_sam_minpi_2_part_2",
+        "downloads": 2786,
+        "likes": 0
+      },
+      {
+        "repo_id": "allenai/ultrafeedback_binarized_cleaned",
+        "downloads": 2349,
+        "likes": 74
+      },
+      {
+        "repo_id": "YYYYYYibo/ultrafeedback_binarized_imp_sam_1_minpi_1_part_2",
+        "downloads": 2157,
+        "likes": 0
+      },
+      {
+        "repo_id": "RLHFlow/UltraFeedback-preference-standard",
+        "downloads": 1108,
+        "likes": 16
+      }
+    ]
+  },
+  {
+    "search": "ultrafeedback",
+    "sort": "likes",
+    "direction": -1,
+    "limit": 5,
+    "results": [
+      {
+        "repo_id": "openbmb/UltraFeedback",
+        "downloads": 13179,
+        "likes": 450
+      },
+      {
+        "repo_id": "HuggingFaceH4/ultrafeedback_binarized",
+        "downloads": 27839,
+        "likes": 363
+      },
+      {
+        "repo_id": "argilla/ultrafeedback-binarized-preferences-cleaned",
+        "downloads": 11779,
+        "likes": 177
+      },
+      {
+        "repo_id": "argilla/ultrafeedback-binarized-preferences",
+        "downloads": 333,
+        "likes": 86
+      },
+      {
+        "repo_id": "allenai/ultrafeedback_binarized_cleaned",
+        "downloads": 2349,
+        "likes": 74
+      }
+    ]
+  },
+  {
+    "search": "dpo",
+    "sort": "downloads",
+    "direction": -1,
+    "limit": 10,
+    "results": [
+      {
+        "repo_id": "yyyzzzzyyy/MGM-DPO_VCIP",
+        "downloads": 45220,
+        "likes": 0
+      },
+      {
+        "repo_id": "allenai/Dolci-DPO-Model-Response-Pool",
+        "downloads": 16440,
+        "likes": 7
+      },
+      {
+        "repo_id": "arcee-ai/distilabel-intel-orca-dpo-pairs-binarized",
+        "downloads": 10459,
+        "likes": 1
+      },
+      {
+        "repo_id": "argilla/distilabel-intel-orca-dpo-pairs",
+        "downloads": 9893,
+        "likes": 188
+      },
+      {
+        "repo_id": "argilla/distilabel-capybara-dpo-7k-binarized",
+        "downloads": 9218,
+        "likes": 193
+      },
+      {
+        "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+        "downloads": 7456,
+        "likes": 32
+      },
+      {
+        "repo_id": "themohal/saraiki-dpo-sft-dataset",
+        "downloads": 4739,
+        "likes": 0
+      },
+      {
+        "repo_id": "gijl/style-dpo",
+        "downloads": 3891,
+        "likes": 3
+      },
+      {
+        "repo_id": "Intel/orca_dpo_pairs",
+        "downloads": 3233,
+        "likes": 336
+      },
+      {
+        "repo_id": "laion/laion-voice-profiles-dpo",
+        "downloads": 2997,
+        "likes": 0
+      }
+    ]
+  },
+  {
+    "search": "dpo",
+    "sort": "likes",
+    "direction": -1,
+    "limit": 5,
+    "results": [
+      {
+        "repo_id": "Intel/orca_dpo_pairs",
+        "downloads": 3233,
+        "likes": 336
+      },
+      {
+        "repo_id": "mlabonne/orpo-dpo-mix-40k",
+        "downloads": 891,
+        "likes": 318
+      },
+      {
+        "repo_id": "HumanLLMs/Human-Like-DPO-Dataset",
+        "downloads": 1545,
+        "likes": 275
+      },
+      {
+        "repo_id": "argilla/distilabel-capybara-dpo-7k-binarized",
+        "downloads": 9218,
+        "likes": 193
+      },
+      {
+        "repo_id": "CyberNative/Code_Vulnerability_Security_DPO",
+        "downloads": 2842,
+        "likes": 193
+      }
+    ]
+  },
+  {
+    "search": "instruct",
+    "sort": "downloads",
+    "direction": -1,
+    "limit": 10,
+    "results": [
+      {
+        "repo_id": "ise-uiuc/Magicoder-OSS-Instruct-75K",
+        "downloads": 58976,
+        "likes": 185
+      },
+      {
+        "repo_id": "InnovatorLab/Innovator-VL-Instruct-46M",
+        "downloads": 49853,
+        "likes": 18
+      },
+      {
+        "repo_id": "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+        "downloads": 45814,
+        "likes": 112
+      },
+      {
+        "repo_id": "mvp-lab/LLaVA-OneVision-1.5-Instruct-Data",
+        "downloads": 44506,
+        "likes": 91
+      },
+      {
+        "repo_id": "m-a-p/CodeFeedback-Filtered-Instruction",
+        "downloads": 31839,
+        "likes": 224
+      },
+      {
+        "repo_id": "wyu1/Leopard-Instruct",
+        "downloads": 29942,
+        "likes": 64
+      },
+      {
+        "repo_id": "iamtarun/python_code_instructions_18k_alpaca",
+        "downloads": 28798,
+        "likes": 368
+      },
+      {
+        "repo_id": "MAmmoTH-VL/MAmmoTH-VL-Instruct-12M",
+        "downloads": 26973,
+        "likes": 67
+      },
+      {
+        "repo_id": "ise-uiuc/Magicoder-Evol-Instruct-110K",
+        "downloads": 26522,
+        "likes": 200
+      },
+      {
+        "repo_id": "likaixin/InstructCoder",
+        "downloads": 17920,
+        "likes": 18
+      }
+    ]
+  },
+  {
+    "search": "instruct",
+    "sort": "likes",
+    "direction": -1,
+    "limit": 5,
+    "results": [
+      {
+        "repo_id": "BAAI/Infinity-Instruct",
+        "downloads": 14881,
+        "likes": 771
+      },
+      {
+        "repo_id": "liuhaotian/LLaVA-Instruct-150K",
+        "downloads": 15981,
+        "likes": 651
+      },
+      {
+        "repo_id": "iamtarun/python_code_instructions_18k_alpaca",
+        "downloads": 28798,
+        "likes": 368
+      },
+      {
+        "repo_id": "WizardLMTeam/WizardLM_evol_instruct_V2_196k",
+        "downloads": 2162,
+        "likes": 261
+      },
+      {
+        "repo_id": "nickrosh/Evol-Instruct-Code-80k-v1",
+        "downloads": 6956,
+        "likes": 261
+      }
+    ]
+  },
+  {
+    "search": "mix",
+    "sort": "downloads",
+    "direction": -1,
+    "limit": 10,
+    "results": [
+      {
+        "repo_id": "allenai/MolmoAct-Midtraining-Mixture",
+        "downloads": 81466,
+        "likes": 11
+      },
+      {
+        "repo_id": "harborframework/harbor-mix",
+        "downloads": 70518,
+        "likes": 5
+      },
+      {
+        "repo_id": "allenai/dolma3_mix-6T-1025-7B",
+        "downloads": 63083,
+        "likes": 60
+      },
+      {
+        "repo_id": "Linzhan/Mixamo-Animations-Characters",
+        "downloads": 39270,
+        "likes": 15
+      },
+      {
+        "repo_id": "open-r1/Mixture-of-Thoughts",
+        "downloads": 38831,
+        "likes": 352
+      },
+      {
+        "repo_id": "allenai/tulu-3-sft-mixture",
+        "downloads": 38530,
+        "likes": 288
+      },
+      {
+        "repo_id": "allenai/dolma3_mix-6T",
+        "downloads": 35081,
+        "likes": 43
+      },
+      {
+        "repo_id": "hausmer/tg-channels-mixed-clean",
+        "downloads": 35073,
+        "likes": 1
+      },
+      {
+        "repo_id": "mixed-modality-search/MixBench25",
+        "downloads": 25351,
+        "likes": 0
+      },
+      {
+        "repo_id": "allenai/olmo-mix-1124",
+        "downloads": 25032,
+        "likes": 93
+      }
+    ]
+  },
+  {
+    "search": "mix",
+    "sort": "likes",
+    "direction": -1,
+    "limit": 5,
+    "results": [
+      {
+        "repo_id": "open-r1/Mixture-of-Thoughts",
+        "downloads": 38831,
+        "likes": 352
+      },
+      {
+        "repo_id": "mlabonne/orpo-dpo-mix-40k",
+        "downloads": 891,
+        "likes": 318
+      },
+      {
+        "repo_id": "allenai/tulu-3-sft-mixture",
+        "downloads": 38530,
+        "likes": 288
+      },
+      {
+        "repo_id": "argilla/dpo-mix-7k",
+        "downloads": 594,
+        "likes": 184
+      },
+      {
+        "repo_id": "allenai/olmOCR-mix-0225",
+        "downloads": 1341,
+        "likes": 179
+      }
+    ]
+  },
+  {
+    "search": null,
+    "sort": "downloads",
+    "direction": -1,
+    "limit": 30,
+    "results": [
+      {
+        "repo_id": "IaLoverSpaghetti/LocaIAinHTML",
+        "downloads": 3978640,
+        "likes": 3
+      },
+      {
+        "repo_id": "huggingface/documentation-images",
+        "downloads": 3571704,
+        "likes": 277
+      },
+      {
+        "repo_id": "neashton/windsorml",
+        "downloads": 3078952,
+        "likes": 10
+      },
+      {
+        "repo_id": "Salesforce/wikitext",
+        "downloads": 3025320,
+        "likes": 871
+      },
+      {
+        "repo_id": "tropos-labs/eigen-face-dataset-256",
+        "downloads": 2938305,
+        "likes": 8
+      },
+      {
+        "repo_id": "allenai/objaverse",
+        "downloads": 2707513,
+        "likes": 528
+      },
+      {
+        "repo_id": "axisrobotics/Franka-Datasets-v2",
+        "downloads": 1985572,
+        "likes": 3
+      },
+      {
+        "repo_id": "DAGroup-PKU/Open-HumanWAM-50K",
+        "downloads": 1687459,
+        "likes": 39
+      },
+      {
+        "repo_id": "nicoboou/IDRCell100k",
+        "downloads": 1662305,
+        "likes": 18
+      },
+      {
+        "repo_id": "Osamap3/PSP_ph",
+        "downloads": 1637270,
+        "likes": 6
+      },
+      {
+        "repo_id": "OPR-Project/OxfordRobotCar_OpenPlaceRecognition",
+        "downloads": 1484949,
+        "likes": 11
+      },
+      {
+        "repo_id": "openai/gsm8k",
+        "downloads": 1479094,
+        "likes": 2245
+      },
+      {
+        "repo_id": "3dcodeverse/3dcodeverse-2m",
+        "downloads": 1436509,
+        "likes": 86
+      },
+      {
+        "repo_id": "agibot-world/AgiBotWorld2026",
+        "downloads": 1358921,
+        "likes": 140
+      },
+      {
+        "repo_id": "ayuo/hd_tmp",
+        "downloads": 1348164,
+        "likes": 48
+      },
+      {
+        "repo_id": "nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim",
+        "downloads": 1296362,
+        "likes": 297
+      },
+      {
+        "repo_id": "tasl-lab/uniocc",
+        "downloads": 1209881,
+        "likes": 48
+      },
+      {
+        "repo_id": "xlangai/ubuntu_osworld_file_cache",
+        "downloads": 1145311,
+        "likes": 75
+      },
+      {
+        "repo_id": "ryanmarten/OpenThoughts-1k-sample",
+        "downloads": 1130838,
+        "likes": 77
+      },
+      {
+        "repo_id": "xlangai/osworld_v2_assets",
+        "downloads": 1114658,
+        "likes": 26
+      },
+      {
+        "repo_id": "spark-school/school-corpus",
+        "downloads": 1085478,
+        "likes": 1
+      },
+      {
+        "repo_id": "roisincrtai/ptb-xl-1.0.3",
+        "downloads": 1075427,
+        "likes": 4
+      },
+      {
+        "repo_id": "filapro/cad-recode-v1.5",
+        "downloads": 1029777,
+        "likes": 16
+      },
+      {
+        "repo_id": "nvidia/simready-assets",
+        "downloads": 1027338,
+        "likes": 2030
+      },
+      {
+        "repo_id": "challenge-2026/challenge_data",
+        "downloads": 973142,
+        "likes": 17
+      },
+      {
+        "repo_id": "banned-historical-archives/banned-historical-archives",
+        "downloads": 970750,
+        "likes": 123
+      },
+      {
+        "repo_id": "HennyPr/ps2_hf2",
+        "downloads": 896773,
+        "likes": 48
+      },
+      {
+        "repo_id": "k9cli/video-vec2wav2-tokenizer-2",
+        "downloads": 880711,
+        "likes": 32
+      },
+      {
+        "repo_id": "allenai/c4",
+        "downloads": 834714,
+        "likes": 709
+      },
+      {
+        "repo_id": "Dagonulca/figofigofigofigo",
+        "downloads": 833324,
+        "likes": 36
+      }
+    ]
+  }
+]
