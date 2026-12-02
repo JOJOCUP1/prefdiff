@@ -18,26 +18,24 @@
     "0.3.0": {
       "artifacts": {
         "prefdiff-0.3.0-py3-none-any.whl": {
-          "sha256": "45415062bb75039478a48c12831ce96de0e0719de657aa0bdc15f14166c77f86",
-          "bytes": 9172921
+          "sha256": "f4e5ef61d3f8b10607c818b45cb102d4e6b63cba56637dc52bb410260af49d3a",
+          "bytes": 9172917
         },
         "prefdiff-0.3.0.tar.gz": {
-          "sha256": "f8c628d0522292100716178a11afeca2555f1ca3b640dd6011afd0cca0acead8",
-          "bytes": 10708697
+          "sha256": "9ff9cfc36cf6c1ac9420a695a64a8a19d16db7207ab25da5ae407d144a7290d6",
+          "bytes": 10709010
         }
       },
       "twine_check": "passed",
       "archive_scope": "passed",
-      "source_commit": "e353480ab63776870f396abe5eea3b53eab160a2",
+      "source_commit": "f700d98ee3cb53cb548f0d8285eea0251b521dd6",
       "clean_python": "3.11",
       "installed_version": "0.3.0",
       "installed_catalog_entries": 52344,
       "installed_orca_old_matches": 1,
       "pip_check": "passed",
       "duckdb_installed": false,
-      "pypi_install": "not run: PYPI_TOKEN absent; package endpoint returned 404",
-      "metadata_headline": "Strict Tier 1 and Tier 2; loose count lower down",
-      "runtime_and_registry_members_unchanged": true
+      "pypi_install": "not run: PYPI_TOKEN absent; package endpoint returned 404"
     }
   }
 }
