@@ -4,15 +4,15 @@
       "revision": "83b4615b4141d3f1b3e68de21f62994d9cfd7e12",
       "draft": "mlabonne-chatml-dpo-pairs.md",
       "discussion_url": null,
-      "status": "skipped",
-      "reason": "HF_TOKEN is not set"
+      "status": "blocked",
+      "reason": "Hugging Face CLI is not logged in; browser token creation was blocked"
     },
     "jan-hq/bagel_dpo_binarized": {
       "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
       "draft": "jan-hq-bagel-dpo-binarized.md",
       "discussion_url": null,
-      "status": "skipped",
-      "reason": "HF_TOKEN is not set"
+      "status": "blocked",
+      "reason": "Hugging Face CLI is not logged in; browser token creation was blocked"
     },
     "GenRM/orca_dpo_pairs-Intel": {
       "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
@@ -25,8 +25,8 @@
       "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
       "draft": "huggingfaceh4-orca-dpo-pairs.md",
       "discussion_url": null,
-      "status": "skipped",
-      "reason": "HF_TOKEN is not set"
+      "status": "blocked",
+      "reason": "Hugging Face CLI is not logged in; browser token creation was blocked"
     },
     "Sharathhebbar24/orca_dpo_pairs": {
       "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",

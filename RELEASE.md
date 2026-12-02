@@ -1,146 +1,100 @@
 # Release status
 
-Version **0.3.0 is prepared, not published**, 2026-12-02. The existing public
-release is [GitHub v0.2.0](https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.2.0).
-There is no verified PyPI release URL: the package endpoint returned 404 during
-the initial 0.3.0 preparation. Install the current source checkout with `python -m pip install .`.
+Version **0.3.0 is published on GitHub**, 2026-12-02. PyPI and Hugging Face
+publication remain blocked by missing credentials and unavailable browser automation.
 
-The [strict summary](eval/HUB_TIERS.md) has five Tier 1 preference datasets and
-three Tier 2 evaluation copies. The historical 22-of-43 inventory is retained
-with its weak-match breakdown, rather than used as the headline.
+## Published URLs
+
+- [GitHub v0.3.0 release and changelog](https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.3.0)
+- [0.3.0 wheel](https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.0/prefdiff-0.3.0-py3-none-any.whl)
+- [0.3.0 source archive](https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.0/prefdiff-0.3.0.tar.gz)
+
+GitHub reports SHA-256 digests matching the committed [package checks](eval/package_checks.json)
+for both assets. Keep these exact files for the eventual PyPI upload.
 
 ## Verified locally
 
-- 418 tests passed; one opt-in network test skipped. The earlier Orca precision
-  and recall remain 100%, with 1,966 recorded swaps and no false positives.
-- Both 0.2.0 and 0.3.0 wheels/source archives passed Twine checks. Package scope
-  inspection excludes caches, credentials, raw inputs and full report outputs.
-  The 0.3.0 wheel includes all five checksummed catalogs, 52,344 entries total.
-- A separate Python 3.11 environment installed the 0.3.0 wheel and dependencies.
+- 418 tests passed; one opt-in network test skipped after the release preparation changes.
+- The README description is directly below the title. Repo-local Git author name
+  is `Mate Jojua`; the configured email is unchanged. Commits were pushed normally.
+- The rebuilt wheel and source archive passed `twine check` and archive inspection.
+  The wheel includes all five checksummed catalogs, 52,344 entries total.
+- A fresh Python 3.11 environment installed the local wheel and dependencies.
   Imports resolve to its site-packages, version is 0.3.0, `pip check` passes,
-  and DuckDB is absent. Installed doctor finds the expected one old Orca match
-  in a pinned source-row smoke check. CLI help and report outputs were checked.
-- [Package checks and artifact SHA-256 values](eval/package_checks.json) record
-  the inspected files. This is a local-wheel install, not a PyPI install.
-- [The complete Hub audit](eval/HUB_AUDIT.md) includes zero results, partial
-  coverage, exclusions and resource limits. [KTO verification](eval/KTO_CHECK.md)
-  independently excludes every negative label from old-match coordinates.
-- [The TRL review](eval/TRL_EDITS.md) verifies all 15 Alpaca edit overlaps and
-  equality with the newer H4 multiset of 63,135 normalized preference identities.
-  TRL has zero old UltraFeedback matches and 1,981 fixed matches.
-- The GenRM and Zangs [prepared proposals](eval/proposals.json) each update
-  1,966 rows and leave zero unambiguous old-version matches. No PR was opened.
+  and DuckDB is absent. Installed `doctor` finds the expected one old Orca match
+  from a pinned source row. JSON, CSV, HTML and CLI help were checked.
+- PyPI's 0.3.0 JSON endpoint returned HTTP 404. Installation from PyPI has not
+  been verified; the README retains `python -m pip install .`.
+
+The [strict summary](eval/HUB_TIERS.md) has five Tier 1 preference datasets and
+three Tier 2 evaluation copies. The loose 22-of-43 inventory remains lower down,
+with its weak-match breakdown. The original Orca precision and recall remain
+100%, recovering 1,966 recorded swaps with no false positives. SQL gives the
+same classifications and is faster. No GPU training effect has been measured.
 
 ## Publication status
 
-At the start of this run, `PYPI_TOKEN`, `HF_TOKEN` and `GITHUB_TOKEN` were absent
-from the process and persistent user/machine environment. No values were saved
-or printed, and publication did not fall back to cached credentials. The
-configured Git transport can still push source commits; it does not substitute
-for the named-token requirement on the actions below.
+The current request explicitly authorized browser credentials and existing CLI
+authentication. GitHub CLI was already authenticated as `JOJOCUP1` and published
+the release. Hugging Face CLI reports not logged in, and twine has no saved PyPI
+credential. No token was created, printed or committed.
 
-| Deliverable | Status and reason |
+The browser connector timed out. Desktop Computer Use then stopped because it
+could not reliably determine Opera's current URL. Browser automation could not
+continue in this turn, so it could not create the requested tokens.
+
+| Deliverable | Status |
 | --- | --- |
-| PyPI 0.2.0 and 0.3.0 | Not uploaded: PYPI_TOKEN absent; install from PyPI unverified |
-| GitHub 0.3.0 release | Not created: GITHUB_TOKEN absent |
-| Orca Hub registry and typed catalog | Prepared locally; HF_TOKEN absent |
-| H4 Orca, Mlabonne and Bagel discussions | Three drafts selected; HF_TOKEN absent |
-| Other four discussion drafts | Skipped this round by request |
-| GenRM and Zangs Hub PRs | Two corrected copies prepared; HF_TOKEN absent |
-| TRL and Axolotl feature issues | Drafts and prior-issue search saved; GITHUB_TOKEN absent |
-| Watcher Space | Prepared, not deployed: HF_TOKEN absent; free CPU account eligibility must be checked |
-| HF community article | [Ready-to-paste Markdown](docs/blog_hf.md); not published without account authorization |
-| LinkedIn, Show HN, Reddit and X | Updated files only, as requested |
-| T4 training experiment | [Colab notebook](https://colab.research.google.com/github/JOJOCUP1/prefdiff/blob/main/experiments/dpo_effect/colab.ipynb) prepared; no GPU run or measured training effects |
+| GitHub 0.3.0 with changelog, wheel and sdist | Published; links above |
+| PyPI 0.3.0 | Not uploaded; API token unavailable |
+| Clean `pip install prefdiff==0.3.0` | Not run against PyPI; local-wheel smoke passed |
+| All five Hub registries and legacy Orca export | Prepared locally; Hugging Face authentication unavailable |
+| H4 Orca, Mlabonne and Bagel discussions | Current drafts committed; no discussions posted |
+| Other four discussion drafts | Not selected for this round |
 
-No new public discussion, PR, issue, registry, Space or article URL exists from
-this run. [Outreach status](outreach/STATUS.md) records the individual targets.
-No entire requested registry was skipped; [KNOWN_FIXES.md](eval/KNOWN_FIXES.md)
-explains the unreliable subsets excluded from each family.
+The selected discussions report 1,966 Tier 1 rows in H4 Orca, 1,966 in Mlabonne,
+and 3,670 in Bagel: 2,136 reversals plus 1,534 chosen-answer changes. Bagel's nine
+Alpaca edits are excluded. [Outreach status](outreach/STATUS.md) records each target.
 
 ## Remaining commands
 
-Run from the repository root in an environment where the needed named tokens
-are already configured. Never put token values into shell history or files.
-Install the local tools first:
+Once the requested credentials are available, use the checked GitHub assets in
+`outputs/releases/0.3.0/`. The helpers accept `PYPI_TOKEN` and `HF_TOKEN` through
+the environment; never put token values in commands, logs or committed files.
 
 ```powershell
-python -m pip install -e ".[dev,eval]"
-python -m pip install build twine
-python -m pytest -q
-```
-
-The checked artifacts are already in ignored `outputs/releases/0.2.0/` and
-`outputs/releases/0.3.0/` in this workspace. The publisher verifies their
-committed checksums. On another checkout, obtain those exact artifacts from this
-workspace; a rebuild requires rerunning package checks and committing the new
-checksums. Do not silently substitute different bytes.
-
-```powershell
-python -m scripts.release_tasks pypi --version 0.2.0
-python -m venv outputs/pypi020
-& outputs/pypi020/Scripts/python.exe -m pip install prefdiff==0.2.0
-& outputs/pypi020/Scripts/prefdiff.exe version
-& outputs/pypi020/Scripts/python.exe -m pip check
-
-python -m scripts.release_tasks orca-registry
-python -m scripts.release_tasks registry
-python scripts/post_outreach.py
-python -m scripts.release_tasks proposals
-python -m scripts.release_tasks issues
-python -m scripts.release_tasks space
-
 python -m scripts.release_tasks pypi --version 0.3.0
 python -m venv outputs/pypi030
 & outputs/pypi030/Scripts/python.exe -m pip install prefdiff==0.3.0
 & outputs/pypi030/Scripts/prefdiff.exe version
 & outputs/pypi030/Scripts/python.exe -m pip check
-python -m scripts.release_tasks github-release --version 0.3.0
+
+python -m scripts.release_tasks registry
+python -m scripts.release_tasks orca-registry
+python scripts/post_outreach.py
 ```
 
-Each publisher verifies committed results and passing tests. The shared gate
-waits at least two minutes after each public action, records pending submissions
-before sending, avoids duplicate destinations, and halts after a rate limit.
-Do not reset an uncertain submission until its destination has been inspected.
-Existing related reports conservatively suppress proposals and discussions.
-Actual successful URLs are recorded in `outreach/publications.json`, this file
-and `outreach/STATUS.md`. Switch the README install line only after the clean
-PyPI installation succeeds.
+After the clean PyPI install succeeds, change the README install line to
+`pip install prefdiff`. Add only verified publication URLs to this file and
+`outreach/STATUS.md`, then commit and push. Do not upload a rebuilt 0.3.0 under
+the same filenames after publishing these assets.
 
-The two proposal copies already exist here. To reproduce them on a new checkout:
+Publishers verify committed results and passing tests, check for earlier related
+reports, wait two minutes between public actions and stop on a rate limit.
+An uncertain submission must be inspected before retrying. No duplicate
+discussion, PR or issue should be opened.
 
-```powershell
-python -m eval.prepare_proposals --cache-dir .cache/huggingface
-git add eval/proposals.json
-git commit -m "Record regenerated proposal checksums"
-```
+## Earlier work
 
-The Space helper deploys only CPU Basic and leaves `PREFDIFF_POST=0`. After
-reviewing dry-run logs, configure a restricted `HF_TOKEN` secret yourself in
-Space settings. Enable `PREFDIFF_POST=1` only after all other publishers finish;
-do not run them concurrently. [Current Hub documentation](https://huggingface.co/docs/hub/spaces-overview)
-describes account-plan eligibility for compute Spaces. [Free CPU Spaces sleep](https://huggingface.co/docs/hub/spaces-gpus#sleep-time),
-so this is not guaranteed continuous monitoring. No paid plan or hardware was
-requested. Its watchlist is limited to already audited repositories and paths.
+The [GitHub 0.2.0 release](https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.2.0)
+and its [six-job CI](https://github.com/JOJOCUP1/prefdiff/actions/runs/46790994658)
+remain available. The [manual network run](https://github.com/JOJOCUP1/prefdiff/actions/runs/46789137462)
+passed the reusable action smoke test. [Scale results](eval/SCALE.md) include
+both the completed two-million-row run and the unsuccessful smaller-memory attempt.
 
-For the community article, use the official editor after checking your account
-for an earlier copy and waiting two minutes after the last public action:
-
-```powershell
-Get-Content -Raw docs/blog_hf.md | Set-Clipboard
-Start-Process 'https://huggingface.co/new-blog'
-```
-
-Paste and preview the prepared article, publish once, then record its actual URL
-in this file and `outreach/STATUS.md`. Stop if any service rate-limits an action.
-LinkedIn, Show HN, Reddit and X drafts remain manual files under `launch/`.
-
-## Earlier release checks
-
-The public 0.2.0 release passed six OS/Python jobs in [release-tag CI](https://github.com/JOJOCUP1/prefdiff/actions/runs/46790994658).
-The earlier [manual network run](https://github.com/JOJOCUP1/prefdiff/actions/runs/46789137462)
-also passed the reusable action smoke test: 12,857 unchanged identities, two
-equal-answer ambiguities and zero reversals on identical Intel revisions.
-The [scale check](eval/SCALE.md) completed at two million rows per revision;
-its earlier unsuccessful 128 MB attempt remains disclosed. No GPU training
-experiment has been run locally.
+The GenRM and Zangs [prepared proposals](eval/proposals.json), TRL/Axolotl issue
+drafts, watcher Space and [community article](docs/blog_hf.md) remain unpublished.
+Social drafts remain under `launch/`. The [Colab recipe](https://colab.research.google.com/github/JOJOCUP1/prefdiff/blob/main/experiments/dpo_effect/colab.ipynb)
+has not produced a GPU training result. [Registry evidence and exclusions](eval/KNOWN_FIXES.md),
+[the complete Hub audit](eval/HUB_AUDIT.md), [KTO verification](eval/KTO_CHECK.md)
+and [all 15 TRL edit overlaps](eval/TRL_EDITS.md) retain their measured scope.
