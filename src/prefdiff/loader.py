@@ -4,9 +4,16 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 from typing import Iterator
+
+
+def _validate_score(value: object) -> None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or (
+            isinstance(value, float) and not math.isfinite(value)):
+        raise ValueError("Preference scores must be finite numbers, not booleans")
 
 
 @dataclass(frozen=True)
@@ -16,6 +23,25 @@ class Record:
     rejected: str
     source: str
     row_index: int
+    chosen_score: int | float | None = None
+    rejected_score: int | float | None = None
+
+    def __post_init__(self) -> None:
+        if self.chosen_score is None and self.rejected_score is None:
+            return
+        _validate_score(self.chosen_score)
+        _validate_score(self.rejected_score)
+        if self.chosen_score < self.rejected_score:
+            chosen, rejected = self.chosen, self.rejected
+            chosen_score, rejected_score = self.chosen_score, self.rejected_score
+            object.__setattr__(self, "chosen", rejected)
+            object.__setattr__(self, "rejected", chosen)
+            object.__setattr__(self, "chosen_score", rejected_score)
+            object.__setattr__(self, "rejected_score", chosen_score)
+
+    @property
+    def tied_scores(self) -> bool:
+        return self.chosen_score is not None and self.chosen_score == self.rejected_score
 
 
 @dataclass(frozen=True)
@@ -24,23 +50,37 @@ class ColumnMapping:
     chosen: str
     rejected: str
     extraction: str = "text"
+    chosen_score: str | None = None
+    rejected_score: str | None = None
+    context: str = "last_turn"
 
     def __post_init__(self) -> None:
         if self.extraction not in {"text", "chat_last_turn", "chatml_prompt", "chatml_messages", "text_end_tokens"}:
             raise ValueError("extraction must be text, chat_last_turn, chatml_prompt, chatml_messages or text_end_tokens")
         if self.extraction == "chat_last_turn" and self.prompt is not None:
             raise ValueError("chat_last_turn derives its prompt; omit the prompt column")
-        names = (self.chosen, self.rejected) if self.extraction == "chat_last_turn" else (self.prompt, self.chosen, self.rejected)
+        if self.context not in {"last_turn", "full"}:
+            raise ValueError("context must be last_turn or full")
+        if self.context == "full" and self.extraction != "chat_last_turn":
+            raise ValueError("Full context requires chat_last_turn message arrays")
+        if (self.chosen_score is None) != (self.rejected_score is None):
+            raise ValueError("Map both chosen_score and rejected_score, or neither")
+        names = self.columns
         if any(not isinstance(name, str) or not name.strip() for name in names):
             raise ValueError("Mapped column names must be nonempty strings")
         if len(set(names)) != len(names):
             raise ValueError("Map preference fields to distinct columns")
 
     @property
-    def columns(self) -> list[str]:
+    def text_columns(self) -> list[str]:
         if self.extraction == "chat_last_turn":
             return [self.chosen, self.rejected]
         return [self.prompt, self.chosen, self.rejected]
+
+    @property
+    def columns(self) -> list[str]:
+        scores = [] if self.chosen_score is None else [self.chosen_score, self.rejected_score]
+        return self.text_columns + scores
 
 
 @dataclass(frozen=True)
@@ -59,23 +99,33 @@ def load_mapping(path: str | Path) -> ColumnMapping:
     required = {"chosen", "rejected"}
     if values.get("extraction", "text") != "chat_last_turn":
         required.add("prompt")
-    if not required <= values.keys() or not values.keys() <= required | {"extraction"}:
-        raise ValueError("Column mapping must contain the selected preference columns and optional extraction")
+    if not required <= values.keys() or not values.keys() <= required | {"extraction", "chosen_score", "rejected_score", "context"}:
+        raise ValueError("Column mapping must contain preference columns and optional extraction, scores and context")
     values.setdefault("prompt", None)
     return ColumnMapping(**values)
 
 
-def _chat_turn(value: object, column: str) -> tuple[str, str]:
+def _chat_turn(value: object, column: str, context: str = "last_turn") -> tuple[str, str]:
     if not isinstance(value, list) or not value:
         raise ValueError(f"column {column!r} must be a nonempty message array")
     for index, message in enumerate(value):
         if not isinstance(message, dict) or not isinstance(message.get("role"), str) or not isinstance(message.get("content"), str):
             raise ValueError(f"column {column!r}, message {index}: role and content must be strings")
-    if value[-1]["role"] != "assistant":
+    if context == "full":
+        from .identity import normalize
+
+        roles = [normalize(message["role"]) for message in value]
+    else:
+        roles = [message["role"] for message in value]
+    if roles[-1] != "assistant":
         raise ValueError(f"column {column!r}: final message must be an assistant turn")
-    user_messages = [message for message in value[:-1] if message["role"] == "user"]
+    user_messages = [message for message, role in zip(value[:-1], roles[:-1]) if role == "user"]
     if not user_messages:
         raise ValueError(f"column {column!r}: no user message before final assistant turn")
+    if context == "full":
+        prompt = json.dumps([[role, normalize(message["content"])] for message, role in zip(value[:-1], roles[:-1])],
+                            ensure_ascii=False, separators=(",", ":"))
+        return prompt, value[-1]["content"]
     return user_messages[-1]["content"], value[-1]["content"]
 
 
@@ -143,16 +193,23 @@ def _record(row: object, mapping: ColumnMapping, source: str, index: int) -> Rec
     for column in mapping.columns:
         if column not in row:
             raise ValueError(f"missing column {column!r}")
+    scores = {}
+    if mapping.chosen_score is not None:
+        for field in ("chosen_score", "rejected_score"):
+            column = getattr(mapping, field)
+            _validate_score(row[column])
+            scores[field] = row[column]
     if mapping.extraction == "chat_last_turn":
         from .identity import normalize
 
-        chosen_prompt, chosen = _chat_turn(row[mapping.chosen], mapping.chosen)
-        rejected_prompt, rejected = _chat_turn(row[mapping.rejected], mapping.rejected)
+        chosen_prompt, chosen = _chat_turn(row[mapping.chosen], mapping.chosen, mapping.context)
+        rejected_prompt, rejected = _chat_turn(row[mapping.rejected], mapping.rejected, mapping.context)
         if normalize(chosen_prompt) != normalize(rejected_prompt):
-            raise ValueError("chosen and rejected final user prompts differ after normalization")
-        return Record(chosen_prompt, chosen, rejected, source, index)
+            scope = "full contexts" if mapping.context == "full" else "final user prompts"
+            raise ValueError(f"chosen and rejected {scope} differ after normalization")
+        return Record(chosen_prompt, chosen, rejected, source, index, **scores)
     values = []
-    for column in mapping.columns:
+    for column in mapping.text_columns:
         value = row[column]
         if not isinstance(value, str):
             raise ValueError(f"column {column!r} must be a string")
@@ -166,7 +223,7 @@ def _record(row: object, mapping: ColumnMapping, source: str, index: int) -> Rec
         values = [_end_token_prompt(values[0]),
                   _strip_end_token(values[1], "<|im_end|>\n"),
                   _strip_end_token(values[2], "<|im_end|>\n")]
-    return Record(*values, source=source, row_index=index)
+    return Record(*values, source=source, row_index=index, **scores)
 
 
 def _invalid(source: str, index: int, reason: str, unparseable: list[UnparseableRow] | None) -> None:

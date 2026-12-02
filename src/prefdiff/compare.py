@@ -45,11 +45,12 @@ class Comparison:
 
     def summary(self) -> dict:
         counts = Counter(f.classification for f in self.findings)
+        classes = CLASSES + tuple(name for name in ("edited_same", "edited_and_reversed") if counts[name])
         return {
             "old_rows": self.old_rows,
             "new_rows": self.new_rows,
             "pair_keys": len(self.findings),
-            "counts": {name: counts[name] for name in CLASSES},
+            "counts": {name: counts[name] for name in classes},
             "ambiguous_old_rows": sum(len(f.old) for f in self.findings if f.classification == "ambiguous"),
             "ambiguous_new_rows": sum(len(f.new) for f in self.findings if f.classification == "ambiguous"),
         }
@@ -83,8 +84,10 @@ def compare_indexes(old: DatasetIndex, new: DatasetIndex) -> Comparison:
             reasons.append("duplicate_identity_old")
         if len(new_rows) > 1:
             reasons.append("duplicate_identity_new")
-        if representative.orientation is None:
+        if representative.chosen_hash == representative.rejected_hash:
             reasons.append("identical_answers")
+        if any(row.record.tied_scores for row in old_rows + new_rows):
+            reasons.append("tied_scores")
         if reasons:
             classification = "ambiguous"
         elif not old_rows:

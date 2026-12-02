@@ -125,7 +125,10 @@ def check_registry_records(
             status = "not_present"
         elif len(matches) > 1:
             status = "ambiguous"
-            reasons = ("duplicate_identity_downstream",)
+            reasons = ("duplicate_identity_downstream",) + (("tied_scores",) if any(row.record.tied_scores for row in matches) else ())
+        elif matches[0].record.tied_scores:
+            status = "ambiguous"
+            reasons = ("tied_scores",)
         elif matches[0].identity.chosen_hash == entry.old_chosen_hash:
             status = "contains_old_orientation"
         elif matches[0].identity.chosen_hash == entry.new_chosen_hash:

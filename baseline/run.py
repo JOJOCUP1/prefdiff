@@ -25,6 +25,8 @@ def quote_string(value: str) -> str:
 
 
 def file_projection(path: str | Path, mapping: ColumnMapping, side: str) -> str:
+    if mapping.extraction != "text" or mapping.chosen_score is not None:
+        raise ValueError("The SQL baseline accepts unscored flat text mappings only")
     path = Path(path).absolute()
     fields = [mapping.prompt, mapping.chosen, mapping.rejected]
     if path.suffix.lower() == ".parquet":
@@ -57,11 +59,12 @@ def connect_records(old: Iterable[Record], new: Iterable[Record]) -> duckdb.Duck
     """Use small in-memory fixtures without involving the scanner's identity code."""
     import pyarrow as pa
 
-    rows = [
-        {"side": side, "prompt": r.prompt, "chosen": r.chosen, "rejected": r.rejected}
-        for side, records in [("old", old), ("new", new)]
-        for r in records
-    ]
+    rows = []
+    for side, records in [("old", old), ("new", new)]:
+        for record in records:
+            if record.chosen_score is not None:
+                raise ValueError("The SQL baseline accepts unscored flat text mappings only")
+            rows.append({"side": side, "prompt": record.prompt, "chosen": record.chosen, "rejected": record.rejected})
     schema = pa.schema([(name, pa.string()) for name in ("side", "prompt", "chosen", "rejected")])
     connection = duckdb.connect()
     connection.register("preferences", pa.Table.from_pylist(rows, schema=schema))

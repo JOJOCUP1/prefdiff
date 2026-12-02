@@ -30,6 +30,6 @@ def identify(record: Record) -> Identity:
     rejected_hash = _digest(normalize(record.rejected))
     low, high = sorted((chosen_hash, rejected_hash))
     key = _digest(f"{prompt_hash}:{low}:{high}")
-    orientation = None if low == high else int(chosen_hash == high)
+    orientation = None if low == high or record.tied_scores else int(chosen_hash == high)
     return Identity(key, prompt_hash, chosen_hash, rejected_hash, orientation)
 

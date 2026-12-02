@@ -51,7 +51,10 @@ def check_downstream(
             status = "not_present"
         elif len(matches) > 1:
             status = "ambiguous"
-            reasons = ("duplicate_identity_downstream",)
+            reasons = ("duplicate_identity_downstream",) + (("tied_scores",) if any(row.record.tied_scores for row in matches) else ())
+        elif matches[0].record.tied_scores:
+            status = "ambiguous"
+            reasons = ("tied_scores",)
         elif matches[0].identity.orientation is None:
             status = "ambiguous"
             reasons = ("identical_answers",)
