@@ -1,5 +1,8 @@
 # Decisions
 
+- Public API entry points share the CLI's loading and matching logic. Paths and Hub IDs require explicit mappings; `Record` iterables reject mapping/revision/file options. Library callers keep fail-fast parsing unless they pass an unparseable collector.
+- A registry stores only validated SHA-256 fingerprints and pinned source references. Reject duplicate registry keys, extra text fields, invalid pins and inconsistent key framing or choices. It is not a privacy boundary: public source text can be hashed to recover membership. A registry disagreement with Argilla's LLM re-rating is not an objective error label.
+
 - Normalize with Unicode NFC, then collapse Python Unicode whitespace runs to one ASCII space and trim the ends. Preserve case, punctuation, and wording. NFC avoids compatibility folding that could erase a meaningful distinction.
 - Hash each normalized field with SHA-256. The pair key is SHA-256 of `prompt_hash:smaller_answer_hash:larger_answer_hash`, encoded as ASCII. Digests have fixed length; the colons make the framing explicit. Orientation is stored separately. SHA-256 collisions are assumed negligible.
 - A pair is ambiguous only when its key repeats within either revision or its normalized answers are identical. Repeated prompts are informational notes on the finding. The old prompt-level rule missed 41 swaps whose answer pairs had unique keys; the key already contains both answers, so those matches are exact. Never pair duplicate identities by position or ID.
