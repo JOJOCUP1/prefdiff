@@ -1,0 +1,3 @@
+# Checksummed registry artifacts must retain their exact bytes on checkout.
+registry/*.jsonl -text
+registry/index.json -text
