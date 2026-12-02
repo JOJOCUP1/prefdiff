@@ -128,6 +128,8 @@ def main(argv=None):
     if not os.environ.get(required):
         raise SystemExit(f"Skipped: {required} is not set")
     verify_results(ROOT, ["eval/known_fixes.json", "eval/hub_audit.json", "eval/proposals.json", "registry/index.json"])
+    if not json.loads((ROOT / "eval/hub_audit.json").read_text()).get("complete"):
+        raise SystemExit("Complete and commit the corrected audit before publication")
     gate = PublicationGate(ROOT)
     try:
         if args.task in {"registry", "orca-registry", "proposals", "space"}:
@@ -153,10 +155,11 @@ def main(argv=None):
             sha = command(["git", "rev-parse", "HEAD"])
             url = gate.run("github:release:" + args.version, lambda: command(["gh", "release", "create", "v" + args.version,
                 "--repo", "JOJOCUP1/prefdiff", "--target", sha, "--title", "prefdiff " + args.version,
-                "--notes-file", "CHANGELOG.md", *map(str, artifacts)], env))
+                "--notes-file", "outreach/release030.md" if args.version == "0.3.0" else "CHANGELOG.md", *map(str, artifacts)], env))
             record("release:" + args.version, url)
     except Exception as error:
         if isinstance(error, RateLimited) or getattr(getattr(error, "response", None), "status_code", None) == 429:
+            (ROOT / "outputs").mkdir(parents=True, exist_ok=True)
             (ROOT / "outputs/publication_halt.json").write_text('{"reason":"Service rate limit"}')
         raise SystemExit(f"Publication stopped: {type(error).__name__}; inspect state before retrying") from None
 

@@ -5,6 +5,17 @@ license_link: index.json
 tags:
   - dataset-audit
   - dataset-versions
+configs:
+  - config_name: orca
+    data_files: orca.jsonl
+  - config_name: ultrafeedback
+    data_files: ultrafeedback.jsonl
+  - config_name: alpaca
+    data_files: alpaca.jsonl
+  - config_name: gsm8k
+    data_files: gsm8k.jsonl
+  - config_name: mmlu
+    data_files: mmlu.jsonl
 ---
 
 # Known dataset changes

@@ -54,12 +54,14 @@ class PublicationGate:
             try:
                 result = action()
             except Exception as error:
+                state["last_action"] = self.now()
                 if isinstance(error, RateLimited) or getattr(getattr(error, "response", None), "status_code", None) == 429:
                     state["halted"] = True
                 state["places"][destination] = {"status": "needs_review", "error_type": type(error).__name__}
                 self.path.write_text(json.dumps(state, indent=2) + "\n")
                 raise
             state["places"][destination] = {"status": "submitted"}
+            state["last_action"] = self.now()
             self.path.write_text(json.dumps(state, indent=2) + "\n")
             return result
         finally:
