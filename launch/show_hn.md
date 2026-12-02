@@ -1,6 +1,6 @@
 Title: Show HN: Prefdiff, a local CLI for inspecting preference label reversals
 
-22 of 43 audited datasets still carry at least one superseded version of a known fix.
+Five preference datasets have at least 100 old-version rows from reversals, chosen-answer changes or corrections, after excluding controls, fixtures, KTO, edits, removals and incomplete parsing. Three evaluation copies are reported separately.
 
 A bounded exact-match audit with explicit zeros and exclusions, not a prevalence estimate or quality judgment. The second preference comparison has 247 exact reversals between two pinned H4 UltraFeedback revisions. Doctor checks typed published changes; propose writes a reviewable copy. Full audit: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_AUDIT.md
 
@@ -23,3 +23,5 @@ Release wheel and source: https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.2
 Use the release wheel or clone the repo and run `python -m pip install .`. PyPI publication is pending.
 
 I'd appreciate feedback from people who review dataset updates: what would you need in a report before using it in a dataset PR, and which formats or ambiguity cases would stop you adopting this workflow?
+
+The broader 22-of-43 inventory includes tiny matches, Alpaca formatting/wording edits, removals, fixtures and controls; it is not the headline result. Tier details: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_TIERS.md

@@ -10,7 +10,7 @@ Prepared for release; PyPI/GitHub release publication is pending credentials.
 - Respect negative KTO labels; keep source-specific deletions opt-in and ambiguous rewrites unchanged.
 - Add advisory Python/TRL integration, a guarded update watcher, and a resumable three-seed Colab notebook.
 
-22 of 43 audited datasets still carry at least one superseded version of a known fix. See [the full audit](eval/HUB_AUDIT.md) for scope and change types. The original Orca result remains 1,966/1,966 with 100% precision/recall against recorded changes. SQL remains equally accurate and faster for that exact detection task. Training effects are unmeasured.
+The [strict summary](eval/HUB_TIERS.md) separates five substantial preference matches from three evaluation copies. The broader 22-of-43 inventory remains available with its weak-match breakdown. [All 15 TRL edit overlaps](eval/TRL_EDITS.md) are Alpaca output changes, not old UltraFeedback preferences. The original Orca result remains 1,966/1,966 with 100% precision/recall against recorded changes. SQL remains equally accurate and faster for that exact detection task. Training effects are unmeasured.
 
 ## 0.2.0 - 2026-12-02
 

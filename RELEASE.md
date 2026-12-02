@@ -3,13 +3,15 @@
 Version **0.3.0 is prepared, not published**, 2026-12-02. The existing public
 release is [GitHub v0.2.0](https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.2.0).
 There is no verified PyPI release URL: the package endpoint returned 404 during
-this run. Install the current source checkout with `python -m pip install .`.
+the initial 0.3.0 preparation. Install the current source checkout with `python -m pip install .`.
 
-22 of 43 audited datasets still carry at least one superseded version of a known fix.
+The [strict summary](eval/HUB_TIERS.md) has five Tier 1 preference datasets and
+three Tier 2 evaluation copies. The historical 22-of-43 inventory is retained
+with its weak-match breakdown, rather than used as the headline.
 
 ## Verified locally
 
-- 405 tests passed; one opt-in network test skipped. The earlier Orca precision
+- 418 tests passed; one opt-in network test skipped. The earlier Orca precision
   and recall remain 100%, with 1,966 recorded swaps and no false positives.
 - Both 0.2.0 and 0.3.0 wheels/source archives passed Twine checks. Package scope
   inspection excludes caches, credentials, raw inputs and full report outputs.
@@ -23,6 +25,9 @@ this run. Install the current source checkout with `python -m pip install .`.
 - [The complete Hub audit](eval/HUB_AUDIT.md) includes zero results, partial
   coverage, exclusions and resource limits. [KTO verification](eval/KTO_CHECK.md)
   independently excludes every negative label from old-match coordinates.
+- [The TRL review](eval/TRL_EDITS.md) verifies all 15 Alpaca edit overlaps and
+  equality with the newer H4 multiset of 63,135 normalized preference identities.
+  TRL has zero old UltraFeedback matches and 1,981 fixed matches.
 - The GenRM and Zangs [prepared proposals](eval/proposals.json) each update
   1,966 rows and leave zero unambiguous old-version matches. No PR was opened.
 

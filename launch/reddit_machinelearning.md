@@ -1,6 +1,6 @@
 Title: [P] prefdiff: exact preference-reversal audits with reports and downstream checks
 
-22 of 43 audited datasets still carry at least one superseded version of a known fix.
+Five preference datasets have at least 100 old-version rows from reversals, chosen-answer changes or corrections, after excluding controls, fixtures, KTO, edits, removals and incomplete parsing. Three evaluation copies are reported separately.
 
 A bounded exact-match audit with explicit zeros and exclusions, not a prevalence estimate or quality judgment. The second preference comparison has 247 exact reversals between two pinned H4 UltraFeedback revisions. Doctor checks typed published changes; propose writes a reviewable copy. Full audit: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_AUDIT.md
 
@@ -25,3 +25,5 @@ The project includes a paired DPO experiment recipe, but it is **NOT RUN** becau
 Install the release wheel, or clone the repository and run `python -m pip install .`. PyPI and hosted Hugging Face registry publication are pending; the registry files are available in the repository.
 
 I'd welcome criticism of the eligibility denominator, ambiguity policy and provenance claims, as well as suggestions for the evidence a dataset maintainer would need before acting on an audit finding.
+
+The broader 22-of-43 inventory includes tiny matches, Alpaca formatting/wording edits, removals, fixtures and controls; it is not the headline result. Tier details: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_TIERS.md

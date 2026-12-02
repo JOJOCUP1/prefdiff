@@ -1,6 +1,6 @@
 Title: I built prefdiff to inspect DPO label swaps and check downstream mixes
 
-22 of 43 audited datasets still carry at least one superseded version of a known fix.
+Five preference datasets have at least 100 old-version rows from reversals, chosen-answer changes or corrections, after excluding controls, fixtures, KTO, edits, removals and incomplete parsing. Three evaluation copies are reported separately.
 
 A bounded exact-match audit with explicit zeros and exclusions, not a prevalence estimate or quality judgment. The second preference comparison has 247 exact reversals between two pinned H4 UltraFeedback revisions. Doctor checks typed published changes; propose writes a reviewable copy. Full audit: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_AUDIT.md
 
@@ -28,3 +28,5 @@ The limits are in the repo. Synthetic recall is 71.43% across all intended swaps
 For now, use the release wheel or clone the repo and run `python -m pip install .`; PyPI publication is pending. The hash registry is included in the repository.
 
 If you curate or remix preference datasets, I'd like feedback on the audit workflow: which input formats matter, and what evidence would make a reported retained label worth investigating?
+
+The broader 22-of-43 inventory includes tiny matches, Alpaca formatting/wording edits, removals, fixtures and controls; it is not the headline result. Tier details: https://github.com/JOJOCUP1/prefdiff/blob/main/eval/HUB_TIERS.md
