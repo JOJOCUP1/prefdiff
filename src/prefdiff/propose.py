@@ -4,12 +4,14 @@ from collections import defaultdict
 from copy import deepcopy
 import csv
 import hashlib
+import io
 import json
 from pathlib import Path
+import zipfile
 
 from .doctor import doctor, default_registry_index
 from .fixes import load_index
-from .formats import adapt, read_rows, resolve_inputs, text_hash
+from .formats import adapt, read_rows, resolve_inputs, text_hash, csv_member
 
 
 def replacement_rows(needed, cache_dir):
@@ -40,6 +42,8 @@ def repair_row(row, entry, replacement=None, mapping=None):
     current = adapt(row, mapping=mapping)
     if entry["old"] not in current.fingerprints():
         raise ValueError("Input changed since the doctor check")
+    if "label" in row and ("messages" in row or {"prompt", "completion"} <= row.keys()):
+        raise ValueError("Unary labeled preferences need a reviewed update across positive and negative rows")
     if entry["change_type"] == "removed":
         return None
     value = deepcopy(row)
@@ -47,7 +51,7 @@ def repair_row(row, entry, replacement=None, mapping=None):
         if current.primary["kind"] != "preference":
             raise ValueError("Reversal needs a complete preference pair")
         chosen, rejected = current.mapping.chosen, current.mapping.rejected
-        if current.mapping.chosen_score is not None:
+        if current.mapping.chosen_score is not None or any(name in row for name in ("chosen_score", "rejected_score", "score_chosen", "score_rejected", "rating_chosen", "rating_rejected")):
             raise ValueError("Scored preferences need a reviewed score update")
         if isinstance(value[chosen], list) and value[chosen][:-1] != value[rejected][:-1]:
             raise ValueError("Chosen and rejected chat histories differ")
@@ -105,6 +109,17 @@ def write_copy(source, destination, replacements, filename):
             if i not in replacements or replacements[i] is not None]
     if suffix == ".json":
         destination.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    elif suffix == ".zip":
+        with zipfile.ZipFile(source) as archive:
+            member = csv_member(archive)
+            fields = next(csv.reader(io.StringIO(archive.read(member).decode("utf-8-sig"))))
+            buffer = io.StringIO(newline="")
+            writer = csv.DictWriter(buffer, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+            with zipfile.ZipFile(destination, "w") as output:
+                for item in archive.infolist():
+                    output.writestr(item, buffer.getvalue().encode("utf-8") if item.filename == member.filename else archive.read(item))
     elif suffix == ".csv":
         with source.open(encoding="utf-8-sig", newline="") as handle:
             fields = next(csv.reader(handle))

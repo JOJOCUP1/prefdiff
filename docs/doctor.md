@@ -14,6 +14,11 @@ prompt/response, prompt/completion, instruction/response, messages and
 multiple-choice rows. Chat extraction uses the last user before the final
 assistant. Unsupported formats fail clearly; mixed files retain unparseable
 coordinates. Existing preference mappings work through `--mapping`.
+For unary KTO `prompt`/`completion` or `messages` rows, a Boolean `label=true`
+is required when a label is present. Negative labels are excluded from positive
+answer matching and listed with coordinates in the parse/exclusion diagnostics;
+the presence of an old answer under `label=false` does not teach that answer as
+preferred. A single positive completion cannot establish a full pair reversal.
 
 Each fix has old/fixed row counts and a count of parseable rows matching neither
 version. More than one match on either side is ambiguous. A row can match
@@ -42,3 +47,5 @@ notes. Each JSONL row contains a stable ID, change type, old/fixed fingerprints
 and old/fixed file coordinates. Fingerprints contain hashes only. The older
 `intel_orca_argilla.jsonl` remains a compatibility export for `check-registry`,
 not an additional catalog in the index.
+
+Physical inputs may be JSONL, a JSON row array, Parquet, Arrow IPC, CSV, or a ZIP with exactly one CSV member (256 MiB expanded archive limit). CSV row zero is the first record after the header. Unary labeled preferences are reported but require a reviewed group update for proposals; changing one positive completion can conflict with a negative row.

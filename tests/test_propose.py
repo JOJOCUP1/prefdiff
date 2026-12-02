@@ -47,7 +47,14 @@ def test_alpaca_rendered_text_is_not_left_stale():
         repair_row(old, fix(old, new, "edited"), new)
 
 
-@pytest.mark.parametrize("suffix", [".json", ".jsonl", ".csv", ".parquet", ".arrow"])
+def test_kto_rewrite_cannot_conflict_with_other_labeled_completions():
+    old = {"prompt": "q", "completion": "a", "label": True}
+    new = {"question": "q", "answer": "b"}
+    with pytest.raises(ValueError, match="positive and negative"):
+        repair_row(old, fix(old, new), new)
+
+
+@pytest.mark.parametrize("suffix", [".json", ".jsonl", ".csv", ".parquet", ".arrow", ".zip"])
 def test_copy_roundtrip_replacement_removal_and_unmodified_columns(tmp_path, suffix):
     rows = [{"question": "q", "answer": "a", "extra": "keep"}, {"question": "r", "answer": "b", "extra": "remove"}, {"question": "s", "answer": "c", "extra": "same"}]
     source, dest = tmp_path / ("source" + suffix), tmp_path / ("copy" + suffix)
@@ -57,6 +64,11 @@ def test_copy_roundtrip_replacement_removal_and_unmodified_columns(tmp_path, suf
         source.write_text("".join(json.dumps(r) + "\n" for r in rows))
     elif suffix == ".csv":
         source.write_text("question,answer,extra\nq,a,keep\nr,b,remove\ns,c,same\n")
+    elif suffix == ".zip":
+        import zipfile
+        with zipfile.ZipFile(source, "w") as archive:
+            archive.writestr("nested/data.csv", "question,answer,extra\nq,a,keep\nr,b,remove\ns,c,same\n")
+            archive.writestr("README.txt", "retain metadata")
     else:
         table = pa.Table.from_pylist(rows)
         if suffix == ".parquet":
@@ -68,6 +80,9 @@ def test_copy_roundtrip_replacement_removal_and_unmodified_columns(tmp_path, suf
     write_copy(source, dest, {0: {**rows[0], "answer": "fixed"}, 1: None}, source.name)
     assert [r for _, r in read_rows(dest)] == [{**rows[0], "answer": "fixed"}, rows[2]]
     assert source.read_bytes() == before
+    if suffix == ".zip":
+        with zipfile.ZipFile(dest) as archive:
+            assert archive.read("README.txt") == b"retain metadata"
 
 
 def test_jsonl_keeps_unparseable_lines_and_blank_line_coordinates(tmp_path):

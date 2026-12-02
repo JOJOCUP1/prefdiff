@@ -56,3 +56,21 @@ def test_explicit_option_columns_match_choice_arrays():
     array = {"question": "q", "choices": ["a", "b", "c", "d"], "answer": 1}
     assert adapt(columns).primary == adapt(array).primary
 
+def test_kto_negative_completion_cannot_match_a_positive_answer():
+    row = {"prompt": "q", "completion": "old chosen", "label": False}
+    with pytest.raises(ValueError, match="Negative-only"):
+        adapt(row)
+    assert adapt({**row, "label": True}).primary == adapt({"question": "q", "answer": "old chosen"}).primary
+    with pytest.raises(ValueError, match="Boolean"):
+        adapt({**row, "label": "false"})
+
+def test_archive_with_multiple_csv_members_abstains(tmp_path):
+    import zipfile
+    from prefdiff.formats import read_rows
+    path = tmp_path / "rows.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("a.csv", "question,answer\nq,a\n")
+        archive.writestr("b.csv", "question,answer\nq,b\n")
+    with pytest.raises(ValueError, match="exactly one CSV"):
+        list(read_rows(path))
+

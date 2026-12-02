@@ -3,14 +3,16 @@
 from dataclasses import dataclass
 import csv
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
+import zipfile
 
 from .identity import normalize
 from .loader import ColumnMapping, _record, _chat_turn
 
-EXTENSIONS = {".jsonl", ".json", ".parquet", ".csv", ".arrow"}
+EXTENSIONS = {".jsonl", ".json", ".parquet", ".csv", ".arrow", ".zip"}
 
 
 def text_hash(value):
@@ -102,6 +104,11 @@ def adapt(row, *, mapping=None, format=None):
         if record.tied_scores:
             raise ValueError("Explicitly tied preference scores have no strict orientation")
         return Adapted(preference_fingerprint(record), record.prompt, record.chosen, "preference", mapping)
+    if "label" in row and ("messages" in row or {"prompt", "completion"} <= row.keys()):
+        if type(row["label"]) is not bool:
+            raise ValueError("Unary preference label must be Boolean")
+        if not row["label"]:
+            raise ValueError("Negative-only preference row is excluded from positive-answer matching")
     if {"instruction", "input", "output"} <= row.keys():
         prompt = instruction_prompt(row["instruction"], row["input"])
         return Adapted(response_fingerprint(prompt, row["output"]), prompt, row["output"], "alpaca")
@@ -134,6 +141,13 @@ def adapt(row, *, mapping=None, format=None):
         if {prompt, answer} <= row.keys():
             return Adapted(response_fingerprint(row[prompt], row[answer]), row[prompt], row[answer], f"response:{prompt}:{answer}")
     raise ValueError("Unknown row format; supported: preferences, instruction/input/output, question/answer, choices, messages")
+
+
+def csv_member(archive):
+    members = [item for item in archive.infolist() if not item.is_dir() and item.filename.lower().endswith(".csv")]
+    if len(members) != 1 or sum(item.file_size for item in archive.infolist()) > 256 * 1024**2:
+        raise ValueError("ZIP input must contain exactly one CSV member and expand to at most 256 MiB")
+    return members[0]
 
 
 def read_rows(path, *, filename=None):
@@ -173,6 +187,11 @@ def read_rows(path, *, filename=None):
     elif suffix == ".csv":
         with path.open(encoding="utf-8-sig", newline="") as handle:
             yield from enumerate(csv.DictReader(handle, strict=True))
+    elif suffix == ".zip":
+        with zipfile.ZipFile(path) as archive:
+            member = csv_member(archive)
+            with archive.open(member) as raw, io.TextIOWrapper(raw, encoding="utf-8-sig", newline="") as handle:
+                yield from enumerate(csv.DictReader(handle, strict=True))
     else:
         raise ValueError(f"Unsupported format: {suffix}")
 

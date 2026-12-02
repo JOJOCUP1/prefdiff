@@ -1,0 +1,51 @@
+{
+  "repo_id": "argilla/ultrafeedback-binarized-preferences-cleaned-kto",
+  "revision": "809993879c4c389f965bb9e2b37968c3aceffe4f",
+  "files": [
+    "data/train-00000-of-00002.parquet",
+    "data/train-00001-of-00002.parquet"
+  ],
+  "sha256": {
+    "data/train-00000-of-00002.parquet": "f3f3a307b4c41829be4a12f10a4ef14784c7c5624b24f0a7b0841dd42d48ffa4",
+    "data/train-00001-of-00002.parquet": "e76a62b2f656a89eae48349efea7fdf17a8a3773fa4dd3885593b43f22d42784"
+  },
+  "superseded_rows_before_fix": 1014,
+  "cause": "Boolean negative KTO completions were incorrectly treated as positive answers by the generic prompt/completion adapter.",
+  "examples": [
+    {
+      "file": "data/train-00000-of-00002.parquet",
+      "row_index": 62543,
+      "label": false
+    },
+    {
+      "file": "data/train-00000-of-00002.parquet",
+      "row_index": 72037,
+      "label": false
+    },
+    {
+      "file": "data/train-00000-of-00002.parquet",
+      "row_index": 105856,
+      "label": false
+    },
+    {
+      "file": "data/train-00000-of-00002.parquet",
+      "row_index": 111493,
+      "label": false
+    },
+    {
+      "file": "data/train-00001-of-00002.parquet",
+      "row_index": 39173,
+      "label": false
+    }
+  ],
+  "resolution": "Exclude negative unary preference rows from positive-answer matching, retain their coordinates, and abstain from automatic unary label rewrites.",
+  "superseded_rows_after_fix": 105,
+  "fixed_rows_after_fix": 1423,
+  "parsed_rows_after_fix": 193662,
+  "excluded_rows_after_fix": 37058,
+  "label_counts": {
+    "False": 37058,
+    "True": 193662
+  },
+  "negative_rows_in_old_matches": 0
+}
