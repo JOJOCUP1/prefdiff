@@ -2,6 +2,12 @@
 
 Status: **NOT RUN**. The development machine exposes Intel UHD Graphics, no `nvidia-smi`, and no installed PyTorch. No model weights were downloaded and no training or evaluation accuracy was measured.
 
+[Open the three-seed Colab notebook](https://colab.research.google.com/github/JOJOCUP1/prefdiff/blob/main/experiments/dpo_effect/colab.ipynb).
+Select a free T4 runtime. It installs the pinned experiment in an isolated
+Python 3.11 environment and can keep completed arms on Drive. Free GPU
+availability and session length are not guaranteed; this notebook has not
+been executed on a T4 here. An interrupted training arm restarts from scratch.
+
 This experiment asks whether changing only the 1,966 recorded Intel/Argilla preference orientations changes an external preference accuracy measure for a small model. It does not assume Argilla's LLM-based re-rating is objectively correct.
 
 ## Run
@@ -15,7 +21,7 @@ python -m pip install . -r experiments/dpo_effect/requirements.txt
 python -m experiments.dpo_effect.run
 ```
 
-The final command runs all six fits: two arms at each of seeds 11, 29 and 47. Without CUDA it exits with status 2 and writes `outputs/dpo_effect/NOT_RUN.json` before any model or dataset download. Heavy training imports are deferred. Outputs, adapters, row-level margins and logs stay under ignored `outputs/dpo_effect/`. Supply `--output`, `--cache-dir`, `--steps` or at least three distinct `--seeds` to change the run; every setting is recorded. Use a new output directory after an interrupted run. `--aggregate-only` recomputes summaries from completed evaluations without a GPU.
+The final command runs all six fits: two arms at each of seeds 11, 29 and 47. Without CUDA it exits with status 2 and writes `outputs/dpo_effect/NOT_RUN.json` before any model or dataset download. Heavy training imports are deferred. Outputs, adapters, row-level margins and logs stay under ignored `outputs/dpo_effect/`. Supply `--output`, `--cache-dir`, `--steps` or at least three distinct `--seeds` to change the run; every setting is recorded. Use `--resume` after interruption to retain completed arms; pins, data and settings must match. `--aggregate-only` recomputes summaries from completed evaluations without a GPU.
 
 The requirements pin a deliberately fixed stack, rather than following latest releases. The uv resolver accepted these pins together with the base package requirements for Python 3.11. The implementation was checked against the pinned upstream APIs and tested for data preparation and scoring arithmetic on CPU; **GPU integration is not yet validated**. Install these requirements together with the package in the separate environment, not into the development environment.
 
