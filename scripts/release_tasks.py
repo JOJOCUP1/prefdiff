@@ -41,6 +41,18 @@ def record(kind, url):
     print(url)
 
 
+def checked_artifacts(version):
+    checks = json.loads((ROOT / "eval/package_checks.json").read_text())["versions"][version]
+    folder = ROOT / "outputs/releases" / version
+    artifacts = sorted(folder.glob("*"))
+    if {path.name for path in artifacts} != set(checks["artifacts"]):
+        raise ValueError("Release artifacts do not match the checked wheel and sdist")
+    for path in artifacts:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != checks["artifacts"][path.name]["sha256"]:
+            raise ValueError("Release artifact changed after package checks")
+    return artifacts
+
+
 def registry(api, gate, legacy=False):
     account = api.whoami()["name"]
     repo = f"{account}/prefdiff-known-{'reversals' if legacy else 'fixes'}"
@@ -127,9 +139,14 @@ def main(argv=None):
     required = "PYPI_TOKEN" if args.task == "pypi" else "GITHUB_TOKEN" if args.task in {"issues", "github-release"} else "HF_TOKEN"
     if not os.environ.get(required):
         raise SystemExit(f"Skipped: {required} is not set")
-    verify_results(ROOT, ["eval/known_fixes.json", "eval/hub_audit.json", "eval/proposals.json", "registry/index.json"])
+    result_paths = ["eval/known_fixes.json", "eval/hub_audit.json", "eval/proposals.json", "registry/index.json"]
+    if args.task in {"pypi", "github-release"}:
+        result_paths.append("eval/package_checks.json")
+    verify_results(ROOT, result_paths)
     if not json.loads((ROOT / "eval/hub_audit.json").read_text()).get("complete"):
         raise SystemExit("Complete and commit the corrected audit before publication")
+    if args.task in {"pypi", "github-release"}:
+        artifacts = checked_artifacts(args.version)
     gate = PublicationGate(ROOT)
     try:
         if args.task in {"registry", "orca-registry", "proposals", "space"}:
@@ -143,15 +160,11 @@ def main(argv=None):
         elif args.task == "issues":
             integration_issues(gate)
         elif args.task == "pypi":
-            artifacts = sorted((ROOT / "outputs/releases" / args.version).glob("*"))
-            if len(artifacts) != 2 or not any(p.suffix == ".whl" for p in artifacts):
-                raise ValueError("Build and check exactly one wheel and sdist first")
             env = {**os.environ, "TWINE_USERNAME": "__token__", "TWINE_PASSWORD": os.environ["PYPI_TOKEN"], "TWINE_NON_INTERACTIVE": "1"}
             gate.run("pypi:" + args.version, lambda: command([sys.executable, "-m", "twine", "upload", *map(str, artifacts)], env))
             record("pypi:" + args.version, f"https://pypi.org/project/prefdiff/{args.version}/")
         else:
             env = {**os.environ, "GH_TOKEN": os.environ["GITHUB_TOKEN"]}
-            artifacts = sorted((ROOT / "outputs/releases" / args.version).glob("*"))
             sha = command(["git", "rev-parse", "HEAD"])
             url = gate.run("github:release:" + args.version, lambda: command(["gh", "release", "create", "v" + args.version,
                 "--repo", "JOJOCUP1/prefdiff", "--target", sha, "--title", "prefdiff " + args.version,
