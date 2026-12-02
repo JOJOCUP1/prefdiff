@@ -54,7 +54,7 @@ Downloads happen only for remote inputs. Once files are local, comparisons need 
 
 ## Evaluation
 
-All three requested repositories were verified and pinned with SHA-256 file checksums in [examples/manifest.json](examples/manifest.json). The scanner maps Intel `question` and Argilla `input` as prompts and consumes only `chosen` and `rejected` alongside them. Parquet reads project these columns. Only `eval/` reads Argilla's original answers and swap markers, after scanning has completed.
+The reference repositories and tested downstreams are verified and pinned with SHA-256 file checksums in [examples/manifest.json](examples/manifest.json). The scanner maps Intel `question` and Argilla `input` as prompts and consumes only `chosen` and `rejected` alongside them. Parquet reads project these columns. Only `eval/` reads Argilla's original answers, swap markers, scores, and the mix's origin field for evaluation; they never enter the scanner's identities.
 
 Reproduce the full evaluation and benchmark:
 
@@ -102,6 +102,14 @@ For message arrays, use this explicit mapping:
 
 Both arrays must contain objects with string `role` and `content` fields, end with an assistant message, and contain a preceding user message. The prompt is the last user content before the final assistant; the answer is the final assistant content. Both extracted prompts must agree after NFC/whitespace normalization. The prompt column is omitted because it is derived. Earlier history, system messages, and the mix's scalar prompt column are excluded. Rows outside this rule are unparseable and retain their original file and row index; they are never repaired or guessed.
 
+The explicit `chatml_prompt` mode handles the documented `mlabonne/chatml_dpo_pairs` text serialization:
+
+```json
+{"prompt":"prompt","chosen":"chosen","rejected":"rejected","extraction":"chatml_prompt"}
+```
+
+It requires one optional system block, one user block, and a final assistant prefix in the prompt column. Each answer must end in the exact `<|im_end|>\n` suffix. Only these wrappers are removed; malformed framing, extra turns, and embedded reserved delimiters are unparseable. No arbitrary string cleanup or fuzzy extraction is attempted.
+
 On all 54,176 rows of the pinned `llmat/dpo-orpo-mix-50k`:
 
 | Reversed-pair status | Count |
@@ -111,12 +119,32 @@ On all 54,176 rows of the pinned `llmat/dpo-orpo-mix-50k`:
 | `not_present` | 1,759 |
 | `ambiguous` | 0 |
 
-There were zero unparseable mix rows. All 207 exact matches use the cleaned orientation. A duplicate matching key is ambiguous even if every copy has the same orientation. `not_present` means the extracted identity was not found among parsed rows; it does not rule out edited or differently contextualized versions. See [eval/DOWNSTREAM.md](eval/DOWNSTREAM.md) and the compact [eval/downstream_metrics.json](eval/downstream_metrics.json) for counts and coordinate examples. Full per-key results are written to the ignored output directory.
+There were zero unparseable mix rows. This mix explicitly uses cleaned Argilla data, so its zero old-orientation count is expected by construction. It is an extraction control, not evidence that old labels were found or eliminated downstream. Selecting `origin == "intel_orca"` gives **3,961 rows, all 3,961 matching Argilla keys and orientation**, including unchanged and equal-answer pairs. No extraction correction was needed.
+
+Of the **1,759 absent reversals**, **1,130** have chosen score below 9, **3** are GSM8K rows, and **626** pass the stated chosen-score/GSM8K filter. None are ties; the actual slice retains 3,406 ties. All remaining 626 have the other answer's rating below 9. Requiring **both ratings >=9 and no GSM8K** reconstructs the entire observed 3,961-key slice exactly. Thus **626 are unexplained by the documented filter; zero are unexplained by this stricter, inferred predicate**. Matching the data does not prove the unpublished construction process. [eval/DOWNSTREAM.md](eval/DOWNSTREAM.md) includes complete counts and this distinction; [eval/mix_audit.json](eval/mix_audit.json) contains the set checks and coordinate examples.
+
+A duplicate matching key is ambiguous even if every copy has the same orientation. `not_present` refers to parsed exact identities; it does not rule out edited or differently contextualized versions. The compact [eval/downstream_metrics.json](eval/downstream_metrics.json) retains count and coordinate examples. Full per-key results go to ignored outputs.
+
+### Downstreams retaining original labels
+
+A bounded Hub API/card search selected an explicit Intel reformat, a byte-identical copy control, and a mixture with measured original-content overlap. All files and split selections are pinned in the manifest.
+
+| Dataset | Rows checked | Old orientation among the 1,966 reversals | New | Absent |
+| --- | ---: | ---: | ---: | ---: |
+| `mlabonne/chatml_dpo_pairs` | 12,859 | 1,966 | 0 | 0 |
+| `jan-hq/bagel_dpo_binarized` | 59,406 | 1,926 | 0 | 40 |
+| `GenRM/orca_dpo_pairs-Intel` | 12,859 | 1,966 | 0 | 0 |
+
+All three checks have zero ambiguous or unparseable matches. Bagel's total includes train and test: **1,832** old-orientation pairs are in its 56,435-row training split and **94** in its 2,971-row test split. Its card lacks a source recipe; Intel lineage is inferred from 12,651 exact original pair keys and orientations, not asserted as documented provenance. Mlabonne's card explicitly names Intel and gives preprocessing code. GenRM's JSONL checksum is identical to Intel's, so its result is a copy control. These counts establish stored labels, not actual model training or independent answer quality.
+
+See [eval/DOWNSTREAM.md](eval/DOWNSTREAM.md) for all six candidates, pinned revisions, evidence, selection reasons, and results; [eval/original_downstreams.json](eval/original_downstreams.json) stores compact measurements and coordinate examples.
 
 Reproduce the downstream evaluation:
 
 ```powershell
 python -m eval.downstream --manifest examples/manifest.json --cache-dir .cache/huggingface --output outputs/downstream
+python -m eval.audit_mix --manifest examples/manifest.json --cache-dir .cache/huggingface --output eval/mix_audit.json --details-directory outputs/mix_audit
+python -m eval.original_downstreams --manifest examples/manifest.json --cache-dir .cache/huggingface --output eval/original_downstreams.json
 ```
 
 Generate all three full reports without adding them to Git:
@@ -141,7 +169,7 @@ The line continuations above are PowerShell syntax. Join the lines or use your s
 - Duplicate pair keys are excluded even when all duplicate rows agree on orientation. Repeated prompts with different pairs remain eligible.
 - The example mapping excludes `system` text. It compares question/answer pairs, not complete training conversations. Changing only unmapped fields cannot be detected.
 - Equal normalized answers have no orientation. Tie metadata is unavailable to the scanner, so preserved chosen/rejected order remains unchanged.
-- Chat extraction compares the last user/assistant turn, not the full conversation. Earlier context changes can therefore be invisible to this identity.
+- Chat-array extraction compares the last user/assistant turn, not the full conversation. The strict ChatML rule supports one user turn only. Earlier context changes can therefore be invisible to the identity, or make an unsupported serialization unparseable.
 - Unparseable rows never produce keys. If any occur, absence claims apply only to parsed rows; the JSON and HTML list each excluded coordinate.
 - No fuzzy matching or semantic judgment is performed. SHA-256 collisions are assumed negligible.
 

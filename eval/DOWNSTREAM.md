@@ -1,43 +1,115 @@
-# Downstream check
+# Downstream validation
 
-Dataset: `llmat/dpo-orpo-mix-50k` at `d1eec72c709d5b1cde9ca47aae6b39934f8dab01`. File checksums and mappings are in `examples/manifest.json`.
+The reference comparison finds 1,966 pairs whose labels changed between the pinned Intel and Argilla revisions. The llmat mixture is a cleaned-source control: its zero old-orientation count is expected from its documented source, not a discovery of corrected labels spreading downstream. Separate original-data copies and a mixture below retain the original orientation.
 
-Each chosen/rejected message array must end in an assistant message and contain an earlier user message. The prompt is the last user content before that final assistant; the answer is the final assistant content. Both prompts must agree after NFC/whitespace normalization. Earlier history, system messages and the mixture's scalar prompt column are excluded. Rows outside this rule are recorded as unparseable, with their original coordinates.
+## Cleaned-source mixture: llmat
 
-## Counts
+The pinned `llmat/dpo-orpo-mix-50k` has 54,176 parsed rows and zero unparseable rows. The reversed-key results remain:
 
-| Measure | Count |
+| Status | Count |
 | --- | ---: |
-| Reversed source pairs checked | 1,966 |
-| Parsed downstream rows | 54,176 |
-| Unparseable downstream rows | 0 |
 | `contains_old_orientation` | 0 |
 | `contains_new_orientation` | 207 |
 | `not_present` | 1,759 |
 | `ambiguous` | 0 |
 
-`contains_old_orientation` means the mix retains the old choice for that exact pair; `contains_new_orientation` means it uses the cleaned choice. These labels describe revision agreement, not independent answer-quality judgments. A duplicated matching pair key is ambiguous even if both copies have the same orientation. `not_present` means the exact extracted identity was not found among parsed rows; edits, earlier context and any unparseable rows are outside that statement.
+Extraction takes the last user content before the final assistant message from each chosen/rejected array. Both user texts must agree after NFC/whitespace normalization. Earlier history and system text are outside this identity. The same rule is checked against every Orca-origin pair below, not just the 207 retained reversals.
 
-## Five examples
+## Extraction sanity check and filtering
 
-Examples are deterministic and include each nonempty class before repeating classes. Row indexes are zero-based. An absent pair has source coordinates but no downstream coordinate.
+The [pinned mix card](https://huggingface.co/datasets/llmat/dpo-orpo-mix-50k/blob/d1eec72c709d5b1cde9ca47aae6b39934f8dab01/README.md) names the cleaned Argilla dataset as its Orca source and describes a chosen-score threshold of 9 with GSM8K removed. Zero old-orientation matches are therefore expected by construction; this mix is an extraction sanity check, not evidence that the tool found old labels surviving downstream.
 
-| Pair key | Status | Old coordinate | New coordinate | Downstream coordinate |
-| --- | --- | --- | --- | --- |
-| `00445fbd51d7d78fb67613f64c45f80951e8b2ff118147a7e543c660b3986442` | `contains_new_orientation` | `hf://datasets/Intel/orca_dpo_pairs@624952e3f420ae18d88b31977ee2ea436c833abb/orca_rlhf.jsonl#row=948` | `hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet#row=948` | `hf://datasets/llmat/dpo-orpo-mix-50k@d1eec72c709d5b1cde9ca47aae6b39934f8dab01/data/train-00000-of-00001.parquet#row=5333` |
-| `0009fa6aef48e064ff2e443ef29bd5eef126c137f523c989bbe839c5d1d885bf` | `not_present` | `hf://datasets/Intel/orca_dpo_pairs@624952e3f420ae18d88b31977ee2ea436c833abb/orca_rlhf.jsonl#row=7286` | `hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet#row=7286` | No matching parsed row |
-| `0224477c6f5becfa95f637ba1cccf7bb5a7e9060c9aed3e297c4b046a3a3245a` | `contains_new_orientation` | `hf://datasets/Intel/orca_dpo_pairs@624952e3f420ae18d88b31977ee2ea436c833abb/orca_rlhf.jsonl#row=1686` | `hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet#row=1686` | `hf://datasets/llmat/dpo-orpo-mix-50k@d1eec72c709d5b1cde9ca47aae6b39934f8dab01/data/train-00000-of-00001.parquet#row=5535` |
-| `004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538` | `not_present` | `hf://datasets/Intel/orca_dpo_pairs@624952e3f420ae18d88b31977ee2ea436c833abb/orca_rlhf.jsonl#row=11595` | `hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet#row=11595` | No matching parsed row |
-| `0456d41c886dc0285690d7e11ed7418e57ce67a6ab8b70e3881230f8cbe2ed2d` | `contains_new_orientation` | `hf://datasets/Intel/orca_dpo_pairs@624952e3f420ae18d88b31977ee2ea436c833abb/orca_rlhf.jsonl#row=2873` | `hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet#row=2873` | `hf://datasets/llmat/dpo-orpo-mix-50k@d1eec72c709d5b1cde9ca47aae6b39934f8dab01/data/train-00000-of-00001.parquet#row=5886` |
+Selecting the actual `origin == "intel_orca"` rows gives **3,961 rows**. All **3,961 (100%)** match an Argilla pair key and agree with its orientation. The check covers every Argilla class, not only reversed pairs: 3,752 unchanged-orientation keys, 207 reversed keys, and two equal-answer ambiguous keys. There are zero unmatched or unparseable Orca rows, so no extraction change or unmatched-example investigation is needed.
 
-## Unparseable rows
+The slice contains 3,406 Argilla `tie` rows, 348 `unchanged` rows and 207 `swapped` rows. Ties were retained; excluding them does not reconstruct this mix.
 
-No downstream rows were unparseable under this extraction rule.
+### Why 1,759 reversals are absent
 
-## Reproduce
+The literal card predicate, `chosen_score >= 9 and not in_gsm8k_train`, explains **1,133** of the 1,759 absent reversed pairs. Its non-overlapping breakdown is:
+
+| Reason | Absent reversed pairs |
+| --- | ---: |
+| Chosen score below 9 | 1,130 |
+| GSM8K, after applying the score condition | 3 |
+| Tie | 0 |
+| Missing chosen score | 0 |
+| Passes the stated conditions; unexplained by that predicate | 626 |
+| Total | 1,759 |
+
+All 626 remaining pairs have a chosen score of at least 9 but the other answer's rating below 9. A stricter predicate, **both entries in `rating` at least 9 and not in GSM8K**, reconstructs the entire Orca-origin key set exactly: 3,961 expected, 3,961 observed, zero missing or extra keys, with every orientation agreeing. Under that empirically reconstructed predicate the absent-pair partition is 1,130 low chosen scores, three GSM8K rows, and 626 additional low other-answer ratings, leaving **zero unexplained**.
+
+This is an inference from the pinned data, not proof of the unpublished construction process. The card describes only the chosen-score threshold. The distinction matters: **626 are unexplained by the documented filter; zero are unexplained by the stricter predicate that exactly matches the data.**
+
+For completeness, the independently counted conditions overlap: 1,130 absent pairs have chosen scores below 9, three are GSM8K, zero are ties, and 629 have chosen score at least 9 but another rating below 9. Those last 629 include all three GSM8K pairs; the table uses score, then GSM8K, then other rating to avoid double counting.
+
+| Predicate on the pinned Argilla data | Retained keys | Matching Orca-origin keys | Missing from mix | Unexpected mix keys |
+| --- | ---: | ---: | ---: | ---: |
+| Chosen score >= 9, no GSM8K | 7,466 | 3,961 | 3,505 | 0 |
+| Same predicate, also exclude ties | 4,060 | 555 | 3,505 | 3,406 |
+| Both ratings >= 9, no GSM8K | 3,961 | 3,961 | 0 | 0 |
+
+The audit uses `origin`, `rating`, `chosen_score`, `status`, and `in_gsm8k_train` only in evaluation. None of these fields enters the scanner's identity or downstream classification.
+
+Reproduce the compact audit and optionally save every absent pair's explanation outside Git:
 
 ```powershell
-python -m eval.downstream --manifest examples/manifest.json --cache-dir .cache/huggingface --output eval
+python -m eval.audit_mix --manifest examples/manifest.json --cache-dir .cache/huggingface --output eval/mix_audit.json --details-directory outputs/mix_audit
 ```
 
-The command verifies all three pinned files, runs the comparison without answer-key columns, checks every reversed key in the mix, and writes `DOWNSTREAM.md` and `downstream_metrics.json`. The JSON includes every reversed key's status and downstream coordinates, plus all parse failures.
+`eval/mix_audit.json` includes the counts, exact set checks, input pins/checksums, and five coordinate examples that pass the card's stated filter. `outputs/mix_audit/absent_pairs.json` contains the per-pair conditions for all 1,759 absences.
+
+## Downstreams retaining original Intel preferences
+
+Public Hub name searches used `orca_dpo_pairs`, `orca-dpo`, `dpo-mix`, `bagel`, and `chatml_dpo_pairs`, each capped at 100 results. Pinned cards and file metadata were inspected before selecting datasets. This is a bounded search, not an exhaustive lineage graph. Search URLs, returned counts, and selection evidence are recorded in `eval/original_candidates.json` and `eval/original_downstreams.json`.
+
+### Candidates
+
+| Dataset | Pinned revision | Rows | Evidence and selection |
+| --- | --- | ---: | --- |
+| [mlabonne/chatml_dpo_pairs](https://huggingface.co/datasets/mlabonne/chatml_dpo_pairs/blob/83b4615b4141d3f1b3e68de21f62994d9cfd7e12/README.md) | `83b4615b4141d3f1b3e68de21f62994d9cfd7e12` | 12,859 | Selected. Explicit source card and preprocessing code load Intel/orca_dpo_pairs. |
+| [jan-hq/bagel_dpo_binarized](https://huggingface.co/datasets/jan-hq/bagel_dpo_binarized/blob/ff445c9e75e127d5867a54258cadfcfbd87a9da2/README.md) | `ff445c9e75e127d5867a54258cadfcfbd87a9da2` | 59,406 | Selected. Schema-only card; original Intel content is inferred from exact pair and orientation overlap, not proven by a source recipe. |
+| [GenRM/orca_dpo_pairs-Intel](https://huggingface.co/datasets/GenRM/orca_dpo_pairs-Intel/blob/9d93ece2a32381ab77221df98c24f3d474a03b75/README.md) | `9d93ece2a32381ab77221df98c24f3d474a03b75` | 12,859 | Selected. The downloaded JSONL SHA-256 is byte-identical to the pinned Intel source. This is a copy control, not an independent mixture. |
+| [HuggingFaceH4/orca_dpo_pairs](https://huggingface.co/datasets/HuggingFaceH4/orca_dpo_pairs/blob/31c9da6c8e51cf13a141ca1baa5f9f34470f0057/README.md) | `31c9da6c8e51cf13a141ca1baa5f9f34470f0057` | 12,859 | Not selected. Candidate reformat; card names OpenOrca but does not state an Intel source. Not selected over candidates with explicit source code or stronger content evidence. |
+| [Sharathhebbar24/orca_dpo_pairs](https://huggingface.co/datasets/Sharathhebbar24/orca_dpo_pairs/blob/25647d49d7111b2b57393cf56ce18ceabf613f1c/README.md) | `25647d49d7111b2b57393cf56ce18ceabf613f1c` | 12,859 | Not selected. Card explicitly names Intel, but prompt strings carry an endoftext suffix and answers carry ChatML endings. Not selected because the explicit mlabonne reformat and mixture cover distinct use cases without another extraction rule. |
+| [CorticalStack/tak-stack-dpo](https://huggingface.co/datasets/CorticalStack/tak-stack-dpo/blob/969104800a9b107d24b6d6a74a93d75b2ea0b09c/README.md) | `969104800a9b107d24b6d6a74a93d75b2ea0b09c` | 10,856 | Not selected. Excluded: its card names the cleaned Argilla source, not direct Intel; another cleaned-source control would not address the question. |
+
+The mlabonne card explicitly loads Intel and documents its ChatML transformation. GenRM is a byte-identical copy of the pinned Intel JSONL, so it is a useful copy control, not an independent training mixture. The jan-hq Bagel card supplies schema and split counts but no source recipe. Its Intel overlap and retained original orientations are measured content evidence; the precise republication history is not established by that card. The upstream Bagel builder [once loaded Intel directly](https://github.com/jondurbin/bagel/blob/864866b544299c59f140bde6eee18558ba461833/bagel/data_sources/orca_dpo_pairs.py), but later switched to Argilla, so current builder code is not provenance proof for this pinned copy.
+
+### Measured results
+
+All 1,966 reversed source keys were checked against each selected dataset. The main table combines all explicitly selected published splits; training-only counts follow separately. Every downloaded file has a pinned revision and checksum in `examples/manifest.json`.
+
+| Dataset | Parsed rows | Old orientation | New orientation | Not present | Ambiguous | Unparseable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `mlabonne/chatml_dpo_pairs` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
+| `jan-hq/bagel_dpo_binarized` | 59,406 | 1,926 | 0 | 40 | 0 | 0 |
+| `GenRM/orca_dpo_pairs-Intel` | 12,859 | 1,966 | 0 | 0 | 0 | 0 |
+
+| Dataset / split | Rows | Old-orientation reversed keys |
+| --- | ---: | ---: |
+| `mlabonne/chatml_dpo_pairs` / `train` | 12,859 | 1,966 |
+| `jan-hq/bagel_dpo_binarized` / `test` | 2,971 | 94 |
+| `jan-hq/bagel_dpo_binarized` / `train` | 56,435 | 1,832 |
+| `GenRM/orca_dpo_pairs-Intel` / `train` | 12,859 | 1,966 |
+
+- `mlabonne/chatml_dpo_pairs` matches 12,859 rows / 12,859 distinct keys from the complete Intel reference, including unchanged pairs. These overlap checks do not use the Argilla swap markers.
+- `jan-hq/bagel_dpo_binarized` matches 12,651 rows / 12,651 distinct keys from the complete Intel reference, including unchanged pairs. These overlap checks do not use the Argilla swap markers.
+- `GenRM/orca_dpo_pairs-Intel` matches 12,859 rows / 12,859 distinct keys from the complete Intel reference, including unchanged pairs. These overlap checks do not use the Argilla swap markers.
+
+The ChatML extraction rule is explicit and strict: optional system block, one user block, and a final assistant generation prefix in the prompt; each answer must end in the documented `<|im_end|>\n` terminator. Only those wrappers are removed, then the existing NFC/whitespace normalization is applied. Malformed or ambiguous framing is unparseable. No text is reconstructed or matched fuzzily. The Bagel candidate uses the existing chat-array rule; the copy uses the existing flat mapping.
+
+Old orientation means agreement with the original Intel label on a pair that the pinned Argilla revision reversed. It does not independently establish answer quality. The 40 absent Bagel keys are simply absent under exact matching; this audit does not attribute their removal to a particular builder filter.
+
+Reproduce these measurements:
+
+```powershell
+python -m eval.original_downstreams --manifest examples/manifest.json --cache-dir .cache/huggingface --output eval/original_downstreams.json
+```
+
+## Coordinates and report files
+
+All row indexes are zero-based and per file. [mix_audit.json](mix_audit.json) contains five absent-pair examples that pass the card's stated filter. No unmatched extraction examples exist: all 3,961 Orca-origin rows match. [downstream_metrics.json](downstream_metrics.json) retains five present/absent examples from the llmat check; [original_downstreams.json](original_downstreams.json) has five old-orientation coordinate examples per selected dataset.
+
+Only compact summaries and [the first 50 reversed pairs](../examples/report.html) are committed. The HTML sample retains full comparison/downstream summary counts. Full HTML/CSV and per-key audits go under ignored `outputs/`; see [README.md](../README.md) for generation commands. The previous large files were removed from the current tree by a normal commit, without rewriting history.
+
+Neither a positive exact match nor source-card provenance proves a model was trained on a row. Old orientation means a label that disagrees with the pinned Argilla revision; no independent quality judgment is made. The absence of an exact key does not establish semantic absence, and this work does not use fuzzy matching.
