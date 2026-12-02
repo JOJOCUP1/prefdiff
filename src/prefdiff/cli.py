@@ -9,9 +9,27 @@ import typer
 
 from . import __version__
 from .compare import compare_records
+from .downstream import check_downstream
 from .loader import iter_records, load_mapping
+from .report import write_reports
 
 app = typer.Typer(no_args_is_help=True, help="Find exact preference reversals between dataset revisions.")
+
+
+def _same_path(left: Path, right: Path) -> bool:
+    return left.resolve() == right.resolve() or (
+        left.exists() and right.exists() and left.samefile(right)
+    )
+
+
+def validate_output_paths(outputs: list[Path], inputs: list[Path]) -> None:
+    for index, output in enumerate(outputs):
+        if any(_same_path(output, source) for source in inputs):
+            raise ValueError("Report outputs must not overwrite an input or column mapping")
+        if any(_same_path(output, other) for other in outputs[:index]):
+            raise ValueError("Report output paths must be distinct")
+        if output.is_dir():
+            raise ValueError(f"Report output is a directory: {output}")
 
 
 @app.command()
@@ -30,20 +48,47 @@ def compare_command(
     new_revision: Annotated[str | None, typer.Option(help="Full new Hub commit hash.")] = None,
     old_file: Annotated[list[str] | None, typer.Option(help="Old Hub file; repeat for shards.")] = None,
     new_file: Annotated[list[str] | None, typer.Option(help="New Hub file; repeat for shards.")] = None,
+    downstream: Annotated[str | None, typer.Option(help="Optional downstream local file or Hub dataset.")] = None,
+    downstream_mapping: Annotated[Path | None, typer.Option(exists=True, dir_okay=False, help="Downstream column mapping JSON.")] = None,
+    downstream_revision: Annotated[str | None, typer.Option(help="Full downstream Hub commit hash.")] = None,
+    downstream_file: Annotated[list[str] | None, typer.Option(help="Downstream Hub file; repeat for shards.")] = None,
     cache_dir: Annotated[Path | None, typer.Option(help="Hub download cache directory.")] = None,
     findings_json: Annotated[Path | None, typer.Option(help="Save all classifications and source rows as JSON.")] = None,
+    summary_json: Annotated[Path | None, typer.Option("--json", help="Write the summary and unparseable coordinates as JSON.")] = None,
+    csv_path: Annotated[Path | None, typer.Option("--csv", help="Write one CSV row per finding.")] = None,
+    html_path: Annotated[Path | None, typer.Option("--html", help="Write a self-contained HTML report.")] = None,
 ) -> None:
     """Print a JSON summary. Duplicate pair keys and equal answers remain ambiguous."""
     try:
-        if findings_json is not None:
-            inputs = {Path(value).resolve() for value in (old, new, old_mapping, new_mapping)}
-            if findings_json.resolve() in inputs:
-                raise ValueError("Findings output must not overwrite an input or column mapping")
+        if downstream is not None and downstream_mapping is None:
+            raise ValueError("--downstream requires --downstream-mapping")
+        if downstream is None and any(value is not None for value in (downstream_mapping, downstream_revision, downstream_file)):
+            raise ValueError("Downstream mapping, revision and files require --downstream")
+        outputs = [path for path in (findings_json, summary_json, csv_path, html_path) if path is not None]
+        inputs = [Path(value) for value in (old, new, old_mapping, new_mapping, downstream, downstream_mapping) if value is not None]
+        validate_output_paths(outputs, inputs)
+        old_issues, new_issues, downstream_issues = [], [], []
+        input_paths: list[Path] = []
         comparison = compare_records(
-            iter_records(old, load_mapping(old_mapping), revision=old_revision, files=old_file, cache_dir=cache_dir),
-            iter_records(new, load_mapping(new_mapping), revision=new_revision, files=new_file, cache_dir=cache_dir),
+            iter_records(old, load_mapping(old_mapping), revision=old_revision, files=old_file, cache_dir=cache_dir, unparseable=old_issues, input_paths=input_paths),
+            iter_records(new, load_mapping(new_mapping), revision=new_revision, files=new_file, cache_dir=cache_dir, unparseable=new_issues, input_paths=input_paths),
         )
-        summary = comparison.summary()
+        downstream_result = None
+        if downstream is not None:
+            downstream_result = check_downstream(
+                comparison,
+                iter_records(downstream, load_mapping(downstream_mapping), revision=downstream_revision, files=downstream_file, cache_dir=cache_dir, unparseable=downstream_issues, input_paths=input_paths),
+                unparseable=downstream_issues,
+            )
+        validate_output_paths(outputs, inputs + input_paths)
+        summary = write_reports(
+            comparison,
+            json_path=summary_json,
+            csv_path=csv_path,
+            html_path=html_path,
+            downstream=downstream_result,
+            unparseable={"old": old_issues, "new": new_issues},
+        )
         if findings_json is not None:
             findings_json.parent.mkdir(parents=True, exist_ok=True)
             findings_json.write_text(
