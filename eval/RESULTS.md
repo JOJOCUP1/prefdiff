@@ -56,8 +56,8 @@ Medians of 5 warm-cache trials on Python 3.11.18, Windows-10-10.0.26200-SP0. Run
 
 | Scope | Python | DuckDB SQL |
 | --- | ---: | ---: |
-| Local input through classified results | 2.0360 s | 1.0869 s |
-| Comparison with indexes/keys prepared | 0.0834 s | 0.0413 s |
+| Local input through classified results | 1.9438 s | 1.2029 s |
+| Comparison with indexes/keys prepared | 0.0688 s | 0.0354 s |
 
 The SQL baseline independently performs NFC/whitespace normalization, SHA-256 identities, duplicate detection and orientation comparison. It uses native DuckDB JSONL/Parquet readers, an in-memory temporary key table and the default thread count. Python uses its normal loader and in-memory indexes. Neither receives precomputed identities from the other. The comparison-only row excludes both implementations' preparation work and must not be read as total runtime.
 

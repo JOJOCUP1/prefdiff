@@ -70,39 +70,39 @@
     },
     "seconds": {
       "python_end_to_end_seconds": [
-        2.0019644999993034,
-        2.0360418999916874,
-        2.1141149000031874,
-        2.1086108000017703,
-        1.8370266999991145
+        1.9041869000066072,
+        2.0592803000181448,
+        1.8323605000041425,
+        1.94380470001488,
+        1.9503984000184573
       ],
       "sql_end_to_end_seconds": [
-        1.1038189000100829,
-        1.0868753000104334,
-        1.000401299999794,
-        1.045329699991271,
-        1.118989500013413
+        1.5274857000040356,
+        1.2094061999814585,
+        1.1373544000089169,
+        1.0798435999895446,
+        1.2028692000021692
       ],
       "python_compare_only_seconds": [
-        0.27895940002053976,
-        0.05516720001469366,
-        0.07495390000985935,
-        0.266475000011269,
-        0.08343869997770526
+        0.2665278000058606,
+        0.04428979998920113,
+        0.04482130001997575,
+        0.1678511000063736,
+        0.06883510001352988
       ],
       "sql_compare_only_seconds": [
-        0.041297699994174764,
-        0.030812700017122552,
-        0.034879999991972,
-        0.045437199994921684,
-        0.04192749998765066
+        0.05154479999328032,
+        0.03733369999099523,
+        0.032314400014001876,
+        0.03446480000275187,
+        0.035431800002697855
       ]
     },
     "median_seconds": {
-      "python_end_to_end_seconds": 2.0360418999916874,
-      "sql_end_to_end_seconds": 1.0868753000104334,
-      "python_compare_only_seconds": 0.08343869997770526,
-      "sql_compare_only_seconds": 0.041297699994174764
+      "python_end_to_end_seconds": 1.94380470001488,
+      "sql_end_to_end_seconds": 1.2028692000021692,
+      "python_compare_only_seconds": 0.06883510001352988,
+      "sql_compare_only_seconds": 0.035431800002697855
     }
   },
   "manifest": {
@@ -150,7 +150,11 @@
         ],
         "verified_api": "https://huggingface.co/api/datasets/llmat/dpo-orpo-mix-50k",
         "card_url": "https://huggingface.co/datasets/llmat/dpo-orpo-mix-50k/blob/d1eec72c709d5b1cde9ca47aae6b39934f8dab01/README.md",
-        "mapping_status": "Deferred: chosen and rejected are chat message arrays; explicit extraction is needed before scanning."
+        "mapping": "downstream.mapping.json",
+        "prompt_scope": "Last user before final assistant in both chosen and rejected message arrays; earlier conversation history and system are excluded.",
+        "sha256": {
+          "data/train-00000-of-00001.parquet": "8ef860a586341e4ac4811633bce2bbf99d4187be05fd59ce82b356e59aca8c4c"
+        }
       }
     }
   }

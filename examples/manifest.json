@@ -43,7 +43,11 @@
       ],
       "verified_api": "https://huggingface.co/api/datasets/llmat/dpo-orpo-mix-50k",
       "card_url": "https://huggingface.co/datasets/llmat/dpo-orpo-mix-50k/blob/d1eec72c709d5b1cde9ca47aae6b39934f8dab01/README.md",
-      "mapping_status": "Deferred: chosen and rejected are chat message arrays; explicit extraction is needed before scanning."
+      "mapping": "downstream.mapping.json",
+      "prompt_scope": "Last user before final assistant in both chosen and rejected message arrays; earlier conversation history and system are excluded.",
+      "sha256": {
+        "data/train-00000-of-00001.parquet": "8ef860a586341e4ac4811633bce2bbf99d4187be05fd59ce82b356e59aca8c4c"
+      }
     }
   }
 }
