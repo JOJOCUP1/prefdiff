@@ -15,6 +15,11 @@ matching. `registry/index.json` checksums the resulting hash-only catalogs.
 These are source-relative version changes, not independent quality judgments.
 The 47,399 Alpaca edits include formatting and wording changes beyond the
 normalization rule. No claim is made that every edit improves an answer.
+For example, [all 15 TRL edit matches](TRL_EDITS.md) are cross-registry Alpaca
+overlaps, including quotation/punctuation changes, a preface, and wording or
+content rewrites. TRL matches the newer H4 preference identities exactly and
+has no old UltraFeedback registry matches. Edited outputs do not establish
+superseded preference labels and are excluded from the strict headline tiers.
 Unmatched or edited instructions have no reliable lineage: 2,722 old and 2,477
 new rows remain unmatched; three old duplicate-prompt rows are excluded.
 
