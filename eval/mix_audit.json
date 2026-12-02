@@ -1,0 +1,226 @@
+{
+  "origin_sanity": {
+    "column": "origin",
+    "value": "intel_orca",
+    "rows": 3961,
+    "parsed_rows": 3961,
+    "unparseable_rows": 0,
+    "unique_keys": 3961,
+    "matches_any_argilla_key": 3961,
+    "match_rate": 1.0,
+    "unmatched_parsed_rows": 0,
+    "same_argilla_orientation": 3961,
+    "argilla_status_counts": {
+      "swapped": 207,
+      "tie": 3406,
+      "unchanged": 348
+    },
+    "comparison_class_counts": {
+      "ambiguous": 2,
+      "reversed": 207,
+      "same_orientation": 3752
+    },
+    "unmatched_examples": []
+  },
+  "filter_reconstruction": {
+    "documented": {
+      "predicate": "chosen_score >= 9 and not in_gsm8k_train",
+      "retained_keys": 7466,
+      "matching_keys": 3961,
+      "missing_from_orca_slice": 3505,
+      "unexpected_in_orca_slice": 0,
+      "exact_key_set": false
+    },
+    "documented_without_ties": {
+      "predicate": "chosen_score >= 9 and not in_gsm8k_train and status != 'tie'",
+      "retained_keys": 4060,
+      "matching_keys": 555,
+      "missing_from_orca_slice": 3505,
+      "unexpected_in_orca_slice": 3406,
+      "exact_key_set": false
+    },
+    "inferred_both_ratings": {
+      "predicate": "both rating values >= 9 and not in_gsm8k_train",
+      "retained_keys": 3961,
+      "matching_keys": 3961,
+      "missing_from_orca_slice": 0,
+      "unexpected_in_orca_slice": 0,
+      "exact_key_set": true
+    }
+  },
+  "absent_reversed_pairs": {
+    "total": 1759,
+    "overlapping_conditions": {
+      "chosen_score_below_9": 1130,
+      "chosen_score_missing": 0,
+      "tie": 0,
+      "gsm8k": 3,
+      "other_rating_below_9_with_high_chosen": 629,
+      "ratings_missing": 0
+    },
+    "documented_filter_partition": {
+      "chosen_score_below_9": 1130,
+      "chosen_score_missing": 0,
+      "gsm8k": 3,
+      "unexplained": 626
+    },
+    "inferred_filter_partition": {
+      "chosen_score_below_9": 1130,
+      "chosen_score_missing": 0,
+      "gsm8k": 3,
+      "other_rating_below_9": 626,
+      "ratings_missing": 0,
+      "unexplained": 0
+    },
+    "partition_precedence": "missing chosen score, chosen score below 9, GSM8K, then (inferred only) missing ratings or other rating below 9",
+    "unexplained_by_documented_filter_examples": [
+      {
+        "key": "004186cc3520e55cdc032887d5e6d5981ef05cc8584b690520ee3a2740102538",
+        "argilla_source": "hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet",
+        "argilla_row_index": 11595,
+        "chosen_score": 9.0,
+        "rating": [
+          9.0,
+          5.0
+        ],
+        "status": "swapped",
+        "in_gsm8k_train": false,
+        "flags": {
+          "chosen_score_below_9": false,
+          "chosen_score_missing": false,
+          "tie": false,
+          "gsm8k": false,
+          "other_rating_below_9_with_high_chosen": true,
+          "ratings_missing": false
+        },
+        "documented_filter_reason": "unexplained",
+        "inferred_filter_reason": "other_rating_below_9"
+      },
+      {
+        "key": "006f03aa6b3a80f1194de529e1bae95a9eecf756dfe1485e105d58199733739e",
+        "argilla_source": "hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet",
+        "argilla_row_index": 8484,
+        "chosen_score": 10.0,
+        "rating": [
+          8.0,
+          10.0
+        ],
+        "status": "swapped",
+        "in_gsm8k_train": false,
+        "flags": {
+          "chosen_score_below_9": false,
+          "chosen_score_missing": false,
+          "tie": false,
+          "gsm8k": false,
+          "other_rating_below_9_with_high_chosen": true,
+          "ratings_missing": false
+        },
+        "documented_filter_reason": "unexplained",
+        "inferred_filter_reason": "other_rating_below_9"
+      },
+      {
+        "key": "00ca0057d5ea63f71702596070b03c2a2f6c35ef4ba5a37b7309a6bee776bd65",
+        "argilla_source": "hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet",
+        "argilla_row_index": 6816,
+        "chosen_score": 10.0,
+        "rating": [
+          10.0,
+          1.0
+        ],
+        "status": "swapped",
+        "in_gsm8k_train": false,
+        "flags": {
+          "chosen_score_below_9": false,
+          "chosen_score_missing": false,
+          "tie": false,
+          "gsm8k": false,
+          "other_rating_below_9_with_high_chosen": true,
+          "ratings_missing": false
+        },
+        "documented_filter_reason": "unexplained",
+        "inferred_filter_reason": "other_rating_below_9"
+      },
+      {
+        "key": "0108472a9f96cc71951102b9dabf12ae45b9adee71c8904c578b24ca7edd385b",
+        "argilla_source": "hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet",
+        "argilla_row_index": 4720,
+        "chosen_score": 10.0,
+        "rating": [
+          10.0,
+          8.0
+        ],
+        "status": "swapped",
+        "in_gsm8k_train": false,
+        "flags": {
+          "chosen_score_below_9": false,
+          "chosen_score_missing": false,
+          "tie": false,
+          "gsm8k": false,
+          "other_rating_below_9_with_high_chosen": true,
+          "ratings_missing": false
+        },
+        "documented_filter_reason": "unexplained",
+        "inferred_filter_reason": "other_rating_below_9"
+      },
+      {
+        "key": "01cdd4610a0988b22cc3768c0d198fa6f0ef3a00c675212e194e6c73868ec695",
+        "argilla_source": "hf://datasets/argilla/distilabel-intel-orca-dpo-pairs@0b10ec0df32c919f95126b203c8f5962b6875896/data/train-00000-of-00001.parquet",
+        "argilla_row_index": 9438,
+        "chosen_score": 9.0,
+        "rating": [
+          9.0,
+          8.0
+        ],
+        "status": "swapped",
+        "in_gsm8k_train": false,
+        "flags": {
+          "chosen_score_below_9": false,
+          "chosen_score_missing": false,
+          "tie": false,
+          "gsm8k": false,
+          "other_rating_below_9_with_high_chosen": true,
+          "ratings_missing": false
+        },
+        "documented_filter_reason": "unexplained",
+        "inferred_filter_reason": "other_rating_below_9"
+      }
+    ]
+  },
+  "interpretation": "The mix card names cleaned Argilla as its source. Zero old-orientation matches are expected by construction. Exact agreement with a stricter filter is an inference from the stored rows, not proof of the unpublished build process.",
+  "inputs": {
+    "old": {
+      "repo_id": "Intel/orca_dpo_pairs",
+      "revision": "624952e3f420ae18d88b31977ee2ea436c833abb",
+      "files": [
+        "orca_rlhf.jsonl"
+      ],
+      "sha256": {
+        "orca_rlhf.jsonl": "ccfb85f1dc86bb7a016db1f3e96ccc74d3f28dc9bd4bd65a1f861c2773e0848f"
+      }
+    },
+    "new": {
+      "repo_id": "argilla/distilabel-intel-orca-dpo-pairs",
+      "revision": "0b10ec0df32c919f95126b203c8f5962b6875896",
+      "files": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "sha256": {
+        "data/train-00000-of-00001.parquet": "a6d5aacb9bffba634a6b3605a6ff5f53aca93dc96c9d6dc2d27a88e11b41faaf"
+      }
+    },
+    "downstream": {
+      "repo_id": "llmat/dpo-orpo-mix-50k",
+      "revision": "d1eec72c709d5b1cde9ca47aae6b39934f8dab01",
+      "files": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "sha256": {
+        "data/train-00000-of-00001.parquet": "8ef860a586341e4ac4811633bce2bbf99d4187be05fd59ce82b356e59aca8c4c"
+      }
+    }
+  },
+  "sources": {
+    "mix_card": "https://huggingface.co/datasets/llmat/dpo-orpo-mix-50k/blob/d1eec72c709d5b1cde9ca47aae6b39934f8dab01/README.md",
+    "argilla_card": "https://huggingface.co/datasets/argilla/distilabel-intel-orca-dpo-pairs/blob/0b10ec0df32c919f95126b203c8f5962b6875896/README.md"
+  }
+}
