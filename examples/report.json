@@ -1,0 +1,34 @@
+{
+  "old_rows": 12859,
+  "new_rows": 12859,
+  "pair_keys": 12859,
+  "counts": {
+    "same_orientation": 10891,
+    "reversed": 1966,
+    "only_in_old": 0,
+    "only_in_new": 0,
+    "ambiguous": 2
+  },
+  "ambiguous_old_rows": 2,
+  "ambiguous_new_rows": 2,
+  "unparseable_rows": {
+    "old": 0,
+    "new": 0,
+    "downstream": 0
+  },
+  "unparseable": {
+    "old": [],
+    "new": [],
+    "downstream": []
+  },
+  "downstream": {
+    "parsed_rows": 54176,
+    "unparseable_rows": 0,
+    "counts": {
+      "contains_old_orientation": 0,
+      "contains_new_orientation": 207,
+      "not_present": 1759,
+      "ambiguous": 0
+    }
+  }
+}

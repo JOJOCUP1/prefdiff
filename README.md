@@ -1,8 +1,8 @@
 # prefdiff
 
-Find examples whose chosen and rejected answers swapped between two preference dataset revisions, even when row order or IDs changed. Runs locally with Python 3.11. No model calls, server, or database service.
+Find examples whose chosen and rejected answers swapped between two preference dataset revisions, even when row order or IDs changed. Check whether a downstream mix contains those pairs, then share a readable report with exact source coordinates. Runs locally with Python 3.11. No model calls, server, or database service.
 
-This is the evaluation checkpoint. The loader, exact identities, comparison CLI, answer-key evaluation, and DuckDB baseline are implemented. HTML reporting, the final CSV/report module, and downstream scanning are deferred until the evaluation is reviewed.
+The real [HTML report](examples/report.html), [CSV findings](examples/report.csv), and [JSON summary](examples/report.json) compare the pinned Intel and Argilla datasets and check the pinned llmat mixture. Download the HTML and open it locally; all text and styling are included in the file.
 
 ## Install and try it
 
@@ -10,13 +10,15 @@ This is the evaluation checkpoint. The loader, exact identities, comparison CLI,
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -e '.[dev,eval]'
-prefdiff compare examples/old.jsonl examples/new.jsonl --old-mapping examples/simple.mapping.json --new-mapping examples/simple.mapping.json
+prefdiff compare examples/old.jsonl examples/new.jsonl --old-mapping examples/simple.mapping.json --new-mapping examples/simple.mapping.json --json summary.json --csv findings.csv --html report.html
 python -m pytest -q
 ```
 
 On macOS/Linux, activate with `source .venv/bin/activate`. For the measured dependency versions, install `requirements.lock` before installing the project: `python -m pip install -r requirements.lock`, then `python -m pip install -e . --no-deps`. The package needs only its base dependencies for comparisons; DuckDB and pytest are evaluation/development extras.
 
-The small example prints one reversal and one unchanged pair. `prefdiff compare --help` lists all options. Add `--findings-json findings.json` to save every classification, original text, and source coordinates alongside the summary. Existing output files are replaced; inputs and mapping files are protected from being overwritten by that option.
+The small example prints one reversal and one unchanged pair. `prefdiff compare --help` lists all options. `--json` writes the summary and unparseable coordinates; `--csv` writes one row per finding with reasons, informational notes, old/new coordinates, and downstream status/coordinates; `--html` writes the self-contained report. The HTML shows each reversed prompt once and the old/new chosen and rejected answers side by side, with downstream badges and a separate ambiguity/unparseable section. Long texts use plain `<details>` elements without truncating the content. No JavaScript or external resources are used.
+
+The existing `--findings-json findings.json` option still saves all classifications and original source text. Output paths must be distinct and cannot overwrite any input or mapping, including symlink/hardlink aliases and downloaded cache files. Existing unrelated output files are replaced. Malformed rows are reported with coordinates and excluded from matching; file-level failures, such as a missing mapped Parquet column, stop the command.
 
 ## Inputs and matching
 
@@ -50,7 +52,7 @@ Downloads happen only for remote inputs. Once files are local, comparisons need 
 
 ## Evaluation
 
-All three requested repositories were verified and pinned in [examples/manifest.json](examples/manifest.json). The two evaluation files also have SHA-256 checksums. The scanner maps Intel `question` and Argilla `input` as prompts and consumes only `chosen` and `rejected` alongside them. Parquet reads project these columns. Only `eval/` reads Argilla's original answers and swap markers, after scanning has completed.
+All three requested repositories were verified and pinned with SHA-256 file checksums in [examples/manifest.json](examples/manifest.json). The scanner maps Intel `question` and Argilla `input` as prompts and consumes only `chosen` and `rejected` alongside them. Parquet reads project these columns. Only `eval/` reads Argilla's original answers and swap markers, after scanning has completed.
 
 Reproduce the full evaluation and benchmark:
 
@@ -84,25 +86,71 @@ python -m baseline.run path/to/intel.jsonl path/to/argilla.parquet --old-mapping
 
 DuckDB runs in process with temporary in-memory tables. Both implementations read the same local files, normalize their own text, and return identical classifications in the evaluation. The benchmark reports complete local scans and comparison with prepared identities separately, using warm-cache repeated trials. SQL is as good at detecting these exact swaps. The tool's useful additions are the loader, source coordinates, explicit ambiguity results, and CLI; this project does not claim better reversal detection than a correct SQL query.
 
-Five-trial medians on the recorded Windows/Python 3.11.18 environment were **2.0360 s for prefdiff and 1.0869 s for SQL** from local files through classifications. Prepared comparison took 0.0834 s and 0.0413 s respectively. SQL was faster on this dataset. Python retains full row references; the baseline materializes keys, classes, and counts, so the outputs have different memory costs. Downloads and answer-key evaluation are excluded from both timings.
+Five-trial medians on the recorded Windows/Python 3.11.18 environment were **1.9438 s for prefdiff and 1.2029 s for SQL** from local files through classifications. Prepared comparison took 0.0688 s and 0.0354 s respectively. SQL was faster on this dataset. Python retains full row references; the baseline materializes keys, classes, and counts, so the outputs have different memory costs. Downloads, answer-key evaluation, downstream checks, and report writing are outside this comparison benchmark. The report and downstream workflow are the additions beyond that baseline query.
 
-## Limits and next step
+## Downstream mix
+
+Add `--downstream`, `--downstream-mapping`, and a full `--downstream-revision` for a Hub input. Local JSONL/Parquet inputs do not need a revision. `--downstream-file` selects repository files just like the old/new options.
+
+For message arrays, use this explicit mapping:
+
+```json
+{"chosen": "chosen", "rejected": "rejected", "extraction": "chat_last_turn"}
+```
+
+Both arrays must contain objects with string `role` and `content` fields, end with an assistant message, and contain a preceding user message. The prompt is the last user content before the final assistant; the answer is the final assistant content. Both extracted prompts must agree after NFC/whitespace normalization. The prompt column is omitted because it is derived. Earlier history, system messages, and the mix's scalar prompt column are excluded. Rows outside this rule are unparseable and retain their original file and row index; they are never repaired or guessed.
+
+On all 54,176 rows of the pinned `llmat/dpo-orpo-mix-50k`:
+
+| Reversed-pair status | Count |
+| --- | ---: |
+| `contains_old_orientation` | 0 |
+| `contains_new_orientation` | 207 |
+| `not_present` | 1,759 |
+| `ambiguous` | 0 |
+
+There were zero unparseable mix rows. All 207 exact matches use the cleaned orientation. A duplicate matching key is ambiguous even if every copy has the same orientation. `not_present` means the extracted identity was not found among parsed rows; it does not rule out edited or differently contextualized versions. See [eval/DOWNSTREAM.md](eval/DOWNSTREAM.md) for five examples with coordinates and [eval/downstream_metrics.json](eval/downstream_metrics.json) for every reversed pair's result.
+
+Reproduce the downstream evaluation:
+
+```powershell
+python -m eval.downstream --manifest examples/manifest.json --cache-dir .cache/huggingface --output eval
+```
+
+Regenerate all three real reports:
+
+```powershell
+prefdiff compare Intel/orca_dpo_pairs argilla/distilabel-intel-orca-dpo-pairs `
+  --old-mapping examples/old.mapping.json --new-mapping examples/new.mapping.json `
+  --old-revision 624952e3f420ae18d88b31977ee2ea436c833abb `
+  --new-revision 0b10ec0df32c919f95126b203c8f5962b6875896 `
+  --old-file orca_rlhf.jsonl --new-file data/train-00000-of-00001.parquet `
+  --downstream llmat/dpo-orpo-mix-50k --downstream-mapping examples/downstream.mapping.json `
+  --downstream-revision d1eec72c709d5b1cde9ca47aae6b39934f8dab01 `
+  --downstream-file data/train-00000-of-00001.parquet --cache-dir .cache/huggingface `
+  --json examples/report.json --csv examples/report.csv --html examples/report.html
+```
+
+The line continuations above are PowerShell syntax. Join the lines or use your shell's continuation syntax elsewhere.
+
+## Limits
 
 - Changes beyond whitespace or NFC, including punctuation and paraphrases, create different identities. An edited pair appears as old-only and new-only.
 - Duplicate pair keys are excluded even when all duplicate rows agree on orientation. Repeated prompts with different pairs remain eligible.
 - The example mapping excludes `system` text. It compares question/answer pairs, not complete training conversations. Changing only unmapped fields cannot be detected.
 - Equal normalized answers have no orientation. Tie metadata is unavailable to the scanner, so preserved chosen/rejected order remains unchanged.
-- Flat text columns are supported now. The pinned downstream mixture has chat-message arrays and requires explicit extraction rules before downstream support is added.
+- Chat extraction compares the last user/assistant turn, not the full conversation. Earlier context changes can therefore be invisible to this identity.
+- Unparseable rows never produce keys. If any occur, absence claims apply only to parsed rows; the JSON and HTML list each excluded coordinate.
 - No fuzzy matching or semantic judgment is performed. SHA-256 collisions are assumed negligible.
 
-Decisions are recorded in [DECISIONS.md](DECISIONS.md). After this checkpoint, the remaining work is the optional downstream check and the JSON/CSV/static HTML report, with old and new rows side by side for reversed pairs.
+Decisions are recorded in [DECISIONS.md](DECISIONS.md). These are label-agreement and exact-identity checks, not independent judgments of answer quality.
 
 ## Layout
 
 ```text
-src/prefdiff/   loader, identity, compare, CLI
-eval/          answer-key audit, measured results, disagreement coordinates
+src/prefdiff/   loader, identity, compare, downstream, report, CLI
+eval/          answer-key audit, downstream evaluation, timings and coordinates
 baseline/      independent DuckDB SQL and runner
 tests/         small fixtures and parity checks
-examples/      sample rows, column mappings, pinned dataset manifest
+examples/      sample rows, column mappings, pinned manifest and real reports
 ```
