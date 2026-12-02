@@ -4,7 +4,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts.post_outreach import post_outreach, validate_posts
+from scripts.post_outreach import post_outreach as checked_outreach, validate_posts
+
+
+def post_outreach(root, **kwargs):
+    gate = SimpleNamespace(run=lambda destination, action: action())
+    return checked_outreach(root, gate_factory=lambda root: gate, review=lambda api, repo: [],
+                            verify=lambda root, paths: None, **kwargs)
 
 
 ROOT = Path(__file__).resolve().parents[1]

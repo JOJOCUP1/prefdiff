@@ -1,0 +1,40 @@
+{
+  "datasets": [
+    {
+      "repo_id": "GenRM/orca_dpo_pairs-Intel",
+      "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
+      "folder": "outputs/proposals/GenRM--orca_dpo_pairs-Intel",
+      "files": [
+        "orca_rlhf.jsonl"
+      ],
+      "changed_rows": 1966,
+      "remaining_old_rows": 0,
+      "sha256": {
+        "orca_rlhf.jsonl": "27ba83acf4c27b7771ba29bdc6a6322280b2675c8a6f756c88ec19f876084491",
+        "proposal.json": "8c45714fb13d6caa763960b03a75e061a3de46833c1d1414a74dad2994164065",
+        "PR.md": "b686a4f42b08c78caf282f07e5431d0d8dd4e880657c3228817590c32c59adc5"
+      },
+      "prior_report_found": false,
+      "status": "prepared_not_posted",
+      "reason": "HF_TOKEN is not set"
+    },
+    {
+      "repo_id": "Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "revision": "74d9b8be1f8bd6211518a8c96b033e27d35577d5",
+      "folder": "outputs/proposals/Zangs3011--intel_orca_dpo_pairs_ChatML_format",
+      "files": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "changed_rows": 1966,
+      "remaining_old_rows": 0,
+      "sha256": {
+        "data/train-00000-of-00001.parquet": "61f0054962b0dfdec8a04da1110e6a6f534bd75535b8e1fcd18789ac74a49c25",
+        "proposal.json": "164fff57fb7032627ee9e9164bfbbd286d608032a4c89a153d0a5909b80e7aab",
+        "PR.md": "4e35cbb73829023948a53d174ef928cd4f89ad4f202f4a270bef64f48cd2ed88"
+      },
+      "prior_report_found": false,
+      "status": "prepared_not_posted",
+      "reason": "HF_TOKEN is not set"
+    }
+  ]
+}

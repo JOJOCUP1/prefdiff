@@ -6,8 +6,14 @@ import argparse
 import json
 import os
 from pathlib import Path
+import sys
+
+if __package__ in {None, ""}:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from huggingface_hub import HfApi
+
+from scripts.publication import PublicationGate, RateLimited, existing_report, verify_results
 
 
 def write_status(directory: Path, state: dict) -> None:
@@ -58,13 +64,16 @@ def validate_posts(root: Path) -> list[dict]:
     return posts
 
 
-def post_outreach(root: Path, *, api_factory=HfApi) -> dict:
+def post_outreach(root: Path, *, api_factory=HfApi, gate_factory=PublicationGate, review=existing_report, verify=verify_results) -> dict:
     posts = validate_posts(root)
     directory = root / "outreach"
     status_path = directory / "status.json"
     state = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {"datasets": {}}
     token = os.environ.get("HF_TOKEN")
     api = api_factory(token=token, endpoint="https://huggingface.co") if token else None
+    gate = gate_factory(root)
+    if api is not None:
+        verify(root, ["eval/audit.json", "examples/manifest.json", "outreach/posts.json"])
     for post in posts:
         repo_id = post["repo_id"]
         previous = state["datasets"].get(repo_id, {})
@@ -83,16 +92,29 @@ def post_outreach(root: Path, *, api_factory=HfApi) -> dict:
         elif api is None:
             current.update(status="skipped", reason="HF_TOKEN is not set")
         else:
+            try:
+                earlier = review(api, repo_id)
+            except RateLimited:
+                (root / "outputs").mkdir(exist_ok=True)
+                (root / "outputs/publication_halt.json").write_text('{"reason":"Community rate limit"}')
+                raise
+            if earlier:
+                current.update(status="skipped", reason="An earlier related report needs review: " + ", ".join(earlier))
+                write_status(directory, state)
+                continue
             current.update(status="posting", reason="Submission started; review if interrupted")
             write_status(directory, state)
             try:
-                discussion = api.create_discussion(repo_id=repo_id, repo_type="dataset",
-                                                   title=post["title"], description=post["body"])
+                discussion = gate.run("hf:dataset:" + repo_id, lambda: api.create_discussion(repo_id=repo_id, repo_type="dataset",
+                                                   title=post["title"], description=post["body"]))
                 number = discussion.num
                 if not isinstance(number, int) or number < 1:
                     raise ValueError("Missing discussion number")
             except Exception as error:
                 current.update(status="needs_review", reason=f"Submission outcome needs review ({type(error).__name__})")
+                if isinstance(error, RateLimited) or getattr(getattr(error, "response", None), "status_code", None) == 429:
+                    write_status(directory, state)
+                    break
             else:
                 current.update(status="posted", reason="",
                                discussion_url=f"https://huggingface.co/datasets/{repo_id}/discussions/{number}")
