@@ -1,5 +1,8 @@
 # Decisions
 
+- Synthetic truth tracks source-coordinate pairs independently of scanner hashes. Report both all-intended-swap recall and exact-eligible recall, retaining edited and duplicate-key misses in the former. The difflib baseline matches raw answer swaps among changed lines, rather than treating every changed line as a reversal. Undefined precision or recall stays undefined.
+- The second real evaluation combines only UltraFeedback preference splits, excluding SFT/generation views of the same rows. Its 30-finding review checks text and label orientation, not answer quality. Pair resampling and filtering create substantial unmatched identities; no exhaustive recall claim is made without a separate answer key.
+
 - Additional serialization rules are opt-in. `text_end_tokens` accepts one question and an optional system prefix separated by explicit endoftext tokens, plus exact answer suffixes. `chatml_messages` accepts an optional system block, one user block, and complete assistant answer blocks. Reject extra turns or embedded framing. Never rotate mislabeled columns to recover a plausible row.
 - The bounded wider audit records search hits separately from inspected candidates. All four selected new candidates are scanned. ZIP CSV support is an evaluation transport with an explicitly pinned archive/member and checksum, not automatic CLI format inference. Duplicate matches remain ambiguous; malformed rows qualify absence claims. Compact audit files keep five coordinate examples; full exclusions stay in ignored outputs.
 

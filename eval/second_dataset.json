@@ -1,0 +1,975 @@
+{
+  "dataset": "HuggingFaceH4/ultrafeedback_binarized",
+  "inputs": {
+    "old": {
+      "repo_id": "HuggingFaceH4/ultrafeedback_binarized",
+      "revision": "292c16329d921287c4166934cac1a6ad1e13a6c5",
+      "files": [
+        "data/test_prefs-00000-of-00001-b403a43ee1c9b23c.parquet",
+        "data/train_prefs-00000-of-00001-17309c769bfe5733.parquet"
+      ],
+      "mapping": "downstream.mapping.json",
+      "split": "train_prefs+test_prefs",
+      "split_files": {
+        "train_prefs": [
+          "data/train_prefs-00000-of-00001-17309c769bfe5733.parquet"
+        ],
+        "test_prefs": [
+          "data/test_prefs-00000-of-00001-b403a43ee1c9b23c.parquet"
+        ]
+      },
+      "sizes": {
+        "data/test_prefs-00000-of-00001-b403a43ee1c9b23c.parquet": 7116519,
+        "data/train_prefs-00000-of-00001-17309c769bfe5733.parquet": 221598833
+      },
+      "sha256": {
+        "data/test_prefs-00000-of-00001-b403a43ee1c9b23c.parquet": "681c0312a2f2dac87579fbbee4c1f263650cd3880ae158ec4e54a10ea669176f",
+        "data/train_prefs-00000-of-00001-17309c769bfe5733.parquet": "e17c3e6817940aff4b5e0aa3c420606ad84359c1c98f18457ea9a2a7242ac5d8"
+      },
+      "card_url": "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/blob/292c16329d921287c4166934cac1a6ad1e13a6c5/README.md",
+      "file_rows": {
+        "data/test_prefs-00000-of-00001-b403a43ee1c9b23c.parquet": 2000,
+        "data/train_prefs-00000-of-00001-17309c769bfe5733.parquet": 61966
+      },
+      "rows": 63966,
+      "row_counts": {
+        "train_prefs": 61966,
+        "test_prefs": 2000
+      },
+      "verified_api": "https://huggingface.co/api/datasets/HuggingFaceH4/ultrafeedback_binarized/revision/292c16329d921287c4166934cac1a6ad1e13a6c5"
+    },
+    "new": {
+      "repo_id": "HuggingFaceH4/ultrafeedback_binarized",
+      "revision": "3949bf5f8c17c394422ccfab0c31ea9c20bdeb85",
+      "files": [
+        "data/test_prefs-00000-of-00001.parquet",
+        "data/train_prefs-00000-of-00001.parquet"
+      ],
+      "mapping": "downstream.mapping.json",
+      "split": "train_prefs+test_prefs",
+      "split_files": {
+        "train_prefs": [
+          "data/train_prefs-00000-of-00001.parquet"
+        ],
+        "test_prefs": [
+          "data/test_prefs-00000-of-00001.parquet"
+        ]
+      },
+      "sizes": {
+        "data/test_prefs-00000-of-00001.parquet": 7291160,
+        "data/train_prefs-00000-of-00001.parquet": 225891836
+      },
+      "sha256": {
+        "data/test_prefs-00000-of-00001.parquet": "e9dab2789f419d4204d73ec2c860af6d88d466b906e0109e69b96075467eb389",
+        "data/train_prefs-00000-of-00001.parquet": "0f951ca4502001d31f3e4c70716ae51d20e4ce4f847d12b6a6695a40d4d353a8"
+      },
+      "card_url": "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/blob/3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/README.md",
+      "file_rows": {
+        "data/test_prefs-00000-of-00001.parquet": 2000,
+        "data/train_prefs-00000-of-00001.parquet": 61135
+      },
+      "rows": 63135,
+      "row_counts": {
+        "train_prefs": 61135,
+        "test_prefs": 2000
+      },
+      "verified_api": "https://huggingface.co/api/datasets/HuggingFaceH4/ultrafeedback_binarized/revision/3949bf5f8c17c394422ccfab0c31ea9c20bdeb85"
+    }
+  },
+  "scope": "train_prefs and test_prefs combined on each side; SFT and generation copies excluded",
+  "comparison": {
+    "old_rows": 63966,
+    "new_rows": 63135,
+    "pair_keys": 106137,
+    "counts": {
+      "same_orientation": 20550,
+      "reversed": 247,
+      "only_in_old": 42784,
+      "only_in_new": 41887,
+      "ambiguous": 669
+    },
+    "ambiguous_old_rows": 385,
+    "ambiguous_new_rows": 451
+  },
+  "unparseable": {
+    "old": {
+      "count": 0,
+      "examples": []
+    },
+    "new": {
+      "count": 0,
+      "examples": []
+    }
+  },
+  "reversal_split_transitions": {
+    "test_prefs -> test_prefs": 2,
+    "test_prefs -> train_prefs": 8,
+    "train_prefs -> test_prefs": 8,
+    "train_prefs -> train_prefs": 229
+  },
+  "ambiguity_reasons": {
+    "duplicate_identity_old": 3,
+    "identical_answers": 666
+  },
+  "unmatched_prompt_overlap": {
+    "old": {
+      "keys_with_prompt_still_in_other_revision": 41954,
+      "keys_with_prompt_absent_from_other_revision": 830
+    },
+    "new": {
+      "keys_with_prompt_still_in_other_revision": 41887,
+      "keys_with_prompt_absent_from_other_revision": 0
+    }
+  },
+  "review": {
+    "seed": 20261202,
+    "population": "all reversed findings in sorted pair-key order",
+    "sample_size": 30,
+    "sampling": "uniform random without replacement",
+    "manual_reviewed": 30,
+    "direct_text_checks_passed": 30,
+    "meaning": "Structural label-swap verification, not independent answer-quality assessment or an exhaustive recall estimate."
+  },
+  "sample": [
+    {
+      "key": "2a00b3dc944fed8f603be27c13fb9c1f12f8ca262283f5b9a8a5ce40e43e813e",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 44012
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 44100
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "2a00b3dc944fed8f603be27c13fb9c1f12f8ca262283f5b9a8a5ce40e43e813e",
+        "verdict": "confirmed_reversal",
+        "note": "Asynchronous-lock request: the short unfinished sentence and the longer RxJava code response exchange positions."
+      }
+    },
+    {
+      "key": "a26938ddcbe9426e18178ffc125cefc978409eb5cd2267491eabe458c470a154",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 51097
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 50407
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "a26938ddcbe9426e18178ffc125cefc978409eb5cd2267491eabe458c470a154",
+        "verdict": "confirmed_reversal",
+        "note": "CDC reading-comprehension question: the expanded agency-name sentence and the single-word CDC answer exchange positions."
+      }
+    },
+    {
+      "key": "53ba1bb11833eced4d91829df2a49a7055a971111302a55d2478ec3199c1d840",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 13166
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 15863
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "53ba1bb11833eced4d91829df2a49a7055a971111302a55d2478ec3199c1d840",
+        "verdict": "confirmed_reversal",
+        "note": "Darfur entailment task: the numeric string response and the response explaining a zero label exchange positions."
+      }
+    },
+    {
+      "key": "02f0bde3cdf6750290dc3a0d43f37f07944897d667724f744a92d8ef2bd9508a",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 59984
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 59180
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "02f0bde3cdf6750290dc3a0d43f37f07944897d667724f744a92d8ef2bd9508a",
+        "verdict": "confirmed_reversal",
+        "note": "Malayalam-to-Marathi request: the long mixed-script response and the shorter Devanagari response exchange positions; translation quality was not adjudicated."
+      }
+    },
+    {
+      "key": "c1278a6bd5d6931623694ac0938c7a094e5595382ed750928ccf3d45588f8f18",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 58730
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 57938
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "c1278a6bd5d6931623694ac0938c7a094e5595382ed750928ccf3d45588f8f18",
+        "verdict": "confirmed_reversal",
+        "note": "Panjabi translation request: the two Gurmukhi responses exchange positions; the newly chosen text retains its replacement characters unchanged."
+      }
+    },
+    {
+      "key": "eb980d58615f0361934822e1bffc067b355a65b592cc78b2ff7ba66bcf37dac6",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 35379
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 34898
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "eb980d58615f0361934822e1bffc067b355a65b592cc78b2ff7ba66bcf37dac6",
+        "verdict": "confirmed_reversal",
+        "note": "Pupil/vision yes-no task: the list of literary titles and the one-word No answer exchange positions."
+      }
+    },
+    {
+      "key": "1f1a28dd411679660b35e134630df68170aad68d4ce148c1524c280de7be53ca",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 42611
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 42032
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "1f1a28dd411679660b35e134630df68170aad68d4ce148c1524c280de7be53ca",
+        "verdict": "confirmed_reversal",
+        "note": "Burmese translation task: the mixed-script response and the English response with a word breakdown exchange positions; translation accuracy was not adjudicated."
+      }
+    },
+    {
+      "key": "f1651bbf9b9076f38ff72d2fe28621c7a3032e4dbf13425f2f35ce456a15daec",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 10365
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 20025
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "f1651bbf9b9076f38ff72d2fe28621c7a3032e4dbf13425f2f35ce456a15daec",
+        "verdict": "confirmed_reversal",
+        "note": "Oriya-to-Panjabi task: the response repeating the source text and the refusal response exchange positions."
+      }
+    },
+    {
+      "key": "87b5d7f35f8179ce3862d32bf825b3da960a66eee96d59083f8511d4bf0d8137",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 17788
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 585
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "87b5d7f35f8179ce3862d32bf825b3da960a66eee96d59083f8511d4bf0d8137",
+        "verdict": "confirmed_reversal",
+        "note": "So Television acquisition passage: the repeated question and the explanatory paragraph exchange positions."
+      }
+    },
+    {
+      "key": "4037aa15d616a34b04a1c0e8bf8bfc318cae13795b2d67090eab6d2cf7536a50",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 20517
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 23004
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "4037aa15d616a34b04a1c0e8bf8bfc318cae13795b2d67090eab6d2cf7536a50",
+        "verdict": "confirmed_reversal",
+        "note": "English-to-Gujarati exercise: the English sentence copy and the multipart translation response exchange positions."
+      }
+    },
+    {
+      "key": "93a2b265317e6974ed7a110ba0c5d4524e2d94ad01010780a08bc88b4c38d2db",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 11047
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 2321
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "93a2b265317e6974ed7a110ba0c5d4524e2d94ad01010780a08bc88b4c38d2db",
+        "verdict": "confirmed_reversal",
+        "note": "Panjabi input task: the elephant-story response and the longer TV/media interpretation exchange positions."
+      }
+    },
+    {
+      "key": "f6fe1e4bbf039e964f9f6c8f69ea59335bc869d0ecc31a7a5462ff16b7890c7d",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 5639
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 33458
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "f6fe1e4bbf039e964f9f6c8f69ea59335bc869d0ecc31a7a5462ff16b7890c7d",
+        "verdict": "confirmed_reversal",
+        "note": "Invoice SQL procedure request: the empty response and the stored-procedure editing explanation exchange positions; empty text is a distinct answer here."
+      }
+    },
+    {
+      "key": "fd2a4e7fd76984b38c435d273aaa5aa37b90ed4d284359451e9339a16fa19bc4",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 34523
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 34052
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "fd2a4e7fd76984b38c435d273aaa5aa37b90ed4d284359451e9339a16fa19bc4",
+        "verdict": "confirmed_reversal",
+        "note": "Railway translation request: the input repetition with a confidence statement and the railway-sector paragraph exchange positions."
+      }
+    },
+    {
+      "key": "520acdb78483eb38c8349f0c902f9c75a1e3e5edcfc012bc36bc042268e7a66e",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 31766
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 31330
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "520acdb78483eb38c8349f0c902f9c75a1e3e5edcfc012bc36bc042268e7a66e",
+        "verdict": "confirmed_reversal",
+        "note": "Ghana government-type task: the country-name answer and the Republic answer with explanation exchange positions."
+      }
+    },
+    {
+      "key": "8070e2dbffb7056fe2bacbb6aadfbb10eade89d0436d1ff4a44c9df47680a55a",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 9277
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 8692
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "8070e2dbffb7056fe2bacbb6aadfbb10eade89d0436d1ff4a44c9df47680a55a",
+        "verdict": "confirmed_reversal",
+        "note": "Bruce Almighty analysis request: the introductory stub and the longer film-analysis response exchange positions."
+      }
+    },
+    {
+      "key": "9540e074cc01b5d75d367ec3d0caf7efdd709adbe3f3859c47df4420c3b61d1b",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 52248
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 51541
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "9540e074cc01b5d75d367ec3d0caf7efdd709adbe3f3859c47df4420c3b61d1b",
+        "verdict": "confirmed_reversal",
+        "note": "Chicken-review extraction task: the Output label and the review-based description exchange positions."
+      }
+    },
+    {
+      "key": "0a41ce1bedf3b05bb3f3580e948fc217a9f54095ca1f16da91c35232e128d8b3",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 39286
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 38756
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "0a41ce1bedf3b05bb3f3580e948fc217a9f54095ca1f16da91c35232e128d8b3",
+        "verdict": "confirmed_reversal",
+        "note": "French paraphrase task: the request for more instructions and the Glen Sheil translation exchange positions."
+      }
+    },
+    {
+      "key": "e319732ab3fd0501fc4f31f66a62646c59458e7d6deb3d31610b1fbb64c04e55",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 61690
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 60861
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "e319732ab3fd0501fc4f31f66a62646c59458e7d6deb3d31610b1fbb64c04e55",
+        "verdict": "confirmed_reversal",
+        "note": "Bengali sentiment task: the mixed-script response and the negative-sentiment explanation exchange positions."
+      }
+    },
+    {
+      "key": "5750a4ea8764f1d13f36cac635c1af7832c5fe79df64ee9eed84682df7c08371",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 55602
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 54851
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "5750a4ea8764f1d13f36cac635c1af7832c5fe79df64ee9eed84682df7c08371",
+        "verdict": "confirmed_reversal",
+        "note": "Emotion-classification task: the quoted pronoun and the sad-label sentence exchange positions."
+      }
+    },
+    {
+      "key": "ac25ffedc1246219a1e8a21f8fa99f43524f8256bebb7b515e4a4294e4d2d0d9",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 55723
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 54217
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "ac25ffedc1246219a1e8a21f8fa99f43524f8256bebb7b515e4a4294e4d2d0d9",
+        "verdict": "confirmed_reversal",
+        "note": "European healthcare-union prompt: the follow-up question and the explanatory overview exchange positions."
+      }
+    },
+    {
+      "key": "24829028de6a800717df801f4b863cd81cb69ede884f94cbda2ffbeeb0c4d32c",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 17063
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 8918
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "24829028de6a800717df801f4b863cd81cb69ede884f94cbda2ffbeeb0c4d32c",
+        "verdict": "confirmed_reversal",
+        "note": "Dog/animal relation task: the short legs/numeric text and the relation-label explanation exchange positions."
+      }
+    },
+    {
+      "key": "258aedd03a4e7024a0ee94fdbb46c7a6cf3e6c8c0f5bb652fe70165fdc04211b",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 15463
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 8070
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "258aedd03a4e7024a0ee94fdbb46c7a6cf3e6c8c0f5bb652fe70165fdc04211b",
+        "verdict": "confirmed_reversal",
+        "note": "Inner-list maxima task: the unrelated HTML password text and the list-of-maximums response exchange positions; HTML remains literal data."
+      }
+    },
+    {
+      "key": "128ad39dcc554298a0128dc7881f6eab597ca673f3cdb18c3b46ef95b7e1cbaa",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 50049
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 49381
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "128ad39dcc554298a0128dc7881f6eab597ca673f3cdb18c3b46ef95b7e1cbaa",
+        "verdict": "confirmed_reversal",
+        "note": "Persian-to-Hebrew request: the HTML-entity list and the English prose response exchange positions."
+      }
+    },
+    {
+      "key": "95f0310b4e4637928abba74b790cb9bf99b76b3cdebe92e1514dd37d107c86ce",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 41015
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 59786
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "95f0310b4e4637928abba74b790cb9bf99b76b3cdebe92e1514dd37d107c86ce",
+        "verdict": "confirmed_reversal",
+        "note": "FlaUI speech-click request: the HTML-link fragment and the three-point automation response exchange positions."
+      }
+    },
+    {
+      "key": "107ad70b38a932d638de6b4e604bfdff4d357ebb8e171f2101c0b31bb379d97a",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 55531
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 54781
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "107ad70b38a932d638de6b4e604bfdff4d357ebb8e171f2101c0b31bb379d97a",
+        "verdict": "confirmed_reversal",
+        "note": "Rain fact-chain task: the response containing additional conversational turns and the precipitation explanation exchange positions."
+      }
+    },
+    {
+      "key": "b532eebeed3fdf2936562bf28c34a813c8ecbe055180c9434897bec73ca7b1ea",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 59535
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 20068
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "b532eebeed3fdf2936562bf28c34a813c8ecbe055180c9434897bec73ca7b1ea",
+        "verdict": "confirmed_reversal",
+        "note": "ELSR implementation request: a single U+200B character and the long guidance response exchange positions; the invisible character is retained, not treated as whitespace."
+      }
+    },
+    {
+      "key": "ed1a11a4a68a6b13d38a04e9337ab52dd6fb1a8d13bb8e35905faec38fda5282",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 13819
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 852
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "ed1a11a4a68a6b13d38a04e9337ab52dd6fb1a8d13bb8e35905faec38fda5282",
+        "verdict": "confirmed_reversal",
+        "note": "Swedish IT-company essay request: the mixed-word fragment and the structured security/development essay exchange positions."
+      }
+    },
+    {
+      "key": "fee2e615a15d5683c13e71e612f627f1e3b128dffacaa094b0d9f4202204ed4e",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 38032
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 37511
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "fee2e615a15d5683c13e71e612f627f1e3b128dffacaa094b0d9f4202204ed4e",
+        "verdict": "confirmed_reversal",
+        "note": "Overlapping-word task: the Question placeholder and the kWh explanation exchange positions."
+      }
+    },
+    {
+      "key": "adcca360ab5d9ce5beb0e29d31175a60c2d019b3a8cc5a1484fec7f24a2be675",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 4148
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 25121
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "adcca360ab5d9ce5beb0e29d31175a60c2d019b3a8cc5a1484fec7f24a2be675",
+        "verdict": "confirmed_reversal",
+        "note": "Telugu-to-Urdu request: the Telugu response with a confidence statement and the refusal response exchange positions."
+      }
+    },
+    {
+      "key": "b333d5ee08daa5f78e62d6b8b7632a9e4a0935dc23d7318a77fa357008b3bedd",
+      "classification": "reversed",
+      "old_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@292c16329d921287c4166934cac1a6ad1e13a6c5/data/train_prefs-00000-of-00001-17309c769bfe5733.parquet",
+          "row_index": 30804
+        }
+      ],
+      "new_coordinates": [
+        {
+          "source": "hf://datasets/HuggingFaceH4/ultrafeedback_binarized@3949bf5f8c17c394422ccfab0c31ea9c20bdeb85/data/train_prefs-00000-of-00001.parquet",
+          "row_index": 30006
+        }
+      ],
+      "text_checks": {
+        "prompt_equal": true,
+        "old_chosen_equals_new_rejected": true,
+        "old_rejected_equals_new_chosen": true,
+        "answers_distinct": true,
+        "raw_swap": true
+      },
+      "manual_review": {
+        "key": "b333d5ee08daa5f78e62d6b8b7632a9e4a0935dc23d7318a77fa357008b3bedd",
+        "verdict": "confirmed_reversal",
+        "note": "Tamil/Telugu translation task: the mixed-script response and the shorter Tamil response exchange positions; translation quality was not adjudicated."
+      }
+    }
+  ]
+}

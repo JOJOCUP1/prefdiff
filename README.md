@@ -124,6 +124,17 @@ The exact answer key has 1,966 swaps, not an assumed 2,000. Results on 12,859 ro
 
 The earlier prompt-level rule missed 41 swaps despite their individually unique pair keys. Treating repeated prompts as notes recovers all 41 without a false positive. The two remaining ambiguous rows have answers identical after normalization. Both eligible and all-marker precision/recall are 100%, with zero disagreements. These metrics measure recovery of recorded label changes, not whether an answer is better or factually correct.
 
+## Additional evaluation
+
+[The synthetic benchmark](eval/SYNTHETIC.md) runs 108 seeded trials across 12 change types, three rates and three seeds, with 500 base rows per trial. Exact matching has **100% precision and 100% recall on eligible exact swaps**. Across all intended swaps, including edited answers and duplicated identities, recall is **71.43%** (3,075 true positives, zero false positives, 1,230 misses). The misses are 615 duplicate-key abstentions and 615 edited-and-swapped events. A difflib baseline that detects raw answer swaps among deleted/inserted lines reaches 57.14% recall with zero false positives; it additionally misses NFC/whitespace variants. This does not change the normalized SQL baseline's equality with exact detection.
+
+[A second real comparison](eval/SECOND_DATASET.md) uses the documented old and corrected revisions of `HuggingFaceH4/ultrafeedback_binarized`, combining only its train/test preference splits. It finds **247 exact reversals**, alongside substantial pair replacement and filtering. A seeded sample of 30 reversals is checked against source text and coordinates. This is a structural swap check, not an independent answer-quality assessment or an exhaustive recall estimate.
+
+```sh
+python -m eval.synthetic --rows 500 --seeds 11 29 47 --rates 0.01 0.1 0.3 --output eval
+python -m eval.second_dataset --manifest examples/manifest.json --cache-dir .cache/huggingface
+```
+
 ## SQL baseline
 
 [baseline/reversals.sql](baseline/reversals.sql) independently implements normalization, keys, duplicate handling, and all five classes. Its small Python wrapper binds mapped local input files:
