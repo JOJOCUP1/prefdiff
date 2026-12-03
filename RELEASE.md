@@ -1,13 +1,16 @@
 # Release status
 
-Version **0.3.0 is published on GitHub**, 2026-12-02. PyPI and Hugging Face
-publication remain blocked by missing credentials and unavailable browser automation.
+Version **0.3.0 is published on GitHub**. On 2026-12-03, both Hugging Face
+registry repositories were published under `matejoju`. PyPI publication still
+needs a new account and API token.
 
 ## Published URLs
 
 - [GitHub v0.3.0 release and changelog](https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.3.0)
 - [0.3.0 wheel](https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.0/prefdiff-0.3.0-py3-none-any.whl)
 - [0.3.0 source archive](https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.0/prefdiff-0.3.0.tar.gz)
+- [All five typed registries at the published revision](https://huggingface.co/datasets/matejoju/prefdiff-known-fixes/tree/0711c215afd3b3143578cea18827c93c8756f769)
+- [Legacy Orca reversal registry at the published revision](https://huggingface.co/datasets/matejoju/prefdiff-known-reversals/tree/f1ba0163b12c84e8e46bf1dcd8aae24fc9feb9b5)
 
 GitHub reports SHA-256 digests matching the committed [package checks](eval/package_checks.json)
 for both assets. Keep these exact files for the eventual PyPI upload.
@@ -34,31 +37,45 @@ same classifications and is faster. No GPU training effect has been measured.
 
 ## Publication status
 
-The current request explicitly authorized browser credentials and existing CLI
-authentication. GitHub CLI was already authenticated as `JOJOCUP1` and published
-the release. Hugging Face CLI reports not logged in, and twine has no saved PyPI
-credential. No token was created, printed or committed.
+GitHub CLI uses the existing `JOJOCUP1` authentication. Hugging Face CLI is now
+authenticated as `matejoju`, using a fine-grained token authorized for repository
+creation/management of repositories created by that token and external dataset
+discussions. The token is saved in the standard Hugging Face CLI credential
+store. No token value was printed or committed.
 
-The browser connector timed out. Desktop Computer Use then stopped because it
-could not reliably determine Opera's current URL. Browser automation could not
-continue in this turn, so it could not create the requested tokens.
+The publisher reran the full suite on 2026-12-03: 418 passed, one opt-in network
+test skipped. It checked committed registry checksums before upload, then
+downloaded the published files without authentication at their new revision pins
+and verified byte-for-byte SHA-256 equality with the local files. The typed
+catalog contains 52,344 entries across Orca, UltraFeedback, Alpaca, GSM8K and MMLU;
+the compatibility export contains the same 1,966 Orca reversals as before.
 
 | Deliverable | Status |
 | --- | --- |
 | GitHub 0.3.0 with changelog, wheel and sdist | Published; links above |
-| PyPI 0.3.0 | Not uploaded; API token unavailable |
+| All five Hub registries and legacy Orca export | Published and downloaded checksums verified |
+| PyPI 0.3.0 | Not uploaded; the new-account form is prepared in Chrome |
 | Clean `pip install prefdiff==0.3.0` | Not run against PyPI; local-wheel smoke passed |
-| All five Hub registries and legacy Orca export | Prepared locally; Hugging Face authentication unavailable |
-| H4 Orca, Mlabonne and Bagel discussions | Current drafts committed; no discussions posted |
 | Other four discussion drafts | Not selected for this round |
+
+| Dataset | Discussion outcome |
+| --- | --- |
+| `HuggingFaceH4/orca_dpo_pairs` | blocked: Not attempted after the Mlabonne request returned HTTP 429. Public actions halted. |
+| `mlabonne/chatml_dpo_pairs` | blocked: HTTP 429; complete post-attempt review found only the two pre-existing unrelated threads. Public actions halted. |
+| `jan-hq/bagel_dpo_binarized` | blocked: Not attempted after the Mlabonne request returned HTTP 429. Public actions halted. |
 
 The selected discussions report 1,966 Tier 1 rows in H4 Orca, 1,966 in Mlabonne,
 and 3,670 in Bagel: 2,136 reversals plus 1,534 chosen-answer changes. Bagel's nine
-Alpaca edits are excluded. [Outreach status](outreach/STATUS.md) records each target.
+Alpaca edits are excluded. Mlabonne's existing discussions were checked before
+the first submission. That submission returned HTTP 429; the post-attempt
+read-only review found only the two pre-existing unrelated threads. No new
+discussion was observed. H4 and Bagel were not attempted. The global public-action
+halt remains active, including Git pushes; the new Hub publication records are
+committed locally. [Outreach status](outreach/STATUS.md) records each target.
 
 ## Remaining commands
 
-Once the requested credentials are available, use the checked GitHub assets in
+After reviewing the rate-limit halt and creating the PyPI credential, use the checked GitHub assets in
 `outputs/releases/0.3.0/`. The helpers accept `PYPI_TOKEN` and `HF_TOKEN` through
 the environment; never put token values in commands, logs or committed files.
 
@@ -68,10 +85,6 @@ python -m venv outputs/pypi030
 & outputs/pypi030/Scripts/python.exe -m pip install prefdiff==0.3.0
 & outputs/pypi030/Scripts/prefdiff.exe version
 & outputs/pypi030/Scripts/python.exe -m pip check
-
-python -m scripts.release_tasks registry
-python -m scripts.release_tasks orca-registry
-python scripts/post_outreach.py
 ```
 
 After the clean PyPI install succeeds, change the README install line to

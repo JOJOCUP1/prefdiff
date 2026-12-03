@@ -1,5 +1,7 @@
 {
   "release:0.3.0": "https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.3.0",
   "prefdiff-0.3.0-py3-none-any.whl": "https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.0/prefdiff-0.3.0-py3-none-any.whl",
-  "prefdiff-0.3.0.tar.gz": "https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.0/prefdiff-0.3.0.tar.gz"
+  "prefdiff-0.3.0.tar.gz": "https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.0/prefdiff-0.3.0.tar.gz",
+  "matejoju/prefdiff-known-fixes": "https://huggingface.co/datasets/matejoju/prefdiff-known-fixes/tree/0711c215afd3b3143578cea18827c93c8756f769",
+  "matejoju/prefdiff-known-reversals": "https://huggingface.co/datasets/matejoju/prefdiff-known-reversals/tree/f1ba0163b12c84e8e46bf1dcd8aae24fc9feb9b5"
 }
