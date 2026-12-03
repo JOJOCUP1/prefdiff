@@ -7,12 +7,12 @@ license: mit
 
 # Dataset update watcher
 
-Status: prepared, not deployed. `HF_TOKEN` is missing. CPU Basic has no hourly
-compute charge, but current Hub documentation says creating compute Spaces
-requires a paid account plan. No paid plan or hardware is requested here.
+Status: ready for a dry-run deployment; account eligibility is checked before
+upload. CPU Basic has no hourly compute charge, but Docker Spaces currently
+require a paid personal plan. No paid plan or hardware is requested.
 Free CPU Spaces sleep after inactivity, so this is not guaranteed always-on.
-See https://huggingface.co/docs/hub/spaces-overview and
-https://huggingface.co/docs/hub/spaces-gpus#sleep-time.
+See [Space eligibility](https://huggingface.co/docs/hub/spaces-overview) and
+[sleep time](https://huggingface.co/docs/hub/spaces-gpus#sleep-time).
 
 The watchlist is restricted to successfully audited repositories and their
 audited file paths. New shards are outside its scope until separately audited.
@@ -22,9 +22,15 @@ relative to the saved audit baseline. Existing old matches do not trigger it.
 Source-specific removal overlaps require manual review and never trigger an
 automatic message by themselves.
 
-Set `HF_TOKEN` as a Space secret, `PREFDIFF_STATE_REPO` to the public hash-only
-state dataset, and `PREFDIFF_POST=1` to enable posts. Otherwise it only prints
-dry-run counts. Do not run other publishers concurrently with this watcher.
+Dry-run mode is the default (`PREFDIFF_POST=0`). It reads public datasets with
+no token, prints candidate counts, and makes no remote writes. It needs no
+Space secret or state dataset. It does not record progress across restarts;
+it repeats the comparison to the audited baseline on each poll.
+
+Posting is a separate, manually configured mode. It requires `PREFDIFF_POST=1`,
+a restricted `HF_TOKEN` Space secret, and `PREFDIFF_STATE_REPO` pointing to an
+initialized public hash-only state dataset. Never enable it while another
+publisher is running. This release deploys only dry-run mode.
 
 Before a message, tests pass and its numbers/checksums are committed to the
 state dataset. A compare-and-swap commit stores a global pending claim before
@@ -36,8 +42,23 @@ An opt-out comment containing `prefdiff opt out`, the state's `opt_out` list,
 or removal from the watchlist disables a dataset. Never clear a pending claim
 without checking whether the message was accepted.
 
-Deployment: `python -m scripts.release_tasks space` after credentials and the
-account's free CPU eligibility are available. This creates only CPU Basic
-resources and refuses to request paid hardware. Runtime logs contain exception
-types only, never request headers or credentials. Hub-backed state survives
-ephemeral Space filesystem resets. Sleeping time is a known coverage gap.
+Deploy from a source checkout after the test suite passes. Set `HF_TOKEN` in
+the local publishing environment; it is used only for creation and upload and
+is never copied into the Space. The helper creates only CPU Basic hardware,
+sets `PREFDIFF_POST=0` at creation, then uploads the committed source. It stops
+if account eligibility blocks creation, without creating an unused state repo.
+
+macOS/Linux (bash):
+
+```bash
+python -m scripts.release_tasks space
+```
+
+Windows (PowerShell):
+
+```powershell
+python -m scripts.release_tasks space
+```
+
+Runtime logs contain exception types only, never request headers or credentials.
+Sleeping time is a known coverage gap. No core CLI operation requires the Space.

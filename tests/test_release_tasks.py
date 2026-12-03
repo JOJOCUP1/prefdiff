@@ -29,3 +29,20 @@ def test_changed_release_artifact_is_not_uploaded(tmp_path, monkeypatch):
     wheel.write_bytes(b"changed wheel")
     with pytest.raises(ValueError, match="changed after package checks"):
         checked_artifacts("0.3.0")
+
+
+def test_space_denial_stops_before_state_creation_or_upload():
+    from types import SimpleNamespace
+    from scripts.release_tasks import space
+
+    calls = []
+    def create(repo_id, **kwargs):
+        calls.append((repo_id, kwargs))
+        raise PermissionError("Account cannot create Docker Spaces")
+    api = SimpleNamespace(whoami=lambda: {"name": "owner"}, create_repo=create)
+    gate = SimpleNamespace(run=lambda destination, action: action())
+    with pytest.raises(PermissionError):
+        space(api, gate)
+    assert calls == [("owner/prefdiff-watcher", {"repo_type": "space", "space_sdk": "docker",
+                     "space_hardware": "cpu-basic", "private": False, "exist_ok": False,
+                     "space_variables": [{"key": "PREFDIFF_POST", "value": "0"}]})]

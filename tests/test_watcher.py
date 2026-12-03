@@ -63,3 +63,46 @@ def test_uncertain_message_stays_claimed_across_restart(tmp_path, monkeypatch):
         watcher.poll(Api(), store, watchlist, cache_dir=tmp_path, post=True)
     assert watcher.poll(Api(), store, watchlist, cache_dir=tmp_path, post=True).startswith("Stopped")
     assert events.count("post") == 1
+
+
+def test_dry_run_reports_candidates_without_remote_writes(tmp_path, monkeypatch, capsys):
+    import json
+    from types import SimpleNamespace
+    from bot import watcher
+
+    (tmp_path / "eval").mkdir()
+    (tmp_path / "registry").mkdir()
+    (tmp_path / "eval/hub_audit.json").write_text(json.dumps({"datasets": [{"repo_id": "a/b", "status": "audited"}]}))
+    (tmp_path / "registry/index.json").write_text("{}")
+    source = tmp_path / "rows.jsonl"
+    source.write_text("{}")
+    api = SimpleNamespace(dataset_info=lambda *a, **k: SimpleNamespace(sha="new", siblings=[SimpleNamespace(rfilename="rows.jsonl", size=2)]),
+                          get_repo_discussions=lambda *a, **k: [])
+    monkeypatch.setattr(watcher, "ROOT", tmp_path)
+    monkeypatch.setattr(watcher, "doctor", lambda *a, **k: SimpleNamespace(findings=[{"fix_id": "fix", "status": "old"}], summary=lambda: {"superseded_rows": 1}))
+    monkeypatch.setattr(watcher, "existing_report", lambda *a: [])
+    monkeypatch.setattr(watcher, "hf_hub_download", lambda *a, **k: str(source))
+    watchlist = [{"repo_id": "a/b", "revision": "old", "files": ["rows.jsonl"], "old_fix_ids": []}]
+    watcher.poll(api, watcher.DryRunState(), watchlist, cache_dir=tmp_path, post=False)
+    assert json.loads(capsys.readouterr().out)["status"] == "dry_run"
+
+
+def test_dry_run_starts_without_credentials_or_state_repo(tmp_path, monkeypatch):
+    import json
+    from bot import watcher
+
+    (tmp_path / "bot").mkdir()
+    (tmp_path / "bot/watchlist.json").write_text(json.dumps({"datasets": []}))
+    monkeypatch.setattr(watcher, "ROOT", tmp_path)
+    monkeypatch.setenv("PREFDIFF_POST", "0")
+    monkeypatch.setenv("HF_TOKEN", "must-not-be-used")
+    monkeypatch.delenv("PREFDIFF_STATE_REPO", raising=False)
+    calls = []
+    monkeypatch.setattr(watcher, "HfApi", lambda **kwargs: calls.append(kwargs))
+    def poll(api, store, watchlist, **kwargs):
+        assert isinstance(store, watcher.DryRunState())
+        assert kwargs["post"] is False
+        return "Stopped: test completed"
+    monkeypatch.setattr(watcher, "poll", poll)
+    watcher.main()
+    assert calls == [{"endpoint": "https://huggingface.co", "token": False}]

@@ -108,13 +108,10 @@ def integration_issues(gate):
 
 def space(api, gate):
     account = api.whoami()["name"]
-    state_repo, space_repo = f"{account}/prefdiff-watch-state", f"{account}/prefdiff-watcher"
-    gate.run("create:" + state_repo, lambda: api.create_repo(state_repo, repo_type="dataset", private=False, exist_ok=True))
-    if "state.json" not in api.list_repo_files(state_repo, repo_type="dataset"):
-        initial = {"notified": {}, "seen": {}, "opt_out": [], "last_action": 0}
-        gate.run("initialize:" + state_repo, lambda: api.upload_file(repo_id=state_repo, repo_type="dataset", path_in_repo="state.json",
-                 path_or_fileobj=json.dumps(initial).encode(), commit_message="Initialize watcher state"))
-    gate.run("create:" + space_repo, lambda: api.create_repo(space_repo, repo_type="space", space_sdk="docker", space_hardware="cpu-basic", private=False, exist_ok=True))
+    space_repo = f"{account}/prefdiff-watcher"
+    gate.run("create:" + space_repo, lambda: api.create_repo(space_repo, repo_type="space", space_sdk="docker",
+             space_hardware="cpu-basic", private=False, exist_ok=False,
+             space_variables=[{"key": "PREFDIFF_POST", "value": "0"}]))
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
         archive = subprocess.check_output(["git", "archive", "--format=zip", "HEAD"], cwd=ROOT)
@@ -124,17 +121,14 @@ def space(api, gate):
         shutil.copyfile(folder / "bot/README.md", folder / "README.md")
         gate.run("upload:" + space_repo, lambda: api.upload_folder(repo_id=space_repo, repo_type="space", folder_path=folder,
                  commit_message="Deploy audited dataset watcher"))
-    gate.run("state-variable:" + space_repo, lambda: api.add_space_variable(space_repo, key="PREFDIFF_STATE_REPO", value=state_repo))
-    # Explicitly keep dry-run mode until all other publication actions finish.
-    gate.run("mode-variable:" + space_repo, lambda: api.add_space_variable(space_repo, key="PREFDIFF_POST", value="0"))
     record("space", f"https://huggingface.co/spaces/{space_repo}")
-    print("Dry-run deployed. Configure a restricted HF_TOKEN secret in the Space settings yourself; this script never saves the local token. Enable PREFDIFF_POST=1 only after other publishers finish and review the logs.")
+    print("Dry-run deployed with public reads only. No token secret, state dataset or discussion posting is enabled.")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=["registry", "orca-registry", "proposals", "issues", "space", "pypi", "github-release"])
-    parser.add_argument("--version", default="0.3.0")
+    parser.add_argument("--version", default="0.3.1")
     args = parser.parse_args(argv)
     required = "PYPI_TOKEN" if args.task == "pypi" else "GITHUB_TOKEN" if args.task in {"issues", "github-release"} else "HF_TOKEN"
     if not os.environ.get(required):

@@ -51,6 +51,11 @@ class HubState:
         return result.oid
 
 
+class DryRunState:
+    def read(self):
+        return {"notified": {}, "seen": {}, "opt_out": []}, None
+
+
 def poll(api, store, watchlist, *, cache_dir, post=False):
     state, parent = store.read()
     if state.get("pending") or state.get("halted"):
@@ -113,16 +118,17 @@ def poll(api, store, watchlist, *, cache_dir, post=False):
 
 
 def main():
-    token = os.environ.get("HF_TOKEN")
-    if not token:
-        raise SystemExit("Skipped: HF_TOKEN is not set")
-    api = HfApi(token=token)
-    repo = os.environ["PREFDIFF_STATE_REPO"]
+    post = os.environ.get("PREFDIFF_POST") == "1"
+    token = os.environ.get("HF_TOKEN") if post else False
+    if post and (not token or not os.environ.get("PREFDIFF_STATE_REPO")):
+        raise SystemExit("Posting requires HF_TOKEN and PREFDIFF_STATE_REPO")
+    api = HfApi(endpoint="https://huggingface.co", token=token)
     watchlist = json.loads((ROOT / "bot/watchlist.json").read_text())["datasets"]
-    store = HubState(api, repo)
+    store = HubState(api, os.environ["PREFDIFF_STATE_REPO"]) if post else DryRunState()
+    print("Watcher mode: " + ("posting" if post else "dry-run; no remote writes"), flush=True)
     while True:
         try:
-            message = poll(api, store, watchlist, cache_dir=ROOT / ".cache/huggingface", post=os.environ.get("PREFDIFF_POST") == "1")
+            message = poll(api, store, watchlist, cache_dir=ROOT / ".cache/huggingface", post=post)
             print(message, flush=True)
             if message.startswith("Stopped"):
                 return

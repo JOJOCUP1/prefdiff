@@ -70,3 +70,5 @@
 - Keep the README focused on installation, doctor, strict evidence tiers and limits. Recorded audit narratives and benchmarks live in docs; eval keeps machine-readable evidence and regeneration code. Command examples show bash first and PowerShell second. README links use absolute GitHub URLs so the PyPI description works too.
 
 - Ship only source, tests and their small fixtures/helpers, the six runtime catalog files, build metadata, README, license and changelog in the sdist. Evaluation JSON/CSV outputs, reports, legacy registry duplication and publication material stay in Git. Outreach tests use a compact frozen fixture when running outside the full checkout. Validate by rebuilding and running the entire suite from the extracted sdist.
+
+- Deploy the watcher with PREFDIFF_POST=0 and anonymous public reads. Dry-run mode requires neither a token secret nor a state repository and performs no remote writes. Check Space creation before uploading files; never create a spare state dataset or request paid compute when account eligibility blocks deployment. Posting remains a separate explicit configuration.
