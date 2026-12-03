@@ -32,10 +32,10 @@ A translation may keep the original English fields on purpose. These matches do 
 
 [Tier rules, every positive dataset and the loose-count breakdown](eval/HUB_TIERS.md). [Full audit, zeros, exclusions, source pins and checksums](eval/HUB_AUDIT.md).
 
-PyPI publication is pending (the package endpoint returned 404 on 2026-12-02). From a checkout:
+Install from [PyPI](https://pypi.org/project/prefdiff/):
 
 ```sh
-python -m pip install .
+pip install prefdiff
 ```
 
 After cloning this repository for the example files:
@@ -46,7 +46,7 @@ prefdiff compare examples/old.jsonl examples/new.jsonl \
   --json summary.json --csv findings.csv --html report.html
 ```
 
-The package publication status is tracked in [RELEASE.md](RELEASE.md); until publication, install from this checkout with `pip install .`.
+Release links and the verified clean PyPI installation are recorded in [RELEASE.md](RELEASE.md).
 
 | Reference comparison | Measured value |
 | --- | ---: |

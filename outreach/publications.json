@@ -3,5 +3,8 @@
   "prefdiff-0.3.0-py3-none-any.whl": "https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.0/prefdiff-0.3.0-py3-none-any.whl",
   "prefdiff-0.3.0.tar.gz": "https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.0/prefdiff-0.3.0.tar.gz",
   "matejoju/prefdiff-known-fixes": "https://huggingface.co/datasets/matejoju/prefdiff-known-fixes/tree/0711c215afd3b3143578cea18827c93c8756f769",
-  "matejoju/prefdiff-known-reversals": "https://huggingface.co/datasets/matejoju/prefdiff-known-reversals/tree/f1ba0163b12c84e8e46bf1dcd8aae24fc9feb9b5"
+  "matejoju/prefdiff-known-reversals": "https://huggingface.co/datasets/matejoju/prefdiff-known-reversals/tree/f1ba0163b12c84e8e46bf1dcd8aae24fc9feb9b5",
+  "pypi:0.3.0": "https://pypi.org/project/prefdiff/0.3.0/",
+  "pypi-file:prefdiff-0.3.0-py3-none-any.whl": "https://files.pythonhosted.org/packages/94/b8/1afb715d265e5a815e7da28e1561997c9e11da9b74ba45387ab2e6ebfddb/prefdiff-0.3.0-py3-none-any.whl",
+  "pypi-file:prefdiff-0.3.0.tar.gz": "https://files.pythonhosted.org/packages/69/cc/a53916f5c916d5df7709bff53903b62cdc3fe2dc3381b1ce4ae0d2e43ce4/prefdiff-0.3.0.tar.gz"
 }

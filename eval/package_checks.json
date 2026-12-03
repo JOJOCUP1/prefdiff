@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "versions": {
     "0.2.0": {
       "artifacts": {
@@ -35,7 +35,13 @@
       "installed_orca_old_matches": 1,
       "pip_check": "passed",
       "duckdb_installed": false,
-      "pypi_install": "not run: PYPI_TOKEN absent; package endpoint returned 404"
+      "pypi_install": "passed",
+      "pypi_install_date": "2026-12-03",
+      "pypi_release_url": "https://pypi.org/project/prefdiff/0.3.0/",
+      "pypi_download_url": "https://files.pythonhosted.org/packages/94/b8/1afb715d265e5a815e7da28e1561997c9e11da9b74ba45387ab2e6ebfddb/prefdiff-0.3.0-py3-none-any.whl",
+      "pypi_python": "3.11.18",
+      "pypi_pip_check": "passed",
+      "pypi_cli_smoke": "passed"
     }
   }
 }

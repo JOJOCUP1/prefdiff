@@ -5,14 +5,14 @@
       "draft": "mlabonne-chatml-dpo-pairs.md",
       "discussion_url": null,
       "status": "blocked",
-      "reason": "HTTP 429; complete post-attempt review found only the two pre-existing unrelated threads. Public actions halted."
+      "reason": "HTTP 429; complete post-attempt review found no new thread. The Hub UI still disables discussion creation for this new account."
     },
     "jan-hq/bagel_dpo_binarized": {
       "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
       "draft": "jan-hq-bagel-dpo-binarized.md",
       "discussion_url": null,
       "status": "blocked",
-      "reason": "Not attempted after the Mlabonne request returned HTTP 429. Public actions halted."
+      "reason": "Not attempted while the Hub UI disables discussion creation for this new account."
     },
     "GenRM/orca_dpo_pairs-Intel": {
       "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
@@ -26,7 +26,7 @@
       "draft": "huggingfaceh4-orca-dpo-pairs.md",
       "discussion_url": null,
       "status": "blocked",
-      "reason": "Not attempted after the Mlabonne request returned HTTP 429. Public actions halted."
+      "reason": "Not attempted while the Hub UI disables discussion creation for this new account."
     },
     "Sharathhebbar24/orca_dpo_pairs": {
       "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",
