@@ -91,3 +91,14 @@ and [standard public-repository runner billing](https://docs.github.com/en/billi
 
 This replaces the optional Space watcher, whose deployment was refused with
 HTTP 402. No Space or Hugging Face state dataset exists.
+
+## Verified manual run
+
+[The workflow_dispatch run on December 3, 2026](https://github.com/JOJOCUP1/prefdiff/actions/runs/47149880357)
+passed on commit `8f88df4bebb645781441ca2b3b437b7e4b1f54b8` in 6 minutes 39 seconds.
+Publishing was enabled. It checked all **43 datasets**, **278 selected files**
+and **3,134,419 rows**: **0 changed results, 0 scan errors, no rate limit**.
+No tracking issue was created because no result changed. Issue creation,
+updates, duplicate prevention and failure handling are covered by offline tests;
+this live run verified the unchanged-result path. The job passed 425 tests with
+one opt-in network test skipped. Its compact JSON report is in the run artifact.

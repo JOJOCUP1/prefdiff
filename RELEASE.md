@@ -15,4 +15,6 @@ Five OS/Python jobs passed at publication; macOS/Python 3.12 was still queued fo
 The optional Space watcher has been replaced on main by a [daily GitHub Actions
 workflow](bot/README.md). It reads public Hugging Face datasets and maintains one
 issue here when doctor results change. The published 0.3.1 artifacts are unchanged.
+[The manual watcher run](https://github.com/JOJOCUP1/prefdiff/actions/runs/47149880357) passed: all 43 datasets checked, 0 changes and 0 errors. No issue was needed.
+
 The three dataset discussion drafts remain unpublished under their separate limit.

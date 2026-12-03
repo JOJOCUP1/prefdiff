@@ -17,6 +17,8 @@ It makes no Hugging Face writes and uses one issue in this repository for change
 results. Published 0.3.1 files are unchanged. The three selected dataset discussions
 remain blocked by their separate account restriction.
 
+[The manual watcher run](https://github.com/JOJOCUP1/prefdiff/actions/runs/47149880357) passed: all 43 datasets checked, 0 changes and 0 errors. No issue was needed.
+
 ## Dataset discussions
 
 Saved drafts report exact old-version matches against published Orca and UltraFeedback changes, not objective answer errors or actual model training.
