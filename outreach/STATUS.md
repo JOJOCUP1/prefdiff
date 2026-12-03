@@ -41,9 +41,9 @@ review afterward found only the two pre-existing unrelated threads; no new
 discussion was observed. H4 and Bagel were not attempted. Public actions and Git
 pushes remain halted. The new publication records are committed locally.
 
-PyPI still needs account registration, email verification and an API token. The
-name, email and username are filled in Chrome; password entry and the remaining
-account checks need the account owner. No PyPI upload or clean
+The PyPI account `matejoju` is created and its primary email is verified.
+API token creation redirects to mandatory 2FA setup. The owner needs to save
+recovery codes and enroll an authenticator or security device. No PyPI upload or clean
 installation from PyPI has been claimed. Other prepared PRs, integration issues,
 the watcher and the article remain unpublished. Social drafts remain files and
 the GPU experiment remains unrun. See [RELEASE.md](../RELEASE.md).

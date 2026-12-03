@@ -1,8 +1,9 @@
 # Release status
 
 Version **0.3.0 is published on GitHub**. On 2026-12-03, both Hugging Face
-registry repositories were published under `matejoju`. PyPI publication still
-needs a new account and API token.
+registry repositories were published under `matejoju`. The PyPI account
+`matejoju` is created and its email is verified. Publication still needs 2FA
+setup and an API token.
 
 ## Published URLs
 
@@ -54,7 +55,7 @@ the compatibility export contains the same 1,966 Orca reversals as before.
 | --- | --- |
 | GitHub 0.3.0 with changelog, wheel and sdist | Published; links above |
 | All five Hub registries and legacy Orca export | Published and downloaded checksums verified |
-| PyPI 0.3.0 | Not uploaded; the new-account form is prepared in Chrome |
+| PyPI 0.3.0 | Not uploaded; verified account requires 2FA before API token creation |
 | Clean `pip install prefdiff==0.3.0` | Not run against PyPI; local-wheel smoke passed |
 | Other four discussion drafts | Not selected for this round |
 
