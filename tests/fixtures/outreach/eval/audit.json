@@ -1,0 +1,206 @@
+{
+  "datasets": [
+    {
+      "repo_id": "mlabonne/chatml_dpo_pairs",
+      "revision": "83b4615b4141d3f1b3e68de21f62994d9cfd7e12",
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 12859,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1966,
+            "contains_new_orientation": 0,
+            "not_present": 0,
+            "ambiguous": 0
+          }
+        }
+      }
+    },
+    {
+      "repo_id": "jan-hq/bagel_dpo_binarized",
+      "revision": "ff445c9e75e127d5867a54258cadfcfbd87a9da2",
+      "summary": {
+        "parsed_rows": 59406,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1926,
+          "contains_new_orientation": 0,
+          "not_present": 40,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "test": {
+          "parsed_rows": 2971,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 94,
+            "contains_new_orientation": 0,
+            "not_present": 1872,
+            "ambiguous": 0
+          }
+        },
+        "train": {
+          "parsed_rows": 56435,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1832,
+            "contains_new_orientation": 0,
+            "not_present": 134,
+            "ambiguous": 0
+          }
+        }
+      }
+    },
+    {
+      "repo_id": "GenRM/orca_dpo_pairs-Intel",
+      "revision": "9d93ece2a32381ab77221df98c24f3d474a03b75",
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 12859,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1966,
+            "contains_new_orientation": 0,
+            "not_present": 0,
+            "ambiguous": 0
+          }
+        }
+      }
+    },
+    {
+      "repo_id": "HuggingFaceH4/orca_dpo_pairs",
+      "revision": "31c9da6c8e51cf13a141ca1baa5f9f34470f0057",
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train_prefs": {
+          "parsed_rows": 12359,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1890,
+            "contains_new_orientation": 0,
+            "not_present": 76,
+            "ambiguous": 0
+          }
+        },
+        "test_prefs": {
+          "parsed_rows": 500,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 76,
+            "contains_new_orientation": 0,
+            "not_present": 1890,
+            "ambiguous": 0
+          }
+        }
+      }
+    },
+    {
+      "repo_id": "Sharathhebbar24/orca_dpo_pairs",
+      "revision": "25647d49d7111b2b57393cf56ce18ceabf613f1c",
+      "summary": {
+        "parsed_rows": 1000,
+        "unparseable_rows": 11859,
+        "counts": {
+          "contains_old_orientation": 138,
+          "contains_new_orientation": 0,
+          "not_present": 1828,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 1000,
+          "unparseable_rows": 11859,
+          "counts": {
+            "contains_old_orientation": 138,
+            "contains_new_orientation": 0,
+            "not_present": 1828,
+            "ambiguous": 0
+          }
+        }
+      }
+    },
+    {
+      "repo_id": "Zangs3011/intel_orca_dpo_pairs_ChatML_format",
+      "revision": "74d9b8be1f8bd6211518a8c96b033e27d35577d5",
+      "summary": {
+        "parsed_rows": 12859,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 1966,
+          "contains_new_orientation": 0,
+          "not_present": 0,
+          "ambiguous": 0
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 12859,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 1966,
+            "contains_new_orientation": 0,
+            "not_present": 0,
+            "ambiguous": 0
+          }
+        }
+      }
+    },
+    {
+      "repo_id": "bunkalab/topic_based_chatml_dpo_pairs",
+      "revision": "32ba79ccef5ffbd4eac5c7302077a62f5e030638",
+      "summary": {
+        "parsed_rows": 2084,
+        "unparseable_rows": 0,
+        "counts": {
+          "contains_old_orientation": 139,
+          "contains_new_orientation": 0,
+          "not_present": 1793,
+          "ambiguous": 34
+        }
+      },
+      "by_split": {
+        "train": {
+          "parsed_rows": 2084,
+          "unparseable_rows": 0,
+          "counts": {
+            "contains_old_orientation": 139,
+            "contains_new_orientation": 0,
+            "not_present": 1793,
+            "ambiguous": 34
+          }
+        }
+      }
+    }
+  ]
+}

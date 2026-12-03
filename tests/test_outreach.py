@@ -17,10 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_saved_drafts_match_audited_pins_and_every_split_count():
-    audit = json.loads((ROOT / "eval/audit.json").read_text(encoding="utf-8"))
+    root = ROOT if (ROOT / "eval/audit.json").exists() else ROOT / "tests/fixtures/outreach"
+    audit = json.loads((root / "eval/audit.json").read_text(encoding="utf-8"))
     measured = {item["repo_id"]: item for item in audit["datasets"]
                 if item["summary"]["counts"]["contains_old_orientation"] > 0}
-    posts = validate_posts(ROOT)
+    posts = validate_posts(root)
     assert {post["repo_id"] for post in posts} == measured.keys()
     for post in posts:
         body = post["body"]
@@ -38,7 +39,7 @@ def test_saved_drafts_match_audited_pins_and_every_split_count():
     assert "11,859" in by_repo["Sharathhebbar24/orca_dpo_pairs"]
     assert "not a full-dataset claim" in by_repo["Sharathhebbar24/orca_dpo_pairs"]
     assert "34 ambiguous keys span 76 duplicate rows" in by_repo["bunkalab/topic_based_chatml_dpo_pairs"]
-    tiers = json.loads((ROOT / "eval/hub_tiers.json").read_text())
+    tiers = json.loads((root / "eval/hub_tiers.json").read_text())
     bagel = next(item for item in tiers["datasets"] if item["repo_id"] == "jan-hq/bagel_dpo_binarized")
     body = by_repo[bagel["repo_id"]]
     assert f"**{bagel['qualifying_old_rows']:,} distinct old-version rows**" in body

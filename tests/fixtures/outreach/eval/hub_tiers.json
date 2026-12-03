@@ -1,0 +1,13 @@
+{
+  "datasets": [
+    {
+      "repo_id": "jan-hq/bagel_dpo_binarized",
+      "qualifying_old_rows": 3670,
+      "old_by_change_type": {
+        "reversed": 2136,
+        "chosen_changed": 1534,
+        "edited": 9
+      }
+    }
+  ]
+}
