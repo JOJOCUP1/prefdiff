@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Replace the Space watcher with a daily GitHub Actions scan and one tracking issue in this repository. Hugging Face access is read-only; no paid resources or Hub token are needed.
+
 ## 0.3.1 - 2026-12-03
 
 - Put installation, a short doctor example, strict audit tiers and limits at the top of the README.

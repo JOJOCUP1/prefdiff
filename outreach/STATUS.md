@@ -12,10 +12,10 @@ passed. Runtime registries and strict Tier 1 counts are unchanged.
 - [prefdiff-0.3.1-py3-none-any.whl](https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.1/prefdiff-0.3.1-py3-none-any.whl)
 - [prefdiff-0.3.1.tar.gz](https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.1/prefdiff-0.3.1.tar.gz)
 
-The watcher deployment attempt returned HTTP 402: Docker Spaces require PRO
-even on CPU Basic. No Space or state dataset was created. Dry-run mode is
-ready and does not use a secret or make remote writes. The three selected
-discussions remain blocked by the separate new-account posting restriction.
+The Space watcher has been replaced on main by the [daily GitHub watcher](../bot/README.md).
+It makes no Hugging Face writes and uses one issue in this repository for changed
+results. Published 0.3.1 files are unchanged. The three selected dataset discussions
+remain blocked by their separate account restriction.
 
 ## Dataset discussions
 
@@ -61,6 +61,6 @@ halt, independent PyPI and GitHub publication continued. No HF discussion was
 retried, and the two-minute public-action interval remains in use.
 
 Recheck existing discussions and the saved submission state when the Hub limit
-clears. Other prepared PRs, integration issues, the watcher and the article
+clears. Other prepared PRs, integration issues and the article
 remain unpublished. Social drafts remain files and the GPU experiment remains
 unrun. See [RELEASE.md](../RELEASE.md).

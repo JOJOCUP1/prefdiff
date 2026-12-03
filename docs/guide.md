@@ -310,9 +310,9 @@ for source-specific deletions. The prepared GenRM and Zangs copies each update
 
 `prefdiff.warn_if_superseded(train_dataset)` provides an advisory warning and
 returns the doctor result. See the [TRL example](../examples/trl_check.py).
-The optional [Space watcher](../bot/README.md) is separate from the CLI; free
-CPU Spaces sleep and account eligibility must be checked. It does not provide
-guaranteed continuous monitoring. No core CLI operation requires that service.
+The optional [daily GitHub Actions watcher](../bot/README.md) runs doctor on the
+watchlist and maintains one issue in this repository when results change.
+Hugging Face access is read-only. No core CLI operation requires the workflow.
 
 [Open the three-seed Colab notebook](https://colab.research.google.com/github/JOJOCUP1/prefdiff/blob/main/experiments/dpo_effect/colab.ipynb)
 for the pinned T4 recipe. It supports retaining completed arms after interruption.

@@ -78,4 +78,4 @@ The Orca check recovers all 1,966 recorded swaps. A correct DuckDB SQL baseline 
 - [Complete audit and exclusions](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/audit.md)
 - [Benchmarks and SQL comparison](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/benchmarks.md), [synthetic tests](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/synthetic.md), [scale results](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/scale.md)
 - [Release notes and verification](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/releases.md)
-- [Optional watcher](https://github.com/JOJOCUP1/prefdiff/blob/main/bot/README.md), [development setup](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/installation.md#development)
+- [Daily GitHub watcher](https://github.com/JOJOCUP1/prefdiff/blob/main/bot/README.md), [development setup](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/installation.md#development)

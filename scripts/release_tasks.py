@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import io
 import json
 import os
 from pathlib import Path
@@ -10,7 +9,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import zipfile
 
 from huggingface_hub import HfApi
 
@@ -106,28 +104,9 @@ def integration_issues(gate):
         record("issue:" + repo, url)
 
 
-def space(api, gate):
-    account = api.whoami()["name"]
-    space_repo = f"{account}/prefdiff-watcher"
-    gate.run("create:" + space_repo, lambda: api.create_repo(space_repo, repo_type="space", space_sdk="docker",
-             space_hardware="cpu-basic", private=False, exist_ok=False,
-             space_variables=[{"key": "PREFDIFF_POST", "value": "0"}]))
-    with tempfile.TemporaryDirectory() as temporary:
-        folder = Path(temporary)
-        archive = subprocess.check_output(["git", "archive", "--format=zip", "HEAD"], cwd=ROOT)
-        with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
-            bundle.extractall(folder)
-        shutil.copyfile(folder / "bot/Dockerfile", folder / "Dockerfile")
-        shutil.copyfile(folder / "bot/README.md", folder / "README.md")
-        gate.run("upload:" + space_repo, lambda: api.upload_folder(repo_id=space_repo, repo_type="space", folder_path=folder,
-                 commit_message="Deploy audited dataset watcher"))
-    record("space", f"https://huggingface.co/spaces/{space_repo}")
-    print("Dry-run deployed with public reads only. No token secret, state dataset or discussion posting is enabled.")
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=["registry", "orca-registry", "proposals", "issues", "space", "pypi", "github-release"])
+    parser.add_argument("task", choices=["registry", "orca-registry", "proposals", "issues", "pypi", "github-release"])
     parser.add_argument("--version", default="0.3.1")
     args = parser.parse_args(argv)
     required = "PYPI_TOKEN" if args.task == "pypi" else "GITHUB_TOKEN" if args.task in {"issues", "github-release"} else "HF_TOKEN"
@@ -143,14 +122,12 @@ def main(argv=None):
         artifacts = checked_artifacts(args.version)
     gate = PublicationGate(ROOT)
     try:
-        if args.task in {"registry", "orca-registry", "proposals", "space"}:
+        if args.task in {"registry", "orca-registry", "proposals"}:
             api = HfApi(token=os.environ["HF_TOKEN"])
             if args.task.endswith("registry"):
                 registry(api, gate, args.task == "orca-registry")
             elif args.task == "proposals":
                 proposals(api, gate)
-            else:
-                space(api, gate)
         elif args.task == "issues":
             integration_issues(gate)
         elif args.task == "pypi":

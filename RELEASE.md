@@ -12,7 +12,7 @@ validation and earlier releases are in [docs/releases.md](docs/releases.md).
 
 Five OS/Python jobs passed at publication; macOS/Python 3.12 was still queued for a GitHub runner. No completed job failed.
 
-The optional watcher remains ready in dry-run mode. Hugging Face rejected
-CPU Basic Docker Space creation with HTTP 402 because the account needs PRO.
-No Space or paid resource was created. The three discussion drafts remain
-unpublished under the separate discussion-creation limit.
+The optional Space watcher has been replaced on main by a [daily GitHub Actions
+workflow](bot/README.md). It reads public Hugging Face datasets and maintains one
+issue here when doctor results change. The published 0.3.1 artifacts are unchanged.
+The three dataset discussion drafts remain unpublished under their separate limit.

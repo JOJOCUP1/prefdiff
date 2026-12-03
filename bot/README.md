@@ -1,67 +1,93 @@
----
-title: prefdiff watcher
-sdk: docker
-app_port: 7860
-license: mit
----
+# Daily dataset watcher
 
-# Dataset update watcher
+[Watch datasets](https://github.com/JOJOCUP1/prefdiff/actions/workflows/watch-datasets.yml)
+runs daily at **03:23 UTC (07:23 Tbilisi)** and supports manual runs.
+It uses a standard Ubuntu GitHub-hosted runner in this public repository.
+No Space, paid hardware or Hugging Face token is needed.
 
-Status on 2026-12-03: deployment blocked. The authenticated CPU Basic creation
-request for `matejoju/prefdiff-watcher` returned HTTP 402: Docker Spaces require
-a PRO subscription, including on free CPU Basic hardware. No Space or state
-dataset was created and no paid plan was requested. Dry-run deployment is ready
-once the account is eligible. This is separate from the discussion-posting quota. CPU Basic has no hourly compute charge, but Docker Spaces currently
-require a paid personal plan. No paid plan or hardware is requested.
-Free CPU Spaces sleep after inactivity, so this is not guaranteed always-on.
-See [Space eligibility](https://huggingface.co/docs/hub/spaces-overview) and
-[sleep time](https://huggingface.co/docs/hub/spaces-gpus#sleep-time).
+Each run calls `doctor` for every entry in [watchlist.json](watchlist.json),
+currently 43 datasets. It resolves the latest Hub revision once per dataset,
+reads only its listed file paths at that immutable revision, verifies file
+sizes and records SHA-256 checksums. The existing 256 MiB per-dataset budget
+remains. Newly added shards are outside the watchlist until reviewed.
 
-The watchlist is restricted to successfully audited repositories and their
-audited file paths. New shards are outside its scope until separately audited.
-It polls every six hours while awake, reads pinned revisions completely within
-a 256 MiB budget, and notifies only for newly appearing exact old-version fixes
-relative to the saved audit baseline. Existing old matches do not trigger it.
-Source-specific removal overlaps require manual review and never trigger an
-automatic message by themselves.
+Hugging Face access is anonymous and read-only. This watcher has no Hub upload,
+commit, comment or discussion-creation code. The built-in GitHub token is used
+only for this repository's issue API, with `contents: read` and `issues: write`.
+The normal offline test suite runs before scanning or notifying.
 
-Dry-run mode is the default (`PREFDIFF_POST=0`). It reads public datasets with
-no token, prints candidate counts, and makes no remote writes. It needs no
-Space secret or state dataset. It does not record progress across restarts;
-it repeats the comparison to the audited baseline on each poll.
+## What triggers the issue
 
-Posting is a separate, manually configured mode. It requires `PREFDIFF_POST=1`,
-a restricted `HF_TOKEN` Space secret, and `PREFDIFF_STATE_REPO` pointing to an
-initialized public hash-only state dataset. Never enable it while another
-publisher is running. This release deploys only dry-run mode.
+On the first run, compare the current result with the watchlist's pinned,
+checksummed baseline. If the file bytes still match that baseline, reuse the
+current scan instead of downloading and scanning identical data twice.
 
-Before a message, tests pass and its numbers/checksums are committed to the
-state dataset. A compare-and-swap commit stores a global pending claim before
-posting. Restart, concurrent workers, ambiguous submission outcomes and rate
-limits stop posting until that state is reviewed. At most one message per
-dataset is allowed, and all state writes/messages are spaced by at least two
-minutes. Existing related discussions conservatively suppress notifications.
-An opt-out comment containing `prefdiff opt out`, the state's `opt_out` list,
-or removal from the watchlist disables a dataset. Never clear a pending claim
-without checking whether the message was accepted.
+One issue named **Dataset watch results** holds all changes. Its managed section
+includes a compact result snapshot for every successfully scanned dataset.
+Later runs compare against that saved snapshot. It persists without relying on
+an expiring Actions cache or artifact. An unchanged run makes no issue write.
+Once created, the same issue is updated; a later change reopens it if closed.
+Comments and text outside the managed section are preserved. Missing/corrupt
+state, duplicate tracking issues or concurrent edits stop publication.
 
-Deploy from a source checkout after the test suite passes. Set `HF_TOKEN` in
-the local publishing environment; it is used only for creation and upload and
-is never copied into the Space. The helper creates only CPU Basic hardware,
-sets `PREFDIFF_POST=0` at creation, then uploads the committed source. It stops
-if account eligibility blocks creation, without creating an unused state repo.
+Results compare the doctor summary, per-fix status and old/fixed row counts,
+and parse-reason counts. This catches changed match identities even when totals
+stay equal. Revision-only changes and row reordering do not notify. Scanner or
+registry updates can change results too; the report records their fingerprint.
+A changed watchlist file selection starts again from its declared baseline.
+Matches are agreement with published row versions, not a quality judgment.
+
+Failed scans retain their prior result and never become a zero or an absence
+claim. Other successful changes can still update the issue, with a failure
+notice. The workflow fails visibly if any scan fails. HTTP 429 stops further
+Hub requests and suppresses issue publication for that run.
+
+Runs are serialized with a concurrency group. Issue creation is checked again
+after scanning; an uncertain write is never retried automatically. The next run
+reads the persisted issue before deciding whether anything changed.
+
+## Run manually
+
+From a development checkout with GitHub CLI access to this repository:
 
 macOS/Linux (bash):
 
 ```bash
-python -m scripts.release_tasks space
+gh workflow run watch-datasets.yml --repo JOJOCUP1/prefdiff --ref main
 ```
 
 Windows (PowerShell):
 
 ```powershell
-python -m scripts.release_tasks space
+gh workflow run watch-datasets.yml --repo JOJOCUP1/prefdiff --ref main
 ```
 
-Runtime logs contain exception types only, never request headers or credentials.
-Sleeping time is a known coverage gap. No core CLI operation requires the Space.
+Set the workflow's `dry_run` input to `true` to check without updating an issue.
+For a local read-only run after [development setup](../docs/installation.md):
+
+macOS/Linux (bash):
+
+```bash
+python -m bot.watcher --watchlist bot/watchlist.json --output outputs/watcher
+```
+
+Windows (PowerShell):
+
+```powershell
+python -m bot.watcher --watchlist bot/watchlist.json --output outputs/watcher
+```
+
+Each run uploads `report.json` as the **dataset-watch-report** artifact for 14
+days. It contains summaries, result fingerprints, revisions, checksums, limited
+coordinate examples and errors, without answer text. The issue links to its run.
+No full dataset downloads are uploaded as artifacts or retained in an Actions
+cache. The job has a 45-minute limit.
+
+GitHub schedules are best-effort: runs can be delayed or dropped, and public
+repository schedules can be disabled after 60 days without activity. Closing
+the tracking issue does not opt out; disable the workflow in Actions or remove
+a dataset from the watchlist. See [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+and [standard public-repository runner billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+
+This replaces the optional Space watcher, whose deployment was refused with
+HTTP 402. No Space or Hugging Face state dataset exists.
