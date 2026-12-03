@@ -1,7 +1,7 @@
 ---
 license: other
 license_name: source-specific
-license_link: index.json
+license_link: https://github.com/JOJOCUP1/prefdiff/blob/092f9d012efd0f94ed7c078c982c2b83df3c55db/registry/index.json
 tags:
   - dataset-audit
   - dataset-versions
