@@ -30,7 +30,16 @@ Each JSONL object has `key`, `prompt_hash`, sorted `answer_hashes`, `old_chosen_
 
 From a checkout with the evaluation extra installed:
 
-```sh
+macOS/Linux (bash):
+
+```bash
+python -m eval.build_registry --manifest examples/manifest.json --cache-dir .cache/huggingface
+prefdiff check-registry data.parquet --mapping mapping.json --registry registry/intel_orca_argilla.jsonl --json summary.json --csv findings.csv --html report.html
+```
+
+Windows (PowerShell):
+
+```powershell
 python -m eval.build_registry --manifest examples/manifest.json --cache-dir .cache/huggingface
 prefdiff check-registry data.parquet --mapping mapping.json --registry registry/intel_orca_argilla.jsonl --json summary.json --csv findings.csv --html report.html
 ```

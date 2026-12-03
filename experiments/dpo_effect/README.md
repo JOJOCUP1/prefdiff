@@ -12,13 +12,22 @@ This experiment asks whether changing only the 1,966 recorded Intel/Argilla pref
 
 ## Run
 
-Use a separate Python 3.11 environment on a Linux machine with a supported NVIDIA CUDA driver. A 16 GB GPU is a planning target, not a measured minimum. From the repository checkout:
+Use a separate Python 3.11 environment. The planned GPU recipe targets Linux with a supported NVIDIA CUDA driver. The commands below also run in PowerShell, but GPU training is unvalidated on every platform and the runner stops clearly without CUDA. A 16 GB GPU is a planning target, not a measured minimum. From the repository checkout:
 
-```sh
-python -m venv .venv-dpo
-source .venv-dpo/bin/activate
-python -m pip install . -r experiments/dpo_effect/requirements.txt
-python -m experiments.dpo_effect.run
+macOS/Linux (bash):
+
+```bash
+python3 -m venv .venv-dpo
+.venv-dpo/bin/python -m pip install . -r experiments/dpo_effect/requirements.txt
+.venv-dpo/bin/python -m experiments.dpo_effect.run
+```
+
+Windows (PowerShell):
+
+```powershell
+py -3.11 -m venv .venv-dpo
+.\.venv-dpo\Scripts\python.exe -m pip install . -r experiments/dpo_effect/requirements.txt
+.\.venv-dpo\Scripts\python.exe -m experiments.dpo_effect.run
 ```
 
 The final command runs all six fits: two arms at each of seeds 11, 29 and 47. Without CUDA it exits with status 2 and writes `outputs/dpo_effect/NOT_RUN.json` before any model or dataset download. Heavy training imports are deferred. Outputs, adapters, row-level margins and logs stay under ignored `outputs/dpo_effect/`. Supply `--output`, `--cache-dir`, `--steps` or at least three distinct `--seeds` to change the run; every setting is recorded. Use `--resume` after interruption to retain completed arms; pins, data and settings must match. `--aggregate-only` recomputes summaries from completed evaluations without a GPU.
@@ -44,7 +53,7 @@ The result is micro preference accuracy over the retained pairs, **not an offici
 
 ## Time and cost planning
 
-No throughput, memory use, cost or completion time has been measured. A provisional assumption of 0.5–5 seconds per optimizer step gives about **0.7–6.7 GPU-hours for six 804-step fits**, before reference precomputation, six complete evaluations, loading and downloads. This is a planning range, not a hardware benchmark or promise. Evaluation performs four forward passes per pair per arm and may add substantially to that total.
+No throughput, memory use, cost or completion time has been measured. A provisional assumption of 0.5â€“5 seconds per optimizer step gives about **0.7â€“6.7 GPU-hours for six 804-step fits**, before reference precomputation, six complete evaluations, loading and downloads. This is a planning range, not a hardware benchmark or promise. Evaluation performs four forward passes per pair per arm and may add substantially to that total.
 
 First run `--steps 20 --output outputs/dpo_calibration` with the same three seeds to measure step and evaluation time; that is a pilot, not the default experiment. Estimate the full training time as `6 * 804 * measured_seconds_per_step`, then add measured precomputation/evaluation/load time. Monetary cost is total billable GPU-hours multiplied by your provider's quoted hourly rate, plus any storage or transfer charges. No provider pricing is assumed. The runner records arm wall times and peak allocated CUDA memory for revising this estimate.
 

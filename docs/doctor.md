@@ -1,6 +1,16 @@
 # Check registered versions
 
-`prefdiff doctor data.parquet --json outputs/doctor.json --csv outputs/doctor.csv --html outputs/doctor.html`
+macOS/Linux (bash):
+
+```bash
+prefdiff doctor data.parquet --json outputs/doctor.json --csv outputs/doctor.csv --html outputs/doctor.html
+```
+
+Windows (PowerShell):
+
+```powershell
+prefdiff doctor data.parquet --json outputs/doctor.json --csv outputs/doctor.csv --html outputs/doctor.html
+```
 
 For Hub inputs, add `--revision FULL_COMMIT_HASH` and repeat `--file` for each
 physical shard or split. Multiple files require an explicit selection. The
@@ -27,7 +37,17 @@ ambiguous matches. A removal has no replacement row: absence is not evidence
 that a curator applied that removal. These checks do not infer provenance or
 answer quality, and exact matching misses text edits and unsupported wrappers.
 
-`prefdiff propose data.parquet --output-dir outputs/proposal`
+macOS/Linux (bash):
+
+```bash
+prefdiff propose data.parquet --output-dir outputs/proposal
+```
+
+Windows (PowerShell):
+
+```powershell
+prefdiff propose data.parquet --output-dir outputs/proposal
+```
 
 This writes a copy in the same physical format and `PR.md`/`proposal.json`.
 It never uploads anything. Replacements are verified against pinned source
