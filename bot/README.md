@@ -7,8 +7,11 @@ license: mit
 
 # Dataset update watcher
 
-Status: ready for a dry-run deployment; account eligibility is checked before
-upload. CPU Basic has no hourly compute charge, but Docker Spaces currently
+Status on 2026-12-03: deployment blocked. The authenticated CPU Basic creation
+request for `matejoju/prefdiff-watcher` returned HTTP 402: Docker Spaces require
+a PRO subscription, including on free CPU Basic hardware. No Space or state
+dataset was created and no paid plan was requested. Dry-run deployment is ready
+once the account is eligible. This is separate from the discussion-posting quota. CPU Basic has no hourly compute charge, but Docker Spaces currently
 require a paid personal plan. No paid plan or hardware is requested.
 Free CPU Spaces sleep after inactivity, so this is not guaranteed always-on.
 See [Space eligibility](https://huggingface.co/docs/hub/spaces-overview) and

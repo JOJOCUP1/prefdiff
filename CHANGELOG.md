@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 - 2026-12-03
+
+- Put installation, a short doctor example, strict audit tiers and limits at the top of the README.
+- Move detailed audits, benchmarks, scale results and release verification into docs, with bash and PowerShell examples.
+- Exclude evaluation outputs, large examples and publication material from the source archive; keep runtime registries and tests.
+- Make watcher dry runs use public reads without credentials, state writes or discussion posts.
+- Check free CPU Space eligibility before uploading. The deployment attempt returned HTTP 402 because the account needs a PRO plan; no Space was created.
+
+Matching logic and registry contents are unchanged. No training effect has been measured.
+
 ## 0.3.0 - 2026-12-02
 
 - Bundle five typed, hash-only registries with pinned source files and evidence.
@@ -8,7 +18,7 @@
 - Respect negative KTO labels; keep source-specific deletions opt-in and ambiguous rewrites unchanged.
 - Add advisory Python/TRL integration, a guarded update watcher, and a resumable three-seed Colab notebook.
 
-The [strict summary](eval/HUB_TIERS.md) separates five substantial preference matches from three evaluation copies. The broader 22-of-43 inventory remains available with its weak-match breakdown. [All 15 TRL edit overlaps](eval/TRL_EDITS.md) are Alpaca output changes, not old UltraFeedback preferences. The original Orca result remains 1,966/1,966 with 100% precision/recall against recorded changes. SQL remains equally accurate and faster for that exact detection task. Training effects are unmeasured.
+The [strict summary](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/tiers.md) separates five substantial preference matches from three evaluation copies. The broader 22-of-43 inventory remains available with its weak-match breakdown. [All 15 TRL edit overlaps](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/trl-edits.md) are Alpaca output changes, not old UltraFeedback preferences. The original Orca result remains 1,966/1,966 with 100% precision/recall against recorded changes. SQL remains equally accurate and faster for that exact detection task. Training effects are unmeasured.
 
 ## 0.2.0 - 2026-12-02
 
@@ -27,7 +37,7 @@ Validation preserves all 1,966 recorded Intel/Argilla flips at 100% precision an
 
 The synthetic exact detector has 100% precision, 71.43% recall over all intended swaps and 100% recall over exact-eligible swaps. Duplicate identities and edited answers explain its misses. The raw difflib baseline reaches 57.14% recall. Fuzzy matching at threshold 0.8 raises recall to 85.71% on that suite, but a separate near-replacement challenge demonstrates false positives; it is a lexical heuristic, not a quality judgment.
 
-The three-seed paired Qwen DPO experiment is complete as a recipe but has not run because no CUDA GPU was available. No training-effect estimate is claimed. Registry disagreements reflect Argilla's LLM-based re-rating, not objective answer errors. Publication outcomes and remaining steps are recorded in [RELEASE.md](RELEASE.md).
+The three-seed paired Qwen DPO experiment is complete as a recipe but has not run because no CUDA GPU was available. No training-effect estimate is claimed. Registry disagreements reflect Argilla's LLM-based re-rating, not objective answer errors. Publication outcomes and remaining steps are recorded in [RELEASE.md](https://github.com/JOJOCUP1/prefdiff/blob/main/docs/releases.md).
 
 ## 0.1.0
 

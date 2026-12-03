@@ -146,4 +146,20 @@ This counts any registered change type. It is not the stricter headline; [the pa
 | [xlangai/ubuntu_osworld_file_cache](https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache) | excluded: Global popularity hit outside the registered text-source families |  |  |  |  |  |  |
 | [yyyzzzzyyy/MGM-DPO_VCIP](https://huggingface.co/datasets/yyyzzzzyyy/MGM-DPO_VCIP/tree/2b04bee20517b194758e7de7f7f575c16931e204) | unreadable: ValueError: No parseable rows; hf://datasets/yyyzzzzyyy/MGM-DPO_VCIP@2b04bee20517b194758e7de7f7f575c16931e204/LMM4LMM/data/sd3_5_eval_AGIQA-1K/ft_mos1.jsonl row 0: Unknown row format; supported: preferences, instruction/input/output, question/answer, choices, me |  |  |  |  |  |  |
 
-Reproduce: `python -m eval.hub_audit --cache-dir PATH`. Existing completed results resume by default; delete the ignored per-repository result files only to force re-reading. The committed search snapshot fixes the candidate list. Registry hashes are recorded; a changed catalog invalidates cached results. Byte limits apply to logical files, even if cached.
+Reproduce with the commands below. Existing completed results resume by default; delete the ignored per-repository result files only to force re-reading. The committed search snapshot fixes the candidate list. Registry hashes are recorded; a changed catalog invalidates cached results. Byte limits apply to logical files, even if cached.
+
+## Commands
+
+From a development checkout; [environment setup](installation.md).
+
+macOS/Linux (bash):
+
+```bash
+python -m eval.hub_audit --cache-dir .cache/huggingface
+```
+
+Windows (PowerShell):
+
+```powershell
+python -m eval.hub_audit --cache-dir .cache/huggingface
+```

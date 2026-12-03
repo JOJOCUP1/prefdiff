@@ -1,6 +1,6 @@
 # Known version changes
 
-Reproduce with `python -m eval.build_fixes --cache-dir PATH`. Every file in
+Reproduce with the commands below. Every file in
 `examples/fixes.manifest.json` is pinned and checked against its SHA-256 before
 matching. `registry/index.json` checksums the resulting hash-only catalogs.
 
@@ -48,3 +48,19 @@ the index. Alpaca's original/upstream cleaned project names CC BY-NC 4.0 while
 the cleaned Hub card names CC BY 4.0; both are recorded, not resolved by this
 tool. Platinum's card has MIT metadata and CC BY-SA 4.0 annotation terms. The
 software's MIT license does not relicense source datasets.
+
+## Commands
+
+From a development checkout; [environment setup](installation.md).
+
+macOS/Linux (bash):
+
+```bash
+python -m eval.build_fixes --cache-dir .cache/huggingface
+```
+
+Windows (PowerShell):
+
+```powershell
+python -m eval.build_fixes --cache-dir .cache/huggingface
+```

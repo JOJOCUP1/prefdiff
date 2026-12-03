@@ -64,4 +64,20 @@ The five edited-only positives contain 25 row matches in total; these are Alpaca
 
 [All 15 TRL edit matches were reviewed](trl-edits.md): six punctuation/quotation changes, one added preface, and eight wording/content rewrites. TRL matches the newer H4 preference identity multiset exactly and has zero old UltraFeedback matches.
 
-Reproduce with `python -m eval.hub_tiers` after the pinned audit. The script checks cached finding summaries against committed audit results, deduplicates coordinates across qualifying types, and partitions all 22 positives. [Machine-readable counts and policy](../eval/hub_tiers.json); [full audit including zeros and exclusions](audit.md).
+Reproduce with the commands below after the pinned audit. The script checks cached finding summaries against committed audit results, deduplicates coordinates across qualifying types, and partitions all 22 positives. [Machine-readable counts and policy](../eval/hub_tiers.json); [full audit including zeros and exclusions](audit.md).
+
+## Commands
+
+From a development checkout; [environment setup](installation.md).
+
+macOS/Linux (bash):
+
+```bash
+python -m eval.hub_tiers
+```
+
+Windows (PowerShell):
+
+```powershell
+python -m eval.hub_tiers
+```
