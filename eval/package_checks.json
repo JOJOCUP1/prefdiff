@@ -83,6 +83,56 @@
         "hardware": "cpu-basic",
         "post": false,
         "reason": "Docker Spaces require a PRO subscription; no Space or state repository created"
+      },
+      "pypi_install": "passed",
+      "pypi_install_date": "2026-12-03",
+      "pypi_release_url": "https://pypi.org/project/prefdiff/0.3.1/",
+      "pypi_download_url": "https://files.pythonhosted.org/packages/78/62/71cab25f6c120903e87b668b4a928e3dbb5ff4da9ff1902fffddfc731ddb/prefdiff-0.3.1-py3-none-any.whl",
+      "pypi_pip_check": "passed",
+      "pypi_cli_smoke": "passed",
+      "github_release_url": "https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.3.1",
+      "public_artifacts": "Both services downloaded and SHA-256 verified",
+      "release_commit": "dc7171992c2ef4f3e1d13bd6163d937540cc2bec",
+      "ci": {
+        "url": "https://github.com/JOJOCUP1/prefdiff/actions/runs/47122072483",
+        "status_at_publication": "queued",
+        "jobs": [
+          {
+            "name": "windows-latest / Python 3.11",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "macos-latest / Python 3.12",
+            "status": "queued",
+            "conclusion": ""
+          },
+          {
+            "name": "windows-latest / Python 3.12",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "ubuntu-latest / Python 3.11",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "ubuntu-latest / Python 3.12",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "macos-latest / Python 3.11",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "action-smoke",
+            "status": "completed",
+            "conclusion": "skipped"
+          }
+        ]
       }
     }
   }

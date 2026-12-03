@@ -1,5 +1,24 @@
 # Outreach status
 
+## Release 0.3.1
+
+Published and verified on PyPI and GitHub; clean public-index installation
+passed. Runtime registries and strict Tier 1 counts are unchanged.
+
+- [pypi:0.3.1](https://pypi.org/project/prefdiff/0.3.1/)
+- [release:0.3.1](https://github.com/JOJOCUP1/prefdiff/releases/tag/v0.3.1)
+- [pypi-file:prefdiff-0.3.1-py3-none-any.whl](https://files.pythonhosted.org/packages/78/62/71cab25f6c120903e87b668b4a928e3dbb5ff4da9ff1902fffddfc731ddb/prefdiff-0.3.1-py3-none-any.whl)
+- [pypi-file:prefdiff-0.3.1.tar.gz](https://files.pythonhosted.org/packages/c8/f0/6f365fda277cd4d45cba58bef55bc50c2587b1b2ed5883072e8d0e8b7b52/prefdiff-0.3.1.tar.gz)
+- [prefdiff-0.3.1-py3-none-any.whl](https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.1/prefdiff-0.3.1-py3-none-any.whl)
+- [prefdiff-0.3.1.tar.gz](https://github.com/JOJOCUP1/prefdiff/releases/download/v0.3.1/prefdiff-0.3.1.tar.gz)
+
+The watcher deployment attempt returned HTTP 402: Docker Spaces require PRO
+even on CPU Basic. No Space or state dataset was created. Dry-run mode is
+ready and does not use a secret or make remote writes. The three selected
+discussions remain blocked by the separate new-account posting restriction.
+
+## Dataset discussions
+
 Saved drafts report exact old-version matches against published Orca and UltraFeedback changes, not objective answer errors or actual model training.
 
 No selected dataset qualifies for the byte-identical, explicitly declared Intel mirror exemption. GenRM's file is byte-identical, but its card names OpenOrca without declaring an Intel mirror.
