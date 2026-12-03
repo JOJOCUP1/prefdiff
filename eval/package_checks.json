@@ -42,6 +42,48 @@
       "pypi_python": "3.11.18",
       "pypi_pip_check": "passed",
       "pypi_cli_smoke": "passed"
+    },
+    "0.3.1": {
+      "source_commit": "bdd0d34f1c8c020080b2442c6d84d9236d3c5bc1",
+      "artifacts": {
+        "prefdiff-0.3.1-py3-none-any.whl": {
+          "bytes": 9161150,
+          "sha256": "ca962b014bd63bc6fd587967a924afa8fd35576b3136a6ea2c3e2043da4a6e4c"
+        },
+        "prefdiff-0.3.1.tar.gz": {
+          "bytes": 9240797,
+          "sha256": "1644b31fd307e8e8f76c26aaeef2ebf699a3dd116714dd41976c9f1d5fe933fd"
+        }
+      },
+      "sdist_files": 111,
+      "runtime_registry_entries": 52344,
+      "twine_check": "passed --strict",
+      "archive_scope": "passed",
+      "clean_python": "3.11",
+      "installed_version": "0.3.1",
+      "installed_catalog_entries": 52344,
+      "installed_orca_old_matches": 1,
+      "pip_check": "passed",
+      "base_install_duckdb": false,
+      "sdist_tests": {
+        "passed": 421,
+        "skipped": 1
+      },
+      "readme_examples": {
+        "bash": "passed",
+        "powershell": "passed"
+      },
+      "command_syntax": {
+        "bash_blocks": 29,
+        "powershell_blocks": 29
+      },
+      "watcher_deployment": {
+        "status": "blocked",
+        "http_status": 402,
+        "hardware": "cpu-basic",
+        "post": false,
+        "reason": "Docker Spaces require a PRO subscription; no Space or state repository created"
+      }
     }
   }
 }

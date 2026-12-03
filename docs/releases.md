@@ -1,4 +1,31 @@
-# Release status
+# Releases
+
+## 0.3.1 verification
+
+Version 0.3.1 is prepared for publication. The release files are built and
+checked; public URLs will be recorded after upload.
+
+- 421 tests passed and one opt-in network test skipped from the extracted sdist
+  in a clean Python 3.11 environment using its installed wheel.
+- Both archives pass strict Twine checks. The wheel is built from the sdist;
+  all five runtime registries retain their checksums and 52,344 entries.
+- The installed CLI recovers a known old Orca row and writes JSON, CSV and HTML.
+  The base install works without DuckDB; dependency checks pass.
+- The README doctor example runs in both bash and PowerShell. All 29 command
+  pairs parse successfully. macOS/Linux behavior is also covered by CI.
+- The sdist shrank from 10,709,010 to 9,240,797 bytes (13.71%).
+  [Archive contents](distribution.md) explain the retained runtime data.
+- The authenticated free CPU Docker Space request returned HTTP 402 on
+  2026-12-03: a PRO plan is required. No Space, state dataset or paid resource
+  was created. [Dry-run deployment](../bot/README.md) is ready when eligible;
+  it uses public reads and performs no remote writes.
+
+Checksums and artifact source commit are in
+[package_checks.json](../eval/package_checks.json). Matching logic, registry
+contents, audit counts and known limitations are unchanged. Training effects
+remain unmeasured. The separate discussion-posting restriction is unresolved.
+
+## 0.3.0 publication record
 
 Version **0.3.0 is published on PyPI and GitHub**. Both Hugging Face registry
 repositories are published under `matejoju`. The three requested dataset
